@@ -3423,6 +3423,16 @@ body{font-family:var(--font-body);font-weight:400;letter-spacing:var(--ls-body);
 :is(.p-zbrain,.p-squirrel,.p-remindful) .cbr-g .cbr-res{background:color-mix(in srgb,var(--zgl) 30%,transparent)}
 [data-theme="dark"] :is(.p-zbrain,.p-squirrel,.p-remindful) .cbr{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 [data-theme="dark"] :is(.p-zbrain,.p-squirrel,.p-remindful) .cbr-g .cbr-res{background:rgba(201,154,95,.12)}
+.vc:has(li:only-child){grid-template-columns:1fr}.vc{grid-column:1/-1!important;list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vc li{display:grid;align-content:space-between;gap:24px;padding:clamp(22px,2.6vw,32px);border-radius:22px;background:linear-gradient(150deg,color-mix(in srgb,#f6ead8 80%,var(--ground)),color-mix(in srgb,#efe2ee 55%,var(--ground)));box-shadow:inset 0 0 0 1px color-mix(in srgb,#cdbfb2 40%,transparent)}
+.vc li+li{background:linear-gradient(150deg,color-mix(in srgb,#e3eedf 75%,var(--ground)),color-mix(in srgb,#dfe9f1 60%,var(--ground)))}
+[data-theme="dark"] .vc li{background:linear-gradient(150deg,#2b2620,#262229);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.vc-q{width:28px;height:21px;fill:color-mix(in srgb,var(--ink) 22%,transparent)}
+.vc blockquote{margin:-8px 0 0;font-family:var(--font-display);font-size:clamp(20px,1.9vw,24px);line-height:1.35;letter-spacing:-.015em;color:var(--ink)}
+.vc-p{display:flex;align-items:center;gap:12px}
+.vc-a{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--ground);font-weight:600;font-size:15px}
+.vc-p div{display:grid;gap:1px}.vc-p b{font-size:15px;font-weight:600;color:var(--ink)}.vc-p small{font-size:13px;line-height:1.4;color:var(--ink2)}.vc-p .vc-d{color:var(--ink3)}
+@media (max-width:760px){.vc{grid-columns:1fr;grid-template-columns:1fr}}
 .ba{grid-column:1/-1!important;display:block!important;margin-top:clamp(40px,5vw,64px)}
 .ba>.b-h3{display:block;width:100%;max-width:none}
 .cs .cmain .ba .b-h3{margin-top:0}
@@ -3930,6 +3940,10 @@ const P=[
   ["h3","Microsoft shipped the same direction","signals-ce","Same direction"],
   ["p","The bet in this flow was that a deal plan starts as a chat and ends on the deal record. Within 18 months, that is how Microsoft’s own sales AI worked."],
   ["cards",{c:3,items:[{k:"Announced · Mar 2025",h:"Sales Chat",p:"A seller asks Microsoft 365 Copilot for a plan to close a deal, grounded in CRM data. Announced two days after my first demo."},{k:"Generally available · Jul 2026",h:"Sales Agent",p:"Deal context and next steps in chat across Teams, Outlook and Dynamics 365, with a Cowork plugin for deals with many stakeholders. It comes with Microsoft 365 Copilot, which passed 30 million paid seats."},{k:"Inside Microsoft · Sep 2026",h:"A deal book from one chat",p:"Microsoft’s sellers build a deal book and submit an investment request without leaving Sales Agent, across up to 25 systems."}]}],
+  ["h3","Microsoft later measured what this direction is worth","measured-ce","What it’s worth"],
+  ["p","CE Agent explored bringing deal context and actions into the places sellers already work. Microsoft’s wider sales AI work took the same direction, and reported results from it."],
+  ["nums",[["2×","customer-facing time, up from 25% to 50%","Microsoft sales, sellers paired with AI agents"],["20%","faster deal closure","In the pilot group"],["9.4%","more revenue per seller","In the pilot group"]]],
+  ["note","These are Microsoft’s results from its own programs, not from CE Agent. Source: Microsoft, “The new benchmark for AI progress”, Jul 2026."],
   ["h3","What I delivered","delivered-ce","What I delivered"],
   ["cards",{c:2,items:[{k:"Delivered",h:"One flow from Teams chat to quote",p:"Final screens for plan, simulator, edit values, compare and apply, sources and history, shown in two demos."},{k:"Explored",h:"20 options, decided in short loops",p:"3 navigation patterns, 7 page layouts, 6 simulator and edit designs, and 4 ways to compare and apply."}]}],
   ["h3","How I’d measure it next"],
@@ -4167,16 +4181,16 @@ const P=[
    comps:[["sq/cp-amt","M05","Amount entry",1],["sq/cp-avatar","C05","Avatar customizer"]],
    more:{h:"More from the system",d:"Buttons and fields in every state, and the whole system on one page",
     shots:[["sq/ds-buttons","Buttons and form fields in every size and state."],["sq/ds-all","The whole system: colour, type, spacing, components, layouts and guidelines."]]}},"ch4-sq","Design system"]]),
- S("impact","03","Impact","What was delivered",[
+ S("impact","03","Impact","What was delivered, and what happened next",[
   ["nums",[["40","badges in 8 groups"],["25","school jobs"],["6","moods in the check-in"],["3","screen sizes: desktop, iPad, mobile"]]],
   ["p","Squirrel got a design system and a student app where every part of the game points back to a money habit: badges for saving and paying bills, a salary from a real school job, and rankings that show everyone their next step."],
+  ["h3","What happened after launch","after-sq","After launch"],
+  ["cards",{c:2,items:[{k:"In the classroom · 2026",h:"Money talk from age 5",p:"In the Rashid and Latifa School rollout, children as young as 5 and 6 started talking about money, asking questions and linking it to everyday life. Source: Ben Bolger, co-founder."},{k:"In the app · 2026",h:"Later releases built on the redesign",p:"App Store releases after the redesign shipped daily streaks, alongside new learning formats, illustrated learning worlds and a simpler onboarding. Source: Apple App Store release notes."}]}],
   ["h3","Squirrel in 2026","y2026-sq","Squirrel in 2026"],
-  ["p","The platform I redesigned kept growing through 2026. These are Squirrel’s own figures and milestones, shared by its co-founder."],
-  ["nums",[["80K+","children supported by Squirrel","Ben Bolger, co-founder, 2026"],["~100","partner schools around the world","Ben Bolger, co-founder, 2026"],["7","year groups, Year 3 to Year 9, now on Squirrel together in several schools","Ben Bolger, Oct 2026"],["60+","schools in Money, Out Loud, the UAE’s first national schools money competition","With Wio Bank, Nov 2026"]]],
-  ["cite","The moment their faces light up, when they realise they now have money responsibilities just like their parents, is priceless every time.","Ben Bolger, co-founder, Squirrel Education, launching at Star International School, Mirdif, Nov 2026"],
-  ["cards",{c:2,items:[{k:"Partner · 2026",h:"National Bonds powers the savings",p:"National Bonds powers the savings experience in the platform, and students who built an early savings habit received Leading Student Saver Awards."},{k:"Partner · Nov 2026",h:"Wio Bank, with Mastercard",p:"Wio Bank became Squirrel’s banking partner, with Mastercard’s support, to reach more schools, students and families across the UAE."},{k:"Programme · 2026",h:"Squirrel Awards",p:"Practical money challenges children complete with their families, endorsed by the CISI, built on the OECD framework, and taken up in the UAE and Qatar."},{k:"Stage · Oct 2026",h:"CEATEC 2026, Tokyo",p:"Squirrel was pitched on the UAE Pavilion at Asia’s largest tech exhibition, as tens of thousands of new students joined that term."}]}],
-  ["p","Demand is rising too. In 2026 the UAE Central Bank launched a National Financial Literacy Strategy, and Dubai’s private schools added financial literacy to their Skills for Life programme."],
-  ["srcs",[["Ben Bolger on LinkedIn","https://www.linkedin.com/in/ben-bolger/recent-activity/all/"],["Squirrel Education on LinkedIn","https://www.linkedin.com/company/squirrel-edu/posts/"],["Dubai Skills for Life, ARN News","https://www.arnnewscentre.ae/en/news/uae/dubai-private-schools-introduce-life-skills-to-shape-future-ready-students/"]]]])],
+  ["p","The platform I redesigned kept growing. These are Squirrel’s own figures, shared by its co-founder."],
+  ["nums",[["80K+","children supported by Squirrel","Ben Bolger, co-founder, 2026"],["~100","partner schools around the world","Ben Bolger, co-founder, 2026"],["60+","schools in Money, Out Loud, the UAE’s first national schools money competition","With Wio Bank, Nov 2026"]]],
+  ["voices",[{q:"The moment their faces light up, when they realise they now have money responsibilities just like their parents, is priceless every time.",n:"Ben Bolger",r:"Co-founder, Squirrel Education",d:"Launch at Star International School, Mirdif, Nov 2026",ic:"B"},{q:"I’ve learnt how to spend my money in sensible ways and think about my purchases.",n:"Lily Faulkner, 11",r:"Student, British School Al Khubairat, Abu Dhabi",d:"The National, May 2023",ic:"L"}]],
+  ["srcs",[["Ben Bolger on LinkedIn","https://www.linkedin.com/in/ben-bolger/recent-activity/all/"],["Squirrel Education on LinkedIn","https://www.linkedin.com/company/squirrel-edu/posts/"]]]])],
  refl:"Side panels that are always open leave no room for an AI assistant later, so layouts need to plan for it now."},
 
 /* ======================= REMINDFUL ======================= */
@@ -4553,6 +4567,7 @@ function block(b,pid,sec){
       return `<section class="zpb rv"${a[1]?` id="${a[1]}"`:""}><h3 class="b-h3 full zpb-h"><small>${sec?esc(sec.num+" · "+sec.title):""}</small><span>${esc(o.k)}</span></h3><p class="zpb-t">${md(o.t)}</p><p class="zpb-l">${md(o.l)}</p>
       <ol class="zpb-g">${o.items.map((it,i)=>`<li><div class="zpb-a">${ART[i]||""}</div><div><h4>${md(it.h)}</h4><p>${md(it.p)}</p></div></li>`).join("")}</ol>
       <p class="zpb-o">${md(o.o)}</p></section>`; }
+    case "voices": return `<ul class="vc full rv">${a[0].map(v=>`<li><svg class="vc-q" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1.5 12 0l1.5 3.3C9 4.8 7 7.6 7 11h6v13zm18 0V14c0-8 4-12.5 12-14l1.5 3.3C27 4.8 25 7.6 25 11h6v13z"/></svg><blockquote>${esc(v.q)}</blockquote><div class="vc-p"><span class="vc-a" aria-hidden="true">${esc(v.ic)}</span><div><b>${esc(v.n)}</b><small>${esc(v.r)}</small><small class="vc-d">${esc(v.d)}</small></div></div></li>`).join("")}</ul>`;
     case "cite": return `<figure class="b-cite rv"><blockquote>“${esc(a[0])}”</blockquote><figcaption>${esc(a[1])}</figcaption></figure>`;
     case "srcs": return `<p class="b-srcs"><span>Sources</span>${a[0].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</p>`;
     case "q": return `<blockquote class="b-q rv"><small>How might we</small>${esc(a[0].replace(/^How might we /i,"…"))}</blockquote>`;
