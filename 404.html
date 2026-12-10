@@ -741,6 +741,23 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 @media (hover:none){a.hlogo::after{display:none}}
 @media (max-width:899px){.lgs{bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 76px)}}
 @media (prefers-reduced-motion: reduce){.hlogo{transition:none;opacity:1;transform:none}.lgt{animation:none!important}.lgt2{display:none!important}.lgs{overflow-x:auto}}
+/* one warm accent, used sparingly: the rotating line, a few marks and the reading place */
+:root{--acc:#b0773a;--acc-t:#93612c}
+[data-theme="dark"]{--acc:#d9a56b;--acc-t:#d9a56b}
+::selection{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit}
+.proof dt .pl{color:var(--acc)!important}
+.prin i{color:var(--acc-t)!important}
+.lnk{transition:border-color .25s var(--ease)}
+.lnk:hover{border-bottom-color:var(--acc)}
+.toc a.on{border-left-color:var(--acc)!important;border-bottom-color:var(--acc)!important}
+/* What I do: "I design for" stays, the ending changes every few seconds in the accent colour */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dfor{--dfa:var(--acc)}
+.dfr{display:grid;color:var(--dfa)}
+.dfr-w{grid-area:1/1;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s var(--ease);pointer-events:none}
+.dfr-w.on{opacity:1;transform:none;filter:none}
+.dfr-w.out{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.dfr-w{transition:none;filter:none}}
 /* design systems inside Range: two small filled cards with a drawn mark that moves on hover */
 .dsx{margin:var(--s-5) 0 var(--s-4);scroll-margin-top:110px}
 .dsx-s{display:block;margin-top:4px;font-weight:400;color:var(--ink3);font-size:15px}
@@ -3662,7 +3679,7 @@ button,input,select,textarea{font-family:inherit}
   </div></section>
 
   <section class="sec wrap" id="intro">
-   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv">I design for people, whatever the tool.</p><p class="svc-sub rv">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
+   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
    <dl class="proof rv">
     <div><dt>5<span class="pl">+</span></dt><dd>years designing digital products, from first sketch to production</dd></div>
     <div><dt>6</dt><dd>products I owned end to end, from research to release</dd></div>
@@ -4951,7 +4968,7 @@ function home(){
   </div></section>
 
   <section class="sec wrap" id="intro">
-   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv">I design for people, whatever the tool.</p><p class="svc-sub rv">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
+   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
    <dl class="proof rv">
     <div><dt>5<span class="pl">+</span></dt><dd>years designing digital products, from first sketch to production</dd></div>
     <div><dt>6</dt><dd>products I owned end to end, from research to release</dd></div>
@@ -5497,6 +5514,16 @@ function loopInit(){
   });
 }
 /* feature recordings: load near the viewport, play only while visible, chapters follow and seek */
+function dfrInit(){
+  clearInterval(window.__dfr); const box=document.querySelector(".dfr"); if(!box) return;
+  const ws=[...box.querySelectorAll(".dfr-w")]; let k=0;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  window.__dfr=setInterval(()=>{ if(!box.isConnected){clearInterval(window.__dfr);return;} if(document.hidden) return;
+    const r=box.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    const a=ws[k]; k=(k+1)%ws.length; const b=ws[k];
+    a.classList.remove("on"); a.classList.add("out"); b.classList.remove("out"); b.classList.add("on");
+    setTimeout(()=>a.classList.remove("out"),700); },4500);
+}
 function slInit(){
   clearInterval(window.__slT); const els=[...document.querySelectorAll("[data-sl]")]; if(!els.length) return;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches, DUR=5000;
@@ -5817,7 +5844,7 @@ function wire(){
   document.querySelectorAll(".zoom").forEach(z=>z.onclick=()=>openLb(z.dataset.src,z.dataset.cap));
   document.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const tb=b.parentElement.querySelector(".more-rows"); const open=tb.hidden; tb.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer rows":`Show ${tb.rows.length} more rows`; if(lenis) lenis.resize();});
   
-  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); xplrInit(); nfInit(); navState();
+  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); xplrInit(); nfInit(); navState();
   document.querySelectorAll("[data-ext]").forEach(a=>{ const u=PROFILES[a.dataset.ext]; if(u){ a.href=u; a.target="_blank"; a.rel="noopener"; a.classList.remove("ph"); } else { a.classList.add("ph"); a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.title="Link coming soon"; } });
 }
 
