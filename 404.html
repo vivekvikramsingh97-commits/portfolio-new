@@ -741,6 +741,12 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 @media (hover:none){a.hlogo::after{display:none}}
 @media (max-width:899px){.lgs{bottom:calc(max(22px,env(safe-area-inset-bottom,0px)) + 76px)}}
 @media (prefers-reduced-motion: reduce){.hlogo{transition:none;opacity:1;transform:none}.lgt{animation:none!important}.lgt2{display:none!important}.lgs{overflow-x:auto}}
+/* AI product cards: the mock-up tilts toward the cursor, the photo drifts the other way inside the frame, and a soft light follows */
+.fxc .im{--rx:0;--ry:0;--gx:50%;--gy:50%;--on:0;position:relative;transform:perspective(1100px) rotateX(calc(var(--ry) * -5deg)) rotateY(calc(var(--rx) * 7deg)) scale(calc(1 + var(--on) * .008));transform-style:preserve-3d;will-change:transform;box-shadow:0 calc(var(--on) * 34px) calc(var(--on) * 60px) calc(var(--on) * -30px) rgba(0,0,0,.45)}
+.fxc .im img,.fxc:hover .im img{transform:scale(calc(1.02 + var(--on) * .07)) translate(calc(var(--rx) * -3.2%),calc(var(--ry) * -3.2%));transition:none}
+.fxc .im::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(42% 52% at var(--gx) var(--gy),rgba(255,255,255,.22),rgba(255,255,255,0) 70%);mix-blend-mode:soft-light;opacity:var(--on)}
+.fxc .im::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(var(--on) * .14))}
+@media (hover:none),(prefers-reduced-motion:reduce){.fxc .im{transform:none;box-shadow:none}.fxc .im img,.fxc:hover .im img{transform:none}.fxc .im::after{display:none}}
 /* one warm accent, used sparingly: the rotating line, a few marks and the reading place */
 :root{--acc:#b0773a;--acc-t:#93612c}
 [data-theme="dark"]{--acc:#d9a56b;--acc-t:#d9a56b}
@@ -5514,6 +5520,20 @@ function loopInit(){
   });
 }
 /* feature recordings: load near the viewport, play only while visible, chapters follow and seek */
+function fxTiltInit(){
+  if(matchMedia("(hover:none),(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".fxc .im").forEach(im=>{ if(im.__tilt) return; im.__tilt=1;
+    const cur={x:0,y:0,o:0}, tgt={x:0,y:0,o:0}; let raf=0;
+    const step=()=>{ const k=.12; cur.x+=(tgt.x-cur.x)*k; cur.y+=(tgt.y-cur.y)*k; cur.o+=(tgt.o-cur.o)*k;
+      im.style.setProperty("--rx",cur.x.toFixed(4)); im.style.setProperty("--ry",cur.y.toFixed(4)); im.style.setProperty("--on",cur.o.toFixed(4));
+      im.style.setProperty("--gx",(50+cur.x*90).toFixed(1)+"%"); im.style.setProperty("--gy",(50+cur.y*90).toFixed(1)+"%");
+      raf=(Math.abs(tgt.x-cur.x)+Math.abs(tgt.y-cur.y)+Math.abs(tgt.o-cur.o)>.001)?requestAnimationFrame(step):0; };
+    const kick=()=>{ if(!raf) raf=requestAnimationFrame(step); };
+    const card=im.closest(".fxc")||im;
+    card.addEventListener("pointermove",e=>{ const r=im.getBoundingClientRect(); tgt.x=Math.max(-.5,Math.min(.5,(e.clientX-r.left)/r.width-.5)); tgt.y=Math.max(-.5,Math.min(.5,(e.clientY-r.top)/r.height-.5)); tgt.o=1; kick(); });
+    card.addEventListener("pointerleave",()=>{ tgt.x=0; tgt.y=0; tgt.o=0; kick(); });
+  });
+}
 function dfrInit(){
   clearInterval(window.__dfr); const box=document.querySelector(".dfr"); if(!box) return;
   const ws=[...box.querySelectorAll(".dfr-w")]; let k=0;
@@ -5844,7 +5864,7 @@ function wire(){
   document.querySelectorAll(".zoom").forEach(z=>z.onclick=()=>openLb(z.dataset.src,z.dataset.cap));
   document.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const tb=b.parentElement.querySelector(".more-rows"); const open=tb.hidden; tb.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer rows":`Show ${tb.rows.length} more rows`; if(lenis) lenis.resize();});
   
-  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); xplrInit(); nfInit(); navState();
+  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); xplrInit(); nfInit(); navState();
   document.querySelectorAll("[data-ext]").forEach(a=>{ const u=PROFILES[a.dataset.ext]; if(u){ a.href=u; a.target="_blank"; a.rel="noopener"; a.classList.remove("ph"); } else { a.classList.add("ph"); a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.title="Link coming soon"; } });
 }
 
