@@ -747,8 +747,8 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 .fxc .im::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,calc(var(--on) * .14))}
 @media (hover:none),(prefers-reduced-motion:reduce){.fxc .im{transform:none;box-shadow:none}.fxc .im img,.fxc:hover .im img{transform:none}.fxc .im::after{display:none}}
 /* one warm accent, used sparingly: the rotating line, a few marks and the reading place */
-:root{--acc:#b0773a;--acc-t:#93612c}
-[data-theme="dark"]{--acc:#d9a56b;--acc-t:#d9a56b}
+:root{--acc:#5b5fe0;--acc-t:#4a4ed2}
+[data-theme="dark"]{--acc:#9ca3ff;--acc-t:#a9afff}
 ::selection{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit}
 .proof dt .pl{color:var(--acc)!important}
 .prin i{color:var(--acc-t)!important}
@@ -792,7 +792,7 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 /* glass: soft colour drifting behind AI products, frosted feature cards with a cursor light, and a glass pill that glides between list rows */
 #work{position:relative;isolation:isolate}
 #app{overflow-x:clip}
-#work::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(28% 34% at 18% 32%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(30% 36% at 82% 62%,rgba(140,120,255,.22),transparent 70%),radial-gradient(22% 26% at 52% 88%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);filter:blur(40px);animation:glDrift 26s ease-in-out infinite alternate}
+#work::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(28% 34% at 18% 32%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(30% 36% at 82% 62%,rgba(240,140,110,.2),transparent 70%),radial-gradient(22% 26% at 52% 88%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);filter:blur(40px);animation:glDrift 26s ease-in-out infinite alternate}
 [data-theme="dark"] #work::before{opacity:.7}
 @keyframes glDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.05)}100%{transform:translate3d(-3%,2%,0) scale(.97)}}
 .fxc{--mx:50%;--my:50%;--gl:0;position:relative;isolation:isolate;background:color-mix(in srgb,var(--ground) 58%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-color:color-mix(in srgb,#fff 60%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 20px 50px -38px rgba(0,0,0,.35)}
@@ -1613,8 +1613,8 @@ body{font-family:var(--font-body);font-weight:400;letter-spacing:var(--ls-body);
 @media (max-width:560px){.works.craft{grid-template-columns:1fr}}
 .works.craft .im{aspect-ratio:4/3}
 /* hero: logos sit on the content width and stay legible, the hint sits under the brain */
-.hlogo i{opacity:.62}
-[data-theme="dark"] .hlogo i{opacity:.66}
+.hlogo i{opacity:.86}
+[data-theme="dark"] .hlogo i{opacity:.84}
 @media (min-width:900px){
  .hint{left:auto;right:max(70px,calc((100% - 1440px)/2 + 70px));text-align:right}
 }
@@ -3575,7 +3575,7 @@ body{font-family:var(--font-body);font-weight:400;letter-spacing:var(--ls-body);
 .kc{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
 .kc-t{position:absolute;left:0;top:0;will-change:transform}
 .kc-t i{position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:4px;
- font:500 14px/1 var(--font-body);font-style:normal;white-space:nowrap;color:#fff;background:var(--acc,#b0773a);
+ font:500 14px/1 var(--font-body);font-style:normal;white-space:nowrap;color:#fff;background:var(--acc,#5b5fe0);
  box-shadow:0 18px 40px -18px rgba(0,0,0,.45);opacity:0;transform:scale(0);
  transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .kc-t i svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-45deg) translateX(-2px);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
@@ -3808,6 +3808,39 @@ button,input,select,textarea{font-family:inherit}
 .dss .ds-bd h3,.aps .apc-top h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.025em;font-size:var(--f24)}
 @media (min-width:640px){#work .vr,#other .vr{align-items:center}#work .vr>*,#other .vr>*{align-self:center}}
 @media (min-width:600px){.giant:not(.v2 *){font-size:clamp(48px,9.2vw,150px);white-space:nowrap}}
+
+/* ===== hero: big headline left, details top right, heat map across the middle ===== */
+.hint{text-transform:none;letter-spacing:0}
+@media (min-width:900px){
+ .hero .pin>.wrap{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto 1fr;align-content:start}
+ .hero .pin>.wrap::before,.hero .pin>.wrap::after{display:none!important}
+ .hero .pin>.wrap>.hl{grid-column:1/9;grid-row:1;align-self:start;margin:0}
+ .hero .hl h1{font-size:clamp(56px,6.6vw,118px)!important;line-height:.92!important;letter-spacing:-.05em!important}
+ .hero .pin>.wrap>.hb{grid-column:9/13;grid-row:1;align-self:start;margin:0!important;padding:.5em 0 0!important;display:block!important;position:static}
+ .hero .hb-l{display:grid!important;gap:14px;font-size:15px;line-height:1.4}
+ .hero .hcta{position:static!important;margin:6px 0 0!important;justify-content:flex-start!important;flex-wrap:wrap!important}
+}
+
+/* hero heat map: a frosted glass lens follows the pointer */
+.hero .brain .hglass{position:absolute;left:0;top:0;width:200px;height:200px;border-radius:50%;pointer-events:none;opacity:0;will-change:transform,opacity;
+ -webkit-backdrop-filter:blur(2.5px) saturate(140%) brightness(1.08);backdrop-filter:blur(2.5px) saturate(140%) brightness(1.08);
+ background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.5),rgba(255,255,255,.1) 38%,rgba(255,255,255,0) 62%),radial-gradient(circle at 70% 82%,rgba(255,255,255,.18),rgba(255,255,255,0) 40%);
+ border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -12px 24px rgba(255,255,255,.12),0 18px 40px -16px rgba(20,24,60,.45)}
+[data-theme="dark"] .hero .brain .hglass{border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 40px -16px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){.hero .brain .hglass{display:none}}
+@media (min-width:900px){ .hero .pin>.wrap>.hb{align-self:end!important;padding:0 0 .9em!important} }
+
+/* phone hero: headline, a short heat map, then the details, all inside the first screen */
+@media (max-width:699px){
+ .hero{min-height:0!important;height:auto!important}
+ .hero .pin{min-height:0!important;height:auto!important}
+ .hero .pin>.wrap{display:grid!important;grid-template-rows:auto clamp(150px,28svh,230px) auto;height:auto!important;min-height:0!important;padding-top:96px!important;padding-bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 84px)!important}
+ .hero .pin>.wrap::before,.hero .pin>.wrap::after{display:none!important}
+ .hero .pin>.wrap>.hl{grid-row:1;margin:0!important}
+ .hero .pin>.wrap>.hb{grid-row:3;margin:0!important;padding:0!important;align-self:start}
+ .hero .hcta{margin-top:16px!important}
+ .hero .lgs{bottom:max(10px,env(safe-area-inset-bottom,0px))!important}
+}
 </style>
 
 <div class="cols" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
@@ -3825,14 +3858,14 @@ button,input,select,textarea{font-family:inherit}
 </div>
 <main id="app" data-pre>
   <section class="hero" id="top"><div class="pin">
-   <div class="brain" role="img" aria-label="The hands from Michelangelo's Creation of Adam, drawn in letters across the screen; hovering decodes them into 0s and 1s and a click sends a ripple"><canvas></canvas></div>
+   <div class="brain" role="img" aria-label="The hands from Michelangelo's Creation of Adam, drawn as a pixel heat map across the screen. The pointer warms it and a click sends a ripple."><canvas></canvas></div>
    <div class="hud" aria-hidden="true"><p></p><p></p></div>
    <nav class="lgs" aria-label="Clients and recognition"><div class="lgt"><span class="hlogo" data-a="0.944" data-ink="0.255" style="--d:0" title="ONGC"><i style="--m:url(logos/ongc.webp)" aria-hidden="true"></i><span class="vh">ONGC</span></span><a class="hlogo" href="/squirrel/" data-scrollto="squirrel" data-a="3.243" data-ink="0.376" data-cap="Squirrel" style="--d:1" title="Squirrel"><i style="--m:url(logos/squirrel.webp)" aria-hidden="true"></i><span class="vh">Squirrel</span></a><a class="hlogo" href="/zbrain/" data-scrollto="zbrain" data-a="5.625" data-ink="0.144" data-cap="ZBrain" style="--d:2" title="The Hackett Group · ZBrain"><i style="--m:url(logos/hackett.webp)" aria-hidden="true"></i><span class="vh">The Hackett Group</span></a><a class="hlogo" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener" data-a="1.122" data-ink="0.359" data-cap="Winner page" style="--d:3" title="DNA Paris Design Awards 2024 · Winner page"><i style="--m:url(logos/dna-paris.webp)" aria-hidden="true"></i><span class="vh">DNA Paris Design Awards 2024</span></a><span class="hlogo" data-a="2.741" data-ink="0.416" style="--d:4" title="Fable"><i style="--m:url(logos/fable.webp)" aria-hidden="true"></i><span class="vh">Fable</span></span><a class="hlogo" href="/ranbhoomi/" data-scrollto="ranbhoomi" data-a="2.609" data-ink="0.142" data-cap="Ranbhoomi Kurukshetra" style="--d:5" title="Sutradhar · Ranbhoomi Kurukshetra"><i style="--m:url(logos/sutradhar.webp)" aria-hidden="true"></i><span class="vh">Sutradhar</span></a><a class="hlogo" href="/ce-agent/" data-scrollto="ce-agent" data-a="3.692" data-ink="0.374" data-cap="CE Agent · Deal Strategy" style="--d:6" title="Microsoft · CE Agent · Deal Strategy"><i style="--m:url(logos/microsoft.webp)" aria-hidden="true"></i><span class="vh">Microsoft</span></a><span class="hlogo" data-a="0.569" data-ink="0.753" style="--d:7" title="The Nai and Company"><i style="--m:url(logos/nai.webp)" aria-hidden="true"></i><span class="vh">The Nai and Company</span></span><span class="hlogo" data-a="0.947" data-ink="0.645" style="--d:8" title="Hum"><i style="--m:url(logos/hum.webp)" aria-hidden="true"></i><span class="vh">Hum</span></span><span class="hlogo" data-a="1.328" data-ink="0.29" style="--d:9" title="Maharashtra Police"><i style="--m:url(logos/maharashtra-police.webp)" aria-hidden="true"></i><span class="vh">Maharashtra Police</span></span><span class="hlogo" data-a="1.197" data-ink="0.437" style="--d:10" title="DK"><i style="--m:url(logos/dk.webp)" aria-hidden="true"></i><span class="vh">DK</span></span></div><div class="lgt lgt2" aria-hidden="true"><span class="hlogo" data-a="0.944" data-ink="0.255" style="--d:0" title="ONGC"><i style="--m:url(logos/ongc.webp)" aria-hidden="true"></i><span class="vh">ONGC</span></span><a class="hlogo" href="/squirrel/" data-scrollto="squirrel" data-a="3.243" data-ink="0.376" data-cap="Squirrel" style="--d:1" title="Squirrel" tabindex="-1"><i style="--m:url(logos/squirrel.webp)" aria-hidden="true"></i><span class="vh">Squirrel</span></a><a class="hlogo" href="/zbrain/" data-scrollto="zbrain" data-a="5.625" data-ink="0.144" data-cap="ZBrain" style="--d:2" title="The Hackett Group · ZBrain" tabindex="-1"><i style="--m:url(logos/hackett.webp)" aria-hidden="true"></i><span class="vh">The Hackett Group</span></a><a class="hlogo" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener" data-a="1.122" data-ink="0.359" data-cap="Winner page" style="--d:3" title="DNA Paris Design Awards 2024 · Winner page" tabindex="-1"><i style="--m:url(logos/dna-paris.webp)" aria-hidden="true"></i><span class="vh">DNA Paris Design Awards 2024</span></a><span class="hlogo" data-a="2.741" data-ink="0.416" style="--d:4" title="Fable"><i style="--m:url(logos/fable.webp)" aria-hidden="true"></i><span class="vh">Fable</span></span><a class="hlogo" href="/ranbhoomi/" data-scrollto="ranbhoomi" data-a="2.609" data-ink="0.142" data-cap="Ranbhoomi Kurukshetra" style="--d:5" title="Sutradhar · Ranbhoomi Kurukshetra" tabindex="-1"><i style="--m:url(logos/sutradhar.webp)" aria-hidden="true"></i><span class="vh">Sutradhar</span></a><a class="hlogo" href="/ce-agent/" data-scrollto="ce-agent" data-a="3.692" data-ink="0.374" data-cap="CE Agent · Deal Strategy" style="--d:6" title="Microsoft · CE Agent · Deal Strategy" tabindex="-1"><i style="--m:url(logos/microsoft.webp)" aria-hidden="true"></i><span class="vh">Microsoft</span></a><span class="hlogo" data-a="0.569" data-ink="0.753" style="--d:7" title="The Nai and Company"><i style="--m:url(logos/nai.webp)" aria-hidden="true"></i><span class="vh">The Nai and Company</span></span><span class="hlogo" data-a="0.947" data-ink="0.645" style="--d:8" title="Hum"><i style="--m:url(logos/hum.webp)" aria-hidden="true"></i><span class="vh">Hum</span></span><span class="hlogo" data-a="1.328" data-ink="0.29" style="--d:9" title="Maharashtra Police"><i style="--m:url(logos/maharashtra-police.webp)" aria-hidden="true"></i><span class="vh">Maharashtra Police</span></span><span class="hlogo" data-a="1.197" data-ink="0.437" style="--d:10" title="DK"><i style="--m:url(logos/dk.webp)" aria-hidden="true"></i><span class="vh">DK</span></span></div></nav>
    <div class="wrap">
     <div class="hl"><h1><span class="mask"><span>Designed around people,</span></span> <span class="mask d2"><span><span class="it">not processes.</span></span></span></h1></div>
     <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr">Currently at <b>The Hackett Group</b>, ex-<b>Microsoft</b><br><b>DNA Paris Design Awards</b> winner, 2024</p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume="">Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a></div></div></div>
    </div>
-   <div class="hint" aria-hidden="true"><span class="hm">Hover to decode · click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
+   <div class="hint" aria-hidden="true"><span class="hm">Hover to warm it up, hold or click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
   </div></section>
 
   <section class="sec wrap" id="intro">
@@ -5200,14 +5233,14 @@ function home(){
   const index=()=>vlist(IXG.map(([g,ids])=>[g,ids.map((id,i)=>{const p=byId[id];return vrow(p,[STATUS[p.id],/\d{4}/.test(p.year||"")?"":p.year].filter(Boolean).join(" · "),false,i)})]));
   return `
   <section class="hero" id="top"><div class="pin">
-   <div class="brain" role="img" aria-label="The hands from Michelangelo&#39;s Creation of Adam, drawn in letters across the screen; hovering decodes them into 0s and 1s and a click sends a ripple"><canvas></canvas></div>
+   <div class="brain" role="img" aria-label="The hands from Michelangelo&#39;s Creation of Adam, drawn as a pixel heat map across the screen. The pointer warms it and a click sends a ripple."><canvas></canvas></div>
    <div class="hud" aria-hidden="true"><p></p><p></p></div>
    ${logoHTML()}
    <div class="wrap">
     <div class="hl"><h1><span class="mask"><span>Designed around people,</span></span> <span class="mask d2"><span><span class="it">not processes.</span></span></span></h1></div>
     <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr">Currently at <b>The Hackett Group</b>, ex-<b>Microsoft</b><br><b>DNA Paris Design Awards</b> winner, 2024</p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div></div></div>
    </div>
-   <div class="hint" aria-hidden="true"><span class="hm">Hover to decode · click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
+   <div class="hint" aria-hidden="true"><span class="hm">Hover to warm it up, hold or click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
   </div></section>
 
   <section class="sec wrap" id="intro">
@@ -5509,13 +5542,14 @@ const smooth=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t)};
 const mix=(a,b,t)=>a+(b-a)*t;
 /* ===== Creation of Adam, drawn in letters across the whole hero ===== */
 /* the chosen composition: the hands float in a soft oval that fades into the page */
-const ADAM_LY=()=>window.ADAM_LAYOUT||{frame:true,noBorder:true,feather:1,ellipse:true,bgA:.4,fy0:8,noCaption:true};
+const ADAM_LY=()=>window.ADAM_LAYOUT||{frame:true,noBorder:true,feather:0,bleed:true,bgA:0,fy0:6,fy0w:64,noCaption:true};
 function adamInit(){
   if(brainStop){ brainStop(); brainStop=null; }
   const hero=document.querySelector(".hero"), box=hero&&hero.querySelector(".brain"); if(!box) return;
   const cv=box.querySelector("canvas"), ctx=cv.getContext("2d"); if(!ctx) return;
   const copy=hero.querySelector(".pin>.wrap"), cue=hero.querySelector(".cue"), hint=hero.querySelector(".hint"), hud=hero.querySelector(".hud");
   const lgs=hero.querySelector(".lgs"), logoEls=lgs?[...lgs.querySelectorAll(".hlogo")]:[];
+  let glass=box.querySelector(".hglass"); if(!glass&&matchMedia("(hover:hover)").matches){ glass=document.createElement("span"); glass.className="hglass"; glass.setAttribute("aria-hidden","true"); box.appendChild(glass); }
   const MONO='ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace';
   const RAMP=" ·.:-=+ocCzZO0", BIN="01";
   const IW=583, IH=309, FX=294/IW, FY=167/IH, BT=.29, BB=.79;   /* fingertip gap, and the band the arms occupy */
@@ -5552,7 +5586,7 @@ function adamInit(){
     const avail=Math.max(120,best[1]-best[0]-(wide?72:16)); gapY=best[0]+(best[1]-best[0])*(wide?(LY.gy||.57):.5);
     const s0=W/IW; S=Math.max(s0*1.03,Math.min(avail/((FB-FT)*IH),s0*(wide?1.5:2.6)));
     if(LY.scale&&wide) S=s0*LY.scale;
-    FR=null; if(LY.frame&&wide){ const fxp=LY.bleed?0:pad; FR={x:Math.round(fxp),y:Math.round(best[0]+(LY.fy0||28)),w:Math.round(W-2*fxp),h:Math.round(best[1]-best[0]-(LY.fy0||28)*2)}; S=Math.max(s0*1.03,(W-2*pad)/IW*1.04); gapY=FR.y+FR.h/2; } fx=wide&&LY.fx?W*LY.fx:W/2+(wide?0:W*.02); fy=gapY+(FY-(FT+FB)/2)*IH*S;
+    FR=null; if(LY.frame){ const fxp=LY.bleed?0:pad; const f0=wide?(LY.fy0w||LY.fy0||28):(LY.fy0||28), f1=LY.fy0||28; FR={x:Math.round(fxp),y:Math.round(best[0]+f0),w:Math.round(W-2*fxp),h:Math.round(best[1]-best[0]-f0-f1)}; S=Math.max(s0*1.03,(W-2*pad)/IW*1.04); gapY=FR.y+FR.h/2; } fx=wide&&LY.fx?W*LY.fx:W/2+(wide?0:W*.02); fy=gapY+(FY-(FT+FB)/2)*IH*S;
     const ox=fx-FX*IW*S, oy=fy-FY*IH*S;
     /* sample the painting into the grid, with the plaster mirrored to fill any space above or below */
     scv.width=gw; scv.height=gh; sctx.fillStyle=PL; sctx.fillRect(0,0,gw,gh);
@@ -5584,12 +5618,12 @@ function adamInit(){
   size(); const ro=new ResizeObserver(()=>size()); ro.observe(box);
   const remeasure=()=>{ if(cv.isConnected) size(); }; try{ document.fonts&&document.fonts.ready.then(remeasure); }catch(e){} setTimeout(remeasure,1300);
   /* pointer: a decoding lens, a gentle parallax, and ripples on click */
-  const ptr={x:-999,y:-999,sx:-999,sy:-999,vx:0,vy:0,on:false,a:0,nx:.5,ny:.5}, rings=[]; let press=null, used=false, sparks=0, nextAuto=2.2, T=reduce?9:0, last=performance.now(), raf=0, hudT=0;
+  const ptr={x:-999,y:-999,sx:-999,sy:-999,vx:0,vy:0,on:false,a:0,nx:.5,ny:.5}, rings=[]; let press=null, heldR=1, HT=null, RG=null, bandA=0, used=false, sparks=0, nextAuto=2.2, T=reduce?9:0, last=performance.now(), raf=0, hudT=0;
   const local=e=>{ const r=box.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top,e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom]; };
   const onMove=e=>{ const [x,y,inside]=local(e); ptr.x=x; ptr.y=y; if(ptr.sx<-900||!ptr.on&&ptr.a<.02){ ptr.sx=x; ptr.sy=y; } if(e.pointerType==="mouse"){ ptr.on=inside; ptr.nx=x/(W||1); ptr.ny=y/(H||1); }
     if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>8) press.moved=true; };
   const onDown=e=>{ if(e.target.closest("a,button")) return; const [x,y,inside]=local(e); if(!inside) return; press={x:e.clientX,y:e.clientY,t:performance.now(),moved:false}; ptr.x=x; ptr.y=y; };
-  const onUp=e=>{ if(press&&!press.moved&&performance.now()-press.t<450){ const [x,y,inside]=local(e); if(inside) ripple(x,y,1); } press=null; if(e.pointerType!=="mouse") ptr.on=false; };
+  const onUp=e=>{ if(press&&!press.moved){ const [x,y,inside]=local(e); if(inside) ripple(x,y,1+Math.min(1.5,(performance.now()-press.t)/1000)); } press=null; if(e.pointerType!=="mouse") ptr.on=false; };
   const onLeave=()=>{ ptr.on=false; };
   addEventListener("pointermove",onMove,{passive:true}); addEventListener("pointerdown",onDown,{passive:true}); addEventListener("pointerup",onUp); document.addEventListener("mouseleave",onLeave);
   function ripple(x,y,str){ rings.push({x,y,t:0,s:str}); if(rings.length>8) rings.shift(); sparks++;
@@ -5603,12 +5637,12 @@ function adamInit(){
     ptr.a+=((ptr.on&&p<.5?1:0)-ptr.a)*.08;
     { const k1=1-Math.exp(-dt*10), ox0=ptr.sx, oy0=ptr.sy; ptr.sx+=(ptr.x-ptr.sx)*k1; ptr.sy+=(ptr.y-ptr.sy)*k1; if(dt>0){ ptr.vx+=((ptr.sx-ox0)/dt-ptr.vx)*.15; ptr.vy+=((ptr.sy-oy0)/dt-ptr.vy)*.15; } }
     const SK=Math.min(1,dt*90), SD=Math.exp(-dt*13), PUSH=cs*.75, DRAG=Math.max(-1,Math.min(1,ptr.vx/900)), DRAGY=Math.max(-1,Math.min(1,ptr.vy/900));
-    if(!reduce&&T>nextAuto){ ripple(fx,fy,.35); nextAuto=T+8; }
-    const RL=Math.max(120,Math.min(200,W*.12)), speed=Math.max(380,W*.36), LIFE=2, RW=Math.max(30,cs*3);
+    
+    const RL=Math.max(110,Math.min(230,W*.14)), speed=Math.max(380,W*.36), DSP=Math.max(900,W*1.5), LIFE=Math.hypot(W,H)/DSP+1.6, RW=Math.max(30,cs*3);
     rings.forEach(g=>g.t+=dt); while(rings.length&&rings[0].t>LIFE) rings.shift();
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
     /* a soft, blurred copy of the painting under the letters */
-    ctx.save(); if(FR){ ctx.beginPath(); const fb=ADAM_LY().feather?2:0; ctx.rect(FR.x+fb,FR.y+fb,FR.w-2*fb,FR.h-2*fb); ctx.clip(); } ctx.globalAlpha=(LT?(FR?(ADAM_LY().bgA??.34):.12):.2)*whole; ctx.imageSmoothingEnabled=true; ctx.drawImage(bg,0,0,W,H); ctx.restore();
+    ctx.save(); if(FR){ ctx.beginPath(); const fb=ADAM_LY().feather?2:0; ctx.rect(FR.x+fb,FR.y+fb,FR.w-2*fb,FR.h-2*fb); ctx.clip(); } ctx.globalAlpha=(FR?(ADAM_LY().bgA??.34):(LT?.12:.2))*whole; ctx.imageSmoothingEnabled=true; ctx.drawImage(bg,0,0,W,H); ctx.restore();
     const LYr=ADAM_LY();
     if(FR&&LYr.feather){ const pc=getComputedStyle(hero).backgroundColor||"#fff", tr=pc.replace("rgb(","rgba(").replace(")",",0)"), F=LYr.feather;
       if(LYr.ellipse){ ctx.save(); ctx.translate(FR.x+FR.w/2,FR.y+FR.h/2); ctx.scale(FR.w/2,FR.h/2); const g=ctx.createRadialGradient(0,0,0,0,0,1); g.addColorStop(0,tr); g.addColorStop(.5,tr); g.addColorStop(1,pc); ctx.fillStyle=g; ctx.fillRect(-1,-1,2,2); ctx.restore(); }
@@ -5618,50 +5652,48 @@ function adamInit(){
       ctx.font=`500 10.5px ${MONO}`; ctx.textAlign="left"; ctx.textBaseline="top"; ctx.fillStyle=`rgba(${LT?"60,50,40":"230,220,200"},${.55*whole})`; const capT="MICHELANGELO, THE CREATION OF ADAM, c. 1512 — RENDERED IN TEXT"; if(LYr.noCaption){} else if(LYr.capC){ ctx.textAlign="center"; ctx.fillText(capT,W/2,FR.y+FR.h+(LYr.capDy||10)); } else ctx.fillText(capT,Math.max(FR.x,pad),FR.y+FR.h+(LYr.capDy||10)); }
     if(whole<.01) return;
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    const FS=cs*(wide0?.8:.86), base=`${LT?400:500} ${FS.toFixed(1)}px ${MONO}`; ctx.font=base;
-    const px=(ptr.nx-.5)*(ptr.a>.01?1:0), py=(ptr.ny-.5)*(ptr.a>.01?1:0), fast=Math.floor(T*12), fx1=[];
-    const n=gw*gh, inkR=LT?0:255;
-    for(let gy=0;gy<gh;gy++) for(let gx=0;gx<gw;gx++){ const i=gy*gw+gx; let k=K[i];
-      let x=(gx+.5)*cs, y=(gy+.5)*cs;
-      /* reveal: letters settle outward from the fingertips */
-      const rv=reduce?1:clamp01((T-REV[i])/.45);
-      /* ripple rings */
-      let rw=0,ox=0,oy=0; for(const g of rings){ const ex=x-g.x, ey=y-g.y, d=Math.hypot(ex,ey)||1, u=(d-g.t*speed)/RW; if(u>-3&&u<3){ const w=Math.exp(-u*u)*(1-g.t/LIFE)*g.s; rw=Math.max(rw,w); const dsp=Math.sin(u*2.2)*w*cs*.55; ox+=ex/d*dsp; oy+=ey/d*dsp; } }
-      /* lens */
-      /* focus: letters near the pointer ease aside on a spring, firm up, and resolve */
-      let lw=0, tx=0, ty=0; if(ptr.a>.01){ const ex=x-ptr.sx, ey=y-ptr.sy, d=Math.hypot(ex,ey)||1; if(d<RL){ lw=(1-d/RL); lw=lw*lw*(3-2*lw)*ptr.a; const pf=Math.sin(Math.PI*Math.min(1,d/RL))*ptr.a; tx=ex/d*pf*PUSH-DRAG*lw*cs*.5; ty=ey/d*pf*PUSH-DRAGY*lw*cs*.5; } }
-      if(tx!==0||ty!==0||DX[i]!==0||DY[i]!==0){ VX[i]=(VX[i]+(tx-DX[i])*SK)*SD; VY[i]=(VY[i]+(ty-DY[i])*SK)*SD; DX[i]+=VX[i]*dt*12; DY[i]+=VY[i]*dt*12; if(Math.abs(DX[i])<.01&&Math.abs(VX[i])<.01&&tx===0){ DX[i]=0; VX[i]=0; } if(Math.abs(DY[i])<.01&&Math.abs(VY[i])<.01&&ty===0){ DY[i]=0; VY[i]=0; } }
-      ox+=DX[i]; oy+=DY[i];
-      k=Math.min(1,k+rw*.35+lw*.2);
-      if(k<.06&&rw<.05&&lw<.05) continue;
-      /* depth parallax: the figures move a little more than the wall */
-      ox+=px*K[i]*14; oy+=py*K[i]*8;
-      /* scroll: letters lift and scatter */
+    /* pixel heat map: the painting read as heat in soft blended colours; the pointer and clicks add heat that eases back */
+    const ST=LT?[[0,[58,66,116]],[.4,[112,128,232]],[.54,[164,132,226]],[.68,[236,136,150]],[.84,[242,150,108]],[1.05,[245,196,112]]]:[[0,[36,42,82]],[.4,[84,100,226]],[.54,[140,104,214]],[.68,[218,104,140]],[.84,[236,124,92]],[1.05,[240,184,96]]];
+    const LIME=LT?[222,244,128]:[206,236,110];
+    const grad=v=>{ if(v<=ST[0][0]) return ST[0][1]; for(let q=1;q<ST.length;q++){ if(v<=ST[q][0]){ const a=ST[q-1],b=ST[q]; let t=(v-a[0])/(b[0]-a[0]); t=t*t*(3-2*t); return [a[1][0]+(b[1][0]-a[1][0])*t,a[1][1]+(b[1][1]-a[1][1])*t,a[1][2]+(b[1][2]-a[1][2])*t]; } } return ST[ST.length-1][1]; };
+    const px=(ptr.nx-.5)*(ptr.a>.01?1:0), py=(ptr.ny-.5)*(ptr.a>.01?1:0);
+    const hold=press&&!press.moved?Math.min(2.6,(performance.now()-press.t)/1000*2.2):0; heldR+=((1+hold)-heldR)*Math.min(1,dt*6);
+    const RLh=RL*heldR, SZ=cs*.84, E=FR?cs*3.2:0, up=1-Math.exp(-dt*16), down=1-Math.exp(-dt*1.6);
+    if(!HT||HT.length!==gw*gh){ HT=new Float32Array(gw*gh); RG=new Float32Array(gw*gh); }
+    const inB=!FR||(ptr.sy>FR.y-cs&&ptr.sy<FR.y+FR.h+cs); bandA+=((inB?1:0)-bandA)*Math.min(1,dt*10); const PA=ptr.a*bandA;
+    if(glass){ glass.style.opacity=(PA*(1-smooth(0,.3,p))).toFixed(3); const D=RLh*1.05; glass.style.width=glass.style.height=D.toFixed(0)+"px"; glass.style.transform=`translate(${(ptr.sx-D/2).toFixed(1)}px,${(ptr.sy-D/2).toFixed(1)}px)`; }
+    for(let gy=0;gy<gh;gy++) for(let gx=0;gx<gw;gx++){ const i=gy*gw+gx;
+      let x=(gx+.5)*cs, y=(gy+.5)*cs; const m0=M[i]; if(m0<.3) continue;
+      if(FR){ const de=Math.min(y-FR.y,FR.y+FR.h-y); if(de<E&&JIT[i]>de/E*1.15) continue; }
+      const rv=reduce?1:clamp01((T-REV[i])/.45); if(rv<=0) continue; if(rv<1&&JIT[i]>rv) continue;
+      /* target heat from ripples and the pointer */
+      let th=0, tr=0, fa=0, fs=1; for(const g of rings){ const dx=x-g.x, d=Math.hypot(dx,y-g.y), tt=g.t-d/(DSP*(.8+.2*Math.min(1.6,g.s)))-JIT[i]*.06; if(tt<=0||tt>1.4) continue;
+        /* domino: tip over fast, rest on the neighbour, then spring back up */
+        let f; if(tt<.2){ const q=tt/.2; f=q*q; } else if(tt<.7) f=1; else { const q=Math.min(1,(tt-.7)/.66); f=Math.max(-.12,(1-q)*(1-q)*(1+2.2*q)-Math.sin(q*Math.PI)*.18*q); }
+        if(Math.abs(f)>Math.abs(fa)){ fa=f; fs=g.x<W/2?1:-1; } th=Math.max(th,.35*Math.max(0,f)); }
+      if(PA>.01){ const d=Math.hypot(x-ptr.sx,y-ptr.sy); if(d<RLh){ let l=1-d/RLh; l=l*l*(3-2*l)*PA; th=Math.max(th,l*.95); const u=Math.abs(l-.36)/.1; if(u<1) tr=Math.max(tr,(1-u)*PA); } }
+      HT[i]+=(th-HT[i])*(th>HT[i]?up:down); RG[i]+=(tr-RG[i])*(tr>RG[i]?up:down*1.4);
+      const cur=Math.sin(gx*.32-gy*.78+T*.9+PH[i]*.35)*.5+.5;
+      const v=K[i]*1.0+cur*.3+(JIT[i]-.5)*.14+HT[i];
+      let c=grad(v); const rg=Math.min(1,RG[i]*1.2); if(rg>.01) c=[c[0]+(LIME[0]-c[0])*rg,c[1]+(LIME[1]-c[1])*rg,c[2]+(LIME[2]-c[2])*rg];
+      let ox=px*K[i]*14, oy=py*K[i]*8;
       if(p>0){ oy-=p*H*.25*(.3+JIT[i]); ox+=(JIT[i]-.5)*p*120; }
-      const m=M[i]*whole*(rv<1?.35+.65*rv:1);
-      let ch;
-      if(rv<1) ch=RAMP[1+Math.floor(hash(gx,gy+fast)*(RAMP.length-1))];
-      else if(lw>.45&&K[i]>.12) ch=BIN[Math.floor(hash(gx+Math.floor(T*3),gy)*2)];
-      else { const slot=Math.floor(T*.6+PH[i]); const j=(hash(gx*7+slot,gy)-.5)*1.3; ch=RAMP[Math.max(0,Math.min(RAMP.length-1,Math.round(k*(RAMP.length-1)+j)))]; }
-      if(ch===" ") continue;
-      /* colour from the painting, deepened on the light wall and lifted on the dark one */
-      const fig=smooth(.08,.4,K[i]), dk=LT?.66-.08*fig:1.25;
-      const gry=(CR[i]+CG[i]+CB[i])/3, sb=1+.9*fig; let r=(gry+(CR[i]-gry)*sb)*dk, g=(gry+(CG[i]-gry)*sb)*dk, b=(gry+(CB[i]-gry)*sb)*dk; if(!LT){ const dg=(r+g+b)/3, ds=1.05, L=1.35+.25*fig; r=Math.min(255,mix((dg+(r-dg)*ds)*L,214,.35)+10); g=Math.min(255,mix((dg+(g-dg)*ds)*L,168,.35)+8); b=Math.min(255,mix((dg+(b-dg)*ds)*L*.92,112,.35)); }
-      if(rw>.02){ const t=Math.min(.6,rw*.8); r=mix(r,LT?150:236,t); g=mix(g,LT?92:178,t); b=mix(b,LT?28:96,t); }
-      if(lw>.02){ const t=lw*.5; r=mix(r,LT?24:236,t); g=mix(g,LT?24:232,t); b=mix(b,LT?28:224,t); }
-      const a=Math.min(1,(LT?(.1+.52*Math.pow(k,.8)):(.12+.74*Math.pow(k,.72)))*m*(1-.14*ptr.a*(1-lw))+(rw*.3+lw*.22)*whole*M[i]);
-      if(a<.03) continue;
-      if(lw>.35||rw>.2){ fx1.push(ch,x+ox,y+oy,r,g,b,a,1+lw*.12,LT?(lw>.6?500:400):(lw>.6?600:500)); continue; }
-      ctx.fillStyle=`rgba(${r|0},${g|0},${b|0},${a.toFixed(2)})`; ctx.fillText(ch,x+ox,y+oy); }
-    for(let q=0;q<fx1.length;q+=9){ ctx.font=`${fx1[q+8]} ${(FS*fx1[q+7]).toFixed(1)}px ${MONO}`; ctx.fillStyle=`rgba(${fx1[q+3]|0},${fx1[q+4]|0},${fx1[q+5]|0},${fx1[q+6].toFixed(2)})`; ctx.fillText(fx1[q],fx1[q+1],fx1[q+2]); }
+      const a=Math.min(1,whole*(rv<1?.6:1)); if(a<.03) continue;
+      const X=x+ox-SZ/2, Y=y+oy-SZ/2;
+      let tilt=fa*1.36; if(fa===0&&!reduce&&JIT[i]>.88){ /* idle: a few tiles rock gently along the current */ const w=Math.sin(T*1.1+PH[i]*1.7+gx*.12-gy*.2); tilt=Math.max(0,w)*.16*(JIT[i]-.88)/.12; fs=(gx+gy)%2?1:-1; } let rot=false; if(Math.abs(tilt)>.004){ rot=true; ctx.save(); const pxv=fs>0?X+SZ:X, pyv=Y+SZ; ctx.translate(pxv,pyv); ctx.rotate(tilt*fs); ctx.translate(-pxv,-pyv); }
+      ctx.fillStyle=`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a.toFixed(2)})`; ctx.fillRect(X,Y,SZ,SZ);
+      /* glass tiles: a thin light edge on top and a soft shade below */
+      ctx.fillStyle=`rgba(255,255,255,${(.22*a).toFixed(2)})`; ctx.fillRect(X,Y,SZ,1.2);
+      ctx.fillStyle=`rgba(0,0,0,${((.1+.18*Math.max(0,fa))*a).toFixed(2)})`; ctx.fillRect(X,Y+SZ-1.2-(rot?SZ*.25*Math.max(0,fa):0),SZ,1.2+(rot?SZ*.25*Math.max(0,fa):0));
+      if(rot) ctx.restore(); }
     /* the spark between the fingertips */
-    const pulse=.5+.5*Math.sin(T*2.4), sa=smooth(1.2,2.2,T)*whole;
-    if(sa>.01){ const gr=ctx.createRadialGradient(fx,fy,0,fx,fy,cs*4.5); gr.addColorStop(0,`rgba(${LT?"214,150,52":"255,206,120"},${(.35+.3*pulse)*sa})`); gr.addColorStop(1,"rgba(214,150,52,0)");
+    const pulse=.5+.5*Math.sin(T*2.4), sa=0;
+    if(sa>.01){ const gr=ctx.createRadialGradient(fx,fy,0,fx,fy,cs*4.5); gr.addColorStop(0,`rgba(255,255,255,${(.55+.3*pulse)*sa})`); gr.addColorStop(1,"rgba(255,255,255,0)");
       ctx.fillStyle=gr; ctx.fillRect(fx-cs*5,fy-cs*5,cs*10,cs*10);
-      ctx.font=`600 ${(cs*(1.1+.35*pulse)).toFixed(1)}px ${MONO}`; ctx.fillStyle=`rgba(${LT?"150,92,20":"255,226,160"},${(.7+.3*pulse)*sa})`; ctx.fillText("✦",fx,fy); }
+      ctx.font=`600 ${(cs*(1.1+.35*pulse)).toFixed(1)}px ${MONO}`; ctx.fillStyle=`rgba(255,255,255,${(.8+.2*pulse)*sa})`; ctx.fillText("✦",fx,fy); }
     if(hud&&(hudT+=dt)>.15&&hud.children.length>=2){ hudT=0;
-      hud.children[0].innerHTML=`Fig. 01 — The touch<br><b>${ptr.a>.5?"Decoding 0 1":used?"Sparks "+String(sparks).padStart(3,"0"):"Hover to decode · click to ripple"}</b>`;
-      hud.children[1].innerHTML=`Grown from letters<br>Sparks: ${String(sparks).padStart(3,"0")}<br>Signal: human ↔ machine<br>Mode: ${ptr.a>.5?"decoding 0 1":"text to image"}`; }
+      hud.children[0].innerHTML=`Fig. 01 · The touch<br><b>${ptr.a>.5?"Warming up":used?"Ripples "+String(sparks).padStart(3,"0"):"Hover to warm · hold and click"}</b>`;
+      hud.children[1].innerHTML=`Read as heat<br>Ripples: ${String(sparks).padStart(3,"0")}<br>Signal: human and machine<br>Mode: ${ptr.a>.5?"hot spot":"heat map"}`; }
     if(copy&&!reduce){ const c=smooth(0,.5,p); copy.style.opacity=1-c; copy.style.transform=`translateY(${-p*90}px)`; }
     if(cue) cue.style.opacity=reduce?0:1-smooth(0,.12,p);
     if(lgs){ const c=reduce?0:smooth(0,.4,p); lgs.style.opacity=1-c; lgs.style.visibility=c>.99?"hidden":""; if(!lgs.classList.contains("in")&&(reduce||T>1.5)) lgs.classList.add("in"); }
