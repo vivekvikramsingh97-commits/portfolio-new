@@ -809,6 +809,15 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 .vr:hover .vr-th{box-shadow:0 10px 22px -16px rgba(0,0,0,.4)}
 @media (hover:none),(prefers-reduced-motion:reduce){#work::before{animation:none}.fxc::after,.fxc::before,.vl-pill{display:none}.vr:hover .vr-th{transform:none;box-shadow:none}}
 @media (max-width:899px){.fxc{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--ground) 82%,transparent)!important}}
+/* phone home: lighter reading */
+.m-only{display:none}
+@media (max-width:639px){
+ #app .m-only{display:block}
+ #app .m-hide{display:none}
+ #work .vr-r,#work .tgs,#other .vr-r,#other .tgs{display:none}
+ #approach .pst-tx p{display:none}
+ .ftn .ft-b nav.ncol.a{display:none!important}
+}
 /* design systems and apps: two separate home sections, each with its own heading */
 .dss .dsx,.aps .apx{margin:var(--s-5) 0 0}
 .dss{scroll-margin-top:90px}
@@ -3800,7 +3809,7 @@ button,input,select,textarea{font-family:inherit}
   </div></section>
 
   <section class="sec wrap" id="intro">
-   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
+   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv m-only">Product design is my depth. I work where mistakes are expensive, in security, AI and B2B SaaS. My range runs from brands and print to an award-winning board game.</p><p class="svc-sub rv m-hide">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
    <dl class="proof rv">
     <div><dt>5<span class="pl">+</span></dt><dd>years designing digital products, from first sketch to production</dd></div>
     <div><dt>6</dt><dd>products I owned end to end, from research to release</dd></div>
@@ -3998,7 +4007,7 @@ button,input,select,textarea{font-family:inherit}
     <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li></ul></div></div></details>
   </section>
   <section class="sec wrap dss" id="systems">
-   <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
+   <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub m-only">Two of the four I’ve built, open in Figma and the live Storybook.</p><p class="svc-sub m-hide">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
    <div class="dsx"><div class="dsx-g"><article class="ds rv ds-strata">
     <a class="ds-st" href="https://www.figma.com/design/YPZvkZXdQopfuVvsYI8wBh/Strata-Design-System?node-id=40002008-450914" target="_blank" rel="noopener" aria-label="Open Strata in Figma"><svg class="dsi" viewBox="0 0 120 100" aria-hidden="true"><g class="dsl" style="--i:0"><path d="M12 76L60 96L108 76V82L60 102L12 82Z" fill="#2f2380"></path><path d="M12 76L60 56L108 76L60 96Z" fill="#3b2d9e"></path></g><g class="dsl" style="--i:1"><path d="M12 59L60 79L108 59V65L60 85L12 65Z" fill="#4a36b0"></path><path d="M12 59L60 39L108 59L60 79Z" fill="#5a44c8"></path></g><g class="dsl" style="--i:2"><path d="M12 42L60 62L108 42V48L60 68L12 48Z" fill="#6a52d8"></path><path d="M12 42L60 22L108 42L60 62Z" fill="#7d66e8"></path></g><g class="dsl" style="--i:3"><path d="M12 25L60 45L108 25V31L60 51L12 31Z" fill="#a998ff"></path><path d="M12 25L60 5L108 25L60 45Z" fill="#c3b8ff"></path></g></svg></a>
     <div class="ds-bd">
@@ -4018,7 +4027,7 @@ button,input,select,textarea{font-family:inherit}
    </article></div></div>
   </section>
   <section class="sec wrap aps" id="apps">
-   <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
+   <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub m-only">So I build too. Play these in your browser or install them on your phone.</p><p class="svc-sub m-hide">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
    <div class="apx"><div class="apx-g"><article class="apc rv" style="--tint:#1d3a33;--lt:#e5efe6">
    <div class="apc-bd">
     <div class="apc-top"><img class="apc-ic" src="apps/ruins-icon.webp" alt="" loading="lazy" decoding="async"><div><p class="ds-k">Pixel-art arcade game</p><h3>Ruins Run</h3></div></div>
@@ -5036,11 +5045,11 @@ const AI={
  git:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"/></svg>',
  info:'<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4M8 4.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'};
 const bldHTML=()=>`<section class="sec wrap dss" id="systems">
-   <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
+   <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub m-only">Two of the four I’ve built, open in Figma and the live Storybook.</p><p class="svc-sub m-hide">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
    ${dsHTML()}
   </section>
   <section class="sec wrap aps" id="apps">
-   <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
+   <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub m-only">So I build too. Play these in your browser or install them on your phone.</p><p class="svc-sub m-hide">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
    ${appsHTML()}
   </section>`;
 const appsHTML=()=>`<div class="apx"><div class="apx-g">${APPS.map(a=>`<article class="apc rv" style="--tint:${a.tint};--lt:${a.light}">
@@ -5175,7 +5184,7 @@ function home(){
   </div></section>
 
   <section class="sec wrap" id="intro">
-   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
+   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv m-only">Product design is my depth. I work where mistakes are expensive, in security, AI and B2B SaaS. My range runs from brands and print to an award-winning board game.</p><p class="svc-sub rv m-hide">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
    <dl class="proof rv">
     <div><dt>5<span class="pl">+</span></dt><dd>years designing digital products, from first sketch to production</dd></div>
     <div><dt>6</dt><dd>products I owned end to end, from research to release</dd></div>
