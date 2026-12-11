@@ -3574,11 +3574,16 @@ body{font-family:var(--font-body);font-weight:400;letter-spacing:var(--ls-body);
 /* cursor: the system pointer stays; a quiet label appears beside it on things worth opening (fine pointers only) */
 .kc{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
 .kc-t{position:absolute;left:0;top:0;will-change:transform}
-.kc-t i{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--font-body);font-style:normal;white-space:nowrap;color:var(--ground);
- background:color-mix(in srgb,var(--ink) 92%,transparent);padding:7px 10px;border-radius:8px;box-shadow:0 8px 24px -12px rgba(0,0,0,.4);
- opacity:0;transform:translateY(4px) scale(.96);transform-origin:0 0;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
-.kc-t i svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
-.kc.on.tag .kc-t i{opacity:1;transform:none}
+.kc-t i{position:absolute;left:0;top:0;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:4px;
+ font:500 14px/1 var(--font-body);font-style:normal;white-space:nowrap;color:#fff;background:var(--acc,#b0773a);
+ box-shadow:0 18px 40px -18px rgba(0,0,0,.45);opacity:0;transform:scale(0);
+ transition:opacity .2s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.kc-t i svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-45deg) translateX(-2px);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.kc-t i svg{order:-1}
+.kc.on.tag .kc-t i{opacity:1;transform:rotate(var(--kr,0deg)) scale(var(--ks,1),calc(2 - var(--ks,1))) rotate(calc(var(--kr,0deg) * -1))}
+.kc.on.tag .kc-t i svg{transform:none}
+html.kc-hide,html.kc-hide *{cursor:none!important}
+@media (prefers-reduced-motion:reduce){.kc-t i{transition:opacity .2s}.kc.on.tag .kc-t i{transform:none}}
 
 /* proof: result lines on cards, and the 30-second case summary */
 .fxc-r{margin:0;font-size:15px;line-height:1.5;color:var(--ink);max-width:34em}
@@ -3783,6 +3788,26 @@ button,input,select,textarea{font-family:inherit}
  .mw-p{height:150px}
  .foot{margin-top:72px}
 }
+
+/* ===== type: Geist headings, after studio-style editorial type ===== */
+@font-face{font-family:"Geist";src:url(fonts/geist.woff2) format("woff2-variations"),url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Fallback";src:local("Arial"),local("Helvetica Neue"),local("Helvetica");size-adjust:102%;ascent-override:94%;descent-override:24%;line-gap-override:0%}
+:root{--font-display:"Geist","Geist Fallback",system-ui,sans-serif}
+.ab-i h4:not(.v2 *),.ab-lead:not(.v2 *),.ab-lead p:not(.v2 *),.ab-q p:not(.v2 *),.abp h1:not(.v2 *),.b-h3:not(.v2 *),.b-h3 span:not(.v2 *),.b-q:not(.v2 *),.cbr-stats b:not(.v2 *),.cs h1:not(.v2 *),.dec header h4:not(.v2 *),.feat h3:not(.v2 *),.foot .cta h2:not(.v2 *),.ft-l b:not(.v2 *),.fx-i h3:not(.v2 *),.fx-n dt:not(.v2 *),.gh h3:not(.v2 *),.giant:not(.v2 *),.hl h1:not(.v2 *),.mk-g:not(.v2 *),.ms-nav a:not(.v2 *),.mw-t>b:not(.v2 *),.nextp h3:not(.v2 *),.ov h4:not(.v2 *),.p3-hd h4:not(.v2 *),.pb h4:not(.v2 *),.pc2-l h4:not(.v2 *),.pg2-i:not(.v2 *),.pg2-l b:not(.v2 *),.pm b:not(.v2 *),.pr-cta>p:not(.v2 *),.pr-sub:not(.v2 *),.prin h4:not(.v2 *),.proof dt:not(.v2 *),.pst-pl b:not(.v2 *),.pst-tx h5:not(.v2 *),.sn-c h4:not(.v2 *),.sn-g b:not(.v2 *),.sn-n dt:not(.v2 *),.stmt:not(.v2 *),.sub-h h3:not(.v2 *),.top .logo:not(.v2 *),.tp-h h4:not(.v2 *),.trio h4:not(.v2 *),.vc blockquote:not(.v2 *),.vr-n b:not(.v2 *),.wk .t span:not(.v2 *),.zc-i.big p:not(.v2 *){font-weight:500!important;letter-spacing:-.032em!important}
+.stmt:not(.v2 *){font-size:clamp(30px,3.5vw,52px);line-height:1.08}
+.hl h1:not(.v2 *){line-height:1.02}
+.vr-n b:not(.v2 *),.fx-i h3:not(.v2 *){letter-spacing:-.03em!important}
+.proof dt:not(.v2 *),.fx-n dt:not(.v2 *),.sn-n dt:not(.v2 *){letter-spacing:-.045em!important}
+
+/* ===== fewer words on the homepage ===== */
+#app .m-only{display:block}
+#app .m-hide{display:none}
+#work .fxc-r,#work .vr-r,#work .tgs,#other .vr-r,#other .tgs,#principles .prin p,#principles .pr-lede,#principles .pr-cta small,#other .mw-d{display:none}
+.ft-h{font-family:var(--font-display);font-weight:500;letter-spacing:-.03em}
+.ft-h .it{font-style:italic}
+.dss .ds-bd h3,.aps .apc-top h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.025em;font-size:var(--f24)}
+@media (min-width:640px){#work .vr,#other .vr{align-items:center}#work .vr>*,#other .vr>*{align-self:center}}
+@media (min-width:600px){.giant:not(.v2 *){font-size:clamp(48px,9.2vw,150px);white-space:nowrap}}
 </style>
 
 <div class="cols" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
@@ -3811,12 +3836,12 @@ button,input,select,textarea{font-family:inherit}
   </div></section>
 
   <section class="sec wrap" id="intro">
-   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv m-only">Product design is my depth. I work where mistakes are expensive, in security, AI and B2B SaaS. My range runs from brands and print to an award-winning board game.</p><p class="svc-sub rv m-hide">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
+   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv m-only">Product design for security, AI and B2B SaaS, where mistakes are expensive.</p><p class="svc-sub rv m-hide">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
    <dl class="proof rv">
-    <div><dt>5<span class="pl">+</span></dt><dd>years designing digital products, from first sketch to production</dd></div>
-    <div><dt>6</dt><dd>products I owned end to end, from research to release</dd></div>
-    <div><dt>20<span class="pl">+</span></dt><dd>clients across UI/UX, websites, branding and AI products</dd></div>
-    <div><dt>4</dt><dd>design systems built from scratch, from tokens to components <button type="button" class="ds-jump" onclick="const t=document.getElementById('systems');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">See two of them <span aria-hidden="true">↓</span></button></dd></div>
+    <div><dt>5<span class="pl">+</span></dt><dd>years in product design</dd></div>
+    <div><dt>6</dt><dd>products owned end to end</dd></div>
+    <div><dt>20<span class="pl">+</span></dt><dd>clients, from AI to brand</dd></div>
+    <div><dt>4</dt><dd>design systems built <button type="button" class="ds-jump" onclick="const t=document.getElementById('systems');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">See two of them <span aria-hidden="true">↓</span></button></dd></div>
    </dl>
   </section>
 
@@ -5186,12 +5211,12 @@ function home(){
   </div></section>
 
   <section class="sec wrap" id="intro">
-   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv m-only">Product design is my depth. I work where mistakes are expensive, in security, AI and B2B SaaS. My range runs from brands and print to an award-winning board game.</p><p class="svc-sub rv m-hide">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
+   <div class="svc-head"><h2 class="lbl">What I do</h2><p class="stmt l rv dfor"><span class="vh">I design for people, whatever the tool.</span><span aria-hidden="true">I design for</span><span class="dfr" aria-hidden="true"><span class="dfr-w on">people, whatever the tool.</span><span class="dfr-w">people making decisions that matter.</span><span class="dfr-w">clarity in complex products.</span><span class="dfr-w">products people rely on every day.</span><span class="dfr-w">people, and for the business they work in.</span></span></p><p class="svc-sub rv m-only">Product design for security, AI and B2B SaaS, where mistakes are expensive.</p><p class="svc-sub rv m-hide">Product design is my depth. I work where mistakes are expensive: security, AI orchestration and B2B SaaS, deciding what an agent shows, when it stops to ask, and how a person stays in control. Across domains, I’ve worked side by side with developers, business analysts, PMs, sellers, marketing and design teams, and guided them to their goals without losing sight of what actually helps the people using the product. My range is the rest of visual communication, from brands and print to board games, with shipped work and an award to show for it. That range is what keeps the products human.</p></div>
    <dl class="proof rv">
-    <div><dt>5<span class="pl">+</span></dt><dd>years designing digital products, from first sketch to production</dd></div>
-    <div><dt>6</dt><dd>products I owned end to end, from research to release</dd></div>
-    <div><dt>20<span class="pl">+</span></dt><dd>clients across UI/UX, websites, branding and AI products</dd></div>
-    <div><dt>4</dt><dd>design systems built from scratch, from tokens to components <button type="button" class="ds-jump" onclick="const t=document.getElementById('systems');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">See two of them <span aria-hidden="true">↓</span></button></dd></div>
+    <div><dt>5<span class="pl">+</span></dt><dd>years in product design</dd></div>
+    <div><dt>6</dt><dd>products owned end to end</dd></div>
+    <div><dt>20<span class="pl">+</span></dt><dd>clients, from AI to brand</dd></div>
+    <div><dt>4</dt><dd>design systems built <button type="button" class="ds-jump" onclick="const t=document.getElementById('systems');if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">See two of them <span aria-hidden="true">↓</span></button></dd></div>
    </dl>
   </section>
 
@@ -6210,12 +6235,13 @@ render(routeKey());
   const h=a.dataset.h||a.getAttribute("href")||"";
   if(h.startsWith("#")&&(a.querySelector("img")||a.closest(".fxc,.vr,.wk,.feat"))&&!a.hasAttribute("data-toc")&&!a.hasAttribute("data-jump")) return "View case"+ARW;
   return ""; };
- const set=t=>{ const l=lab(t); if(l){ if(tx.innerHTML!==l) tx.innerHTML=l; c.classList.add("tag"); } else c.classList.remove("tag");
+ const set=t=>{ const l=lab(t); if(l){ const h=l.replace("View case","View"); if(tx.innerHTML!==h) tx.innerHTML=h; c.classList.add("tag"); document.documentElement.classList.add("kc-hide"); } else { c.classList.remove("tag"); document.documentElement.classList.remove("kc-hide"); }
   const b=t&&t.closest?t.closest(".btn,.hbtn,.pr-cta"):null; if(b!==mag){ mag=red?null:b; kick(); } };
- const tick=()=>{ raf=0; const k=red?1:.28; gx+=(x+16-gx)*k; gy+=(y+20-gy)*k;
+ const tick=()=>{ raf=0; const k=red?1:.2; const vx=(x-gx)*k, vy=(y-gy)*k; gx+=vx; gy+=vy;
   tg.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0)`;
+  if(!red){ const sp=Math.min(Math.hypot(vx,vy)/60,.22); tx.style.setProperty("--ks",(1+sp).toFixed(3)); tx.style.setProperty("--kr",(Math.atan2(vy,vx)*180/Math.PI).toFixed(1)+"deg"); }
   if(mag&&!M.has(mag)) M.set(mag,{x:0,y:0});
-  let busy=Math.abs(x+16-gx)+Math.abs(y+20-gy)>.2;
+  let busy=Math.abs(x-gx)+Math.abs(y-gy)>.2;
   for(const [el,m] of M){ let tx=0,ty=0;
    if(el===mag&&on){ const r=el.getBoundingClientRect(); tx=Math.max(-.5,Math.min(.5,(x-(r.left+r.width/2))/r.width))*6; ty=Math.max(-.5,Math.min(.5,(y-(r.top+r.height/2))/r.height))*4; }
    m.x+=(tx-m.x)*.18; m.y+=(ty-m.y)*.18; el.style.translate=`${m.x.toFixed(2)}px ${m.y.toFixed(2)}px`;
@@ -6223,12 +6249,12 @@ render(routeKey());
   if(busy&&(on||M.size)) raf=requestAnimationFrame(tick); };
  const kick=()=>{ if(!raf) raf=requestAnimationFrame(tick); };
  addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"){ on=false; c.classList.remove("on"); return; }
-  x=e.clientX; y=e.clientY; if(!on){ on=true; gx=x+16; gy=y+20; c.classList.add("on"); set(e.target); } kick(); },{passive:true});
+  x=e.clientX; y=e.clientY; if(!on){ on=true; gx=x; gy=y; c.classList.add("on"); set(e.target); } kick(); },{passive:true});
  document.addEventListener("pointerover",e=>{ if(e.pointerType==="mouse") set(e.target); },{passive:true});
- document.addEventListener("mouseout",e=>{ if(!e.relatedTarget){ on=false; c.classList.remove("on"); mag=null; kick(); } });
+ document.addEventListener("mouseout",e=>{ if(!e.relatedTarget){ on=false; c.classList.remove("on"); document.documentElement.classList.remove("kc-hide"); mag=null; kick(); } });
  addEventListener("blur",()=>{ on=false; c.classList.remove("on"); });
  addEventListener("scroll",()=>{ if(on) set(document.elementFromPoint(x,y)); },{passive:true});
- addEventListener("hashchange",()=>{ c.classList.remove("tag"); for(const [el] of M) el.style.translate=""; M.clear(); mag=null; });
+ addEventListener("hashchange",()=>{ c.classList.remove("tag"); document.documentElement.classList.remove("kc-hide"); for(const [el] of M) el.style.translate=""; M.clear(); mag=null; });
 })();
 
 /* phone menu: one button opens every destination, closes on choice, Escape or a wider screen */
