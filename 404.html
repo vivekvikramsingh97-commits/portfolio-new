@@ -764,11 +764,125 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 .dfr-w.on{opacity:1;transform:none;filter:none}
 .dfr-w.out{opacity:0;transform:translateY(-.45em);filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){.dfr-w{transition:none;filter:none}}
+/* footer: one line to start a conversation, the email, and icons for LinkedIn, GitHub and email */
+.ftn{padding-block:clamp(56px,7vw,88px) 0;margin-top:clamp(80px,9vw,128px)}
+.ftn .ft-k{margin:0 0 14px;font:400 13px/1 var(--font-mono);letter-spacing:var(--ls-meta);color:var(--acc)}
+.ftn .ft-h{margin:0;font-size:var(--f44);line-height:1.08;letter-spacing:var(--ls-head);font-weight:500;color:var(--night-ink)}
+.ftn .ft-h .it{color:var(--acc)}
+.ftn .ft-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-top:22px}
+.ftn .ft-mailrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;font-size:17px;color:var(--night-ink)}
+.ftn #copy{all:unset;cursor:pointer;min-height:0!important;font-size:14px;color:var(--night-ink2);border-bottom:1px solid rgba(255,255,255,.24);padding-bottom:1px}
+.ftn #copy:hover{color:var(--night-ink);border-bottom-color:var(--acc)}
+.ftn #copy:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ftn .ft-ics{display:flex;gap:10px}
+.ftn .ft-i{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--night-ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease),transform .35s var(--ease)}
+.ftn .ft-i svg{width:18px;height:18px}
+.ftn .ft-i:hover,.ftn .ft-i:focus-visible{background:var(--acc);color:#141312;box-shadow:none;transform:translateY(-2px)}
+.ftn .ft-i:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ftn .ft-i::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;font-size:13px;line-height:1;padding:6px 9px;border-radius:99px;background:var(--night-ink);color:#141312;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.ftn .ft-i:hover::after,.ftn .ft-i:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.ftn .ft-i[data-tip=""]::after{display:none}
+.ftn .ft-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:clamp(32px,4vw,48px);padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.ftn .ft-b .ncol.a{display:flex!important;flex-wrap:wrap;gap:8px 24px!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;grid-column:auto!important}
+.ftn .ft-b .ncol.a a{display:inline!important;min-height:0!important;border:0!important;color:var(--night-ink2);font-size:15px}
+.ftn .ft-b .ncol.a a:hover{color:var(--night-ink)}
+.ftn .ft-top{color:var(--night-ink2);font-size:15px;text-decoration:none}
+.ftn .ft-top:hover{color:var(--acc)}
+.ftn .giant{margin-top:clamp(28px,4vw,48px)}
+@media (max-width:560px){.ftn .ft-h{font-size:var(--f32)}.ftn .ft-mailrow{font-size:15px}}
+/* glass: soft colour drifting behind AI products, frosted feature cards with a cursor light, and a glass pill that glides between list rows */
+#work{position:relative;isolation:isolate}
+#work::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(28% 34% at 18% 32%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(30% 36% at 82% 62%,rgba(140,120,255,.22),transparent 70%),radial-gradient(22% 26% at 52% 88%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);filter:blur(40px);animation:glDrift 26s ease-in-out infinite alternate}
+[data-theme="dark"] #work::before{opacity:.7}
+@keyframes glDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.05)}100%{transform:translate3d(-3%,2%,0) scale(.97)}}
+.fxc{--mx:50%;--my:50%;--gl:0;position:relative;isolation:isolate;background:color-mix(in srgb,var(--ground) 58%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-color:color-mix(in srgb,#fff 60%,transparent)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 20px 50px -38px rgba(0,0,0,.35)}
+[data-theme="dark"] .fxc{background:color-mix(in srgb,var(--ground) 52%,transparent)!important;border-color:rgba(255,255,255,.1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -38px rgba(0,0,0,.6)}
+.fxc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:var(--gl);transition:opacity .4s var(--ease);background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.42),transparent 60%)}
+[data-theme="dark"] .fxc::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.07),transparent 60%)}
+.fxc::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:2;padding:1px;opacity:var(--gl);transition:opacity .4s var(--ease);background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--acc) 85%,transparent),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fxc>*{position:relative;z-index:1}
+.vl ul{position:relative}
+.vl-pill{position:absolute;left:-16px;right:-16px;top:0;height:0;z-index:0;pointer-events:none;border-radius:16px;opacity:0;background:color-mix(in srgb,var(--ink) 4%,transparent);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px -24px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),opacity .3s var(--ease)}
+[data-theme="dark"] .vl-pill{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 14px 30px -24px rgba(0,0,0,.6)}
+.vl li{position:relative;z-index:1}
+.vr-th{transition:width .6s cubic-bezier(.2,.7,.1,1),border-radius .6s var(--ease),transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .5s var(--ease)}
+.vr:hover .vr-th{box-shadow:0 10px 22px -16px rgba(0,0,0,.4)}
+@media (hover:none),(prefers-reduced-motion:reduce){#work::before{animation:none}.fxc::after,.fxc::before,.vl-pill{display:none}.vr:hover .vr-th{transform:none;box-shadow:none}}
+@media (max-width:899px){.fxc{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--ground) 82%,transparent)!important}}
+/* design systems and apps: two separate home sections, each with its own heading */
+.dss .dsx,.aps .apx{margin:var(--s-5) 0 0}
+.dss{scroll-margin-top:90px}
+.apc{--pad:28px;position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 160px;column-gap:24px;min-height:300px;padding:var(--pad) var(--pad) 0;border-radius:20px;background:var(--lt);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+[data-theme="dark"] .apc{background:color-mix(in srgb,var(--tint) 62%,var(--ground));box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.apc:hover{transform:translateY(-3px);box-shadow:0 24px 44px -30px rgba(0,0,0,.45)}
+.apc-bd{display:flex;flex-direction:column;gap:14px;padding-bottom:var(--pad);min-width:0}
+.apc .ap-p{min-height:calc(1.45em * 2);margin:0}
+.apc .ap-a{margin-top:0}
+.apc-top{display:flex;align-items:center;gap:14px}
+.apc-top h3{margin:4px 0 0;font-size:var(--f24);letter-spacing:-.018em;line-height:1.05}
+.apc-ic{width:60px;height:60px;border-radius:16px;box-shadow:0 8px 18px -10px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.apc:hover .apc-ic{transform:rotate(-7deg) scale(1.06)}
+.apc-x{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:auto;padding-top:4px}
+.apc-l{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:2px}
+.apc-l svg{width:14px;height:14px}
+.apc-l:hover,.apc-l:focus-visible{border-bottom-color:var(--acc)}
+.apc-l:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.apc-ph{all:unset;cursor:pointer;align-self:stretch;position:relative;width:160px;min-height:200px;border-radius:26px 26px 0 0;overflow:hidden;background:#111;padding:7px 7px 0;box-sizing:border-box;box-shadow:0 -10px 30px -16px rgba(0,0,0,.5);transform:translateY(10px);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.apc-ph img{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 7px);object-fit:cover;object-position:top;border-radius:20px 20px 0 0}
+.apc:hover .apc-ph{transform:translateY(0)}
+.apc-ph:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:1240px){.apx-g{grid-template-columns:1fr;max-width:640px}}
+@media (max-width:560px){.apc{--pad:20px;grid-template-columns:1fr;row-gap:18px}.apc-bd{padding-bottom:0}.apc .ap-p{min-height:0}.apc-ph{justify-self:center;width:150px;min-height:0;height:190px}}
+@media (prefers-reduced-motion:reduce){.apc,.apc-ic,.apc-ph{transition:none}}
+/* apps you can try: two cards in the same family as the design systems, with a details dialog of screens */
+.apx{margin:var(--s-4) 0 var(--s-4);scroll-margin-top:110px}
+.apx-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ap{--c:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px;border-radius:16px;background:var(--lt);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tint) 12%,transparent);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+[data-theme="dark"] .ap{background:color-mix(in srgb,var(--tint) 55%,var(--ground));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ap:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tint) 26%,transparent),0 18px 36px -24px rgba(0,0,0,.4)}
+.ap-ic{all:unset;cursor:pointer;width:84px;height:84px;border-radius:22px;overflow:hidden;box-shadow:0 10px 22px -12px rgba(0,0,0,.55);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.ap-ic img{width:100%;height:100%;display:block}
+.ap:hover .ap-ic{transform:rotate(-6deg) scale(1.06)}
+.ap-ic:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ap-bd{display:grid;gap:6px;min-width:0}
+.ap-bd h3{font-size:var(--f20);letter-spacing:-.016em;line-height:1.1;margin:0}
+.ap-p{margin:0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.ap-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ap-b{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:99px;font-size:13px;line-height:1;color:var(--ink);text-decoration:none;background:var(--ground);box-shadow:inset 0 0 0 1px var(--rule);transition:background .2s var(--ease),color .2s var(--ease)}
+.ap-b svg{width:14px;height:14px;flex:none}
+.ap-b small{font-size:13px;color:var(--ink3)}
+a.ap-b:hover,a.ap-b:focus-visible{background:var(--ink);color:var(--ground)}
+a.ap-b:hover small{color:inherit}
+.ap-soon{color:var(--ink3);background:transparent;box-shadow:none;border:1px dashed color-mix(in srgb,var(--ink) 28%,transparent)}
+.ap-x{display:flex;flex-direction:column;gap:8px;align-self:center}
+.ap .ds-ib{--c:var(--ink);--cr:var(--rule)}
+.ap .ds-ib:hover,.ap .ds-ib:focus-visible{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.ap .ds-ib::after{left:auto;right:calc(100% + 8px);bottom:auto;top:50%;transform:translate(4px,-50%)}
+.ap .ds-ib:hover::after,.ap .ds-ib:focus-visible::after{transform:translate(0,-50%)}
+.apd{border:0;padding:0;border-radius:20px;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 48px);background:var(--ground);color:var(--ink);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.apd::backdrop{background:rgba(10,10,10,.55);backdrop-filter:blur(6px)}
+.apd[open]{animation:apdIn .45s var(--ease)}
+@keyframes apdIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.apd-in{padding:22px;display:grid;gap:18px}
+.apd-hd{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center}
+.apd-hd img{width:56px;height:56px;border-radius:15px}
+.apd-hd h3{margin:4px 0 0;font-size:var(--f24);letter-spacing:-.018em}
+.apd-x{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font-size:24px;line-height:1;box-shadow:inset 0 0 0 1px var(--rule)}
+.apd-x:hover,.apd-x:focus-visible{background:var(--ink);color:var(--ground)}
+.apd-sh{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.apd-sh figure{margin:0;flex:0 0 172px;scroll-snap-align:start;display:grid;gap:8px}
+.apd-sh img{width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:18px;box-shadow:0 0 0 5px #111,0 0 0 6px rgba(255,255,255,.08),0 14px 28px -14px rgba(0,0,0,.6);margin:6px}
+.apd-sh figcaption{font-size:13px;color:var(--ink3);text-align:center;margin-top:6px}
+.apd-f{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.apd-st{margin:0;font-size:13px;color:var(--ink3)}
+@media (max-width:1240px){.apx-g{grid-template-columns:1fr;max-width:640px}}
+@media (max-width:560px){.ap{grid-template-columns:64px minmax(0,1fr);gap:12px 14px}.ap-ic{width:64px;height:64px;border-radius:17px}.ap-x{grid-column:2;flex-direction:row}.ap .ds-ib::after{display:none}.apd-in{padding:16px}.apd-sh figure{flex-basis:148px}}
+@media (prefers-reduced-motion:reduce){.ap,.ap-ic,.apd[open]{transition:none;animation:none}}
 /* design systems inside Range: two small filled cards with a drawn mark that moves on hover */
 .dsx{margin:var(--s-5) 0 var(--s-4);scroll-margin-top:110px}
 .dsx-s{display:block;margin-top:4px;font-weight:400;color:var(--ink3);font-size:15px}
 .dsx-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.ds{--c:#fff;--c3:rgba(255,255,255,.66);--cr:rgba(255,255,255,.24);display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;padding:10px 14px 10px 10px;border-radius:16px;color:var(--c);position:relative;overflow:hidden;isolation:isolate;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.ds{--c:#fff;--c3:rgba(255,255,255,.66);--cr:rgba(255,255,255,.24);display:grid;grid-template-columns:136px minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 14px 10px 10px;border-radius:16px;color:var(--c);position:relative;overflow:hidden;isolation:isolate;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .ds:hover{transform:translateY(-2px);box-shadow:0 18px 36px -22px rgba(0,0,0,.45)}
 .ds-strata{background:radial-gradient(90% 140% at 12% 50%,#3d2f8f 0%,#221a52 55%,#15112e 100%)}
 .ds-acorn{--c:#0f2a18;--c3:rgba(15,42,24,.64);--cr:rgba(15,42,24,.2);background:radial-gradient(90% 140% at 12% 50%,#d4f3da 0%,#bfe9c8 55%,#a9dfb6 100%)}
@@ -793,6 +907,7 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 .ds-n b{font-weight:500;color:var(--c)}
 .ds-a{display:flex;gap:8px;align-self:center}
 .ds-ib{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--cr);color:var(--c);transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+button.ds-ib{background:transparent;padding:0;font:inherit;cursor:pointer;appearance:none}
 .ds-ib svg{width:13px;height:13px}
 .ds-fg svg{width:9px;height:13px}.ds-sb svg{width:13px;height:15px}
 .ds-strata .ds-ib:hover,.ds-strata .ds-ib:focus-visible{background:#fff;color:#221a52;border-color:#fff}
@@ -3804,23 +3919,6 @@ button,input,select,textarea{font-family:inherit}
     <span class="vr-s"><span class="vr-d">A strategy board game based on the Mahabharata</span><span class="vr-r">DNA Paris Design Awards winner, 2024. Sold through 4 stores, and still recommended in 2026.</span><span class="tgs"><span class="tg">Board game</span><span class="tg">Art direction</span><span class="tg">DNA Paris 2024</span></span></span>
     <span class="vr-y">2024</span>
     <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li></ul></div></div>
-     <div class="dsx" id="systems"><p class="vl-gl">Design systems <span class="dsx-s">Two of the four I’ve built, open in Figma and Storybook</span></p><div class="dsx-g"><article class="ds rv ds-strata">
-    <a class="ds-st" href="https://www.figma.com/design/YPZvkZXdQopfuVvsYI8wBh/Strata-Design-System?node-id=40002008-450914" target="_blank" rel="noopener" aria-label="Open Strata in Figma"><svg class="dsi" viewBox="0 0 120 100" aria-hidden="true"><g class="dsl" style="--i:0"><path d="M12 76L60 96L108 76V82L60 102L12 82Z" fill="#2f2380"></path><path d="M12 76L60 56L108 76L60 96Z" fill="#3b2d9e"></path></g><g class="dsl" style="--i:1"><path d="M12 59L60 79L108 59V65L60 85L12 65Z" fill="#4a36b0"></path><path d="M12 59L60 39L108 59L60 79Z" fill="#5a44c8"></path></g><g class="dsl" style="--i:2"><path d="M12 42L60 62L108 42V48L60 68L12 48Z" fill="#6a52d8"></path><path d="M12 42L60 22L108 42L60 62Z" fill="#7d66e8"></path></g><g class="dsl" style="--i:3"><path d="M12 25L60 45L108 25V31L60 51L12 31Z" fill="#a998ff"></path><path d="M12 25L60 5L108 25L60 45Z" fill="#c3b8ff"></path></g></svg></a>
-    <div class="ds-bd">
-     <p class="ds-k">For CrestOS</p>
-     <h3>Strata</h3>
-     <p class="ds-n"><span><b>100</b> components</span><span><b>232</b> variables</span><span><b>2</b> themes</span></p>
-    </div>
-    <div class="ds-a"><a class="ds-ib ds-sb" href="https://vivekvikramsingh97-commits.github.io/strata-design-system/" target="_blank" rel="noopener" aria-label="Strata: Live Storybook" data-tip="Live Storybook"><svg viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M2 1.5h9.5V14.5H2a.8.8 0 0 1-.8-.8V2.3A.8.8 0 0 1 2 1.5z" stroke="currentColor" stroke-width="1.3"></path><path d="M9 1.5v3.2l-1-.8-1 .8V1.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path><path d="M8.6 7.3c-.3-.5-1-.7-1.6-.6-.7.1-1.1.5-1.1 1 0 1.3 2.9.7 2.9 2.1 0 .6-.6 1.1-1.5 1.1-.7 0-1.3-.3-1.6-.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path></svg></a><a class="ds-ib ds-fg" href="https://www.figma.com/design/YPZvkZXdQopfuVvsYI8wBh/Strata-Design-System?node-id=40002008-450914" target="_blank" rel="noopener" aria-label="Open Strata in Figma" data-tip="Open in Figma"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M3 0h3v6H3a3 3 0 0 1 0-6zM6 0h3a3 3 0 0 1 0 6H6zM3 6h3v6H3a3 3 0 0 1 0-6zM9 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 12h3v3a3 3 0 1 1-3-3z" fill="currentColor"></path></svg></a><a class="ds-ib" href="/crestos/" aria-label="Read the CrestOS case study" data-tip="CrestOS case"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
-   </article><article class="ds rv ds-acorn">
-    <a class="ds-st" href="https://www.figma.com/design/LckX75vhA9kQJAQuR4bxl7/Acorn-Design-System?node-id=1-13857" target="_blank" rel="noopener" aria-label="Open Acorn in Figma"><svg class="dsi" viewBox="0 0 100 100" aria-hidden="true"><g class="dsa-n"><path d="M22 54H78C78 76 63 90 50 95C37 90 22 76 22 54Z" fill="#6fd77f"></path><path d="M34 62C35 72 40 80 46 84" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"></path></g><g class="dsa-c"><path d="M53 16C53 10 57 6 62 5" stroke="#007d3f" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M12 44C12 27 30 16 50 16C70 16 88 27 88 44C88 48 85 50 81 50H19C15 50 12 48 12 44Z" fill="#007d3f"></path></g></svg></a>
-    <div class="ds-bd">
-     <p class="ds-k">For Squirrel</p>
-     <h3>Acorn</h3>
-     <p class="ds-n"><span><b>70</b> components</span><span><b>711</b> variables</span><span><b>1</b> theme</span></p>
-    </div>
-    <div class="ds-a"><a class="ds-ib ds-sb" href="https://vivekvikramsingh97-commits.github.io/acorn-design-system/" target="_blank" rel="noopener" aria-label="Acorn: Live Storybook" data-tip="Live Storybook"><svg viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M2 1.5h9.5V14.5H2a.8.8 0 0 1-.8-.8V2.3A.8.8 0 0 1 2 1.5z" stroke="currentColor" stroke-width="1.3"></path><path d="M9 1.5v3.2l-1-.8-1 .8V1.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path><path d="M8.6 7.3c-.3-.5-1-.7-1.6-.6-.7.1-1.1.5-1.1 1 0 1.3 2.9.7 2.9 2.1 0 .6-.6 1.1-1.5 1.1-.7 0-1.3-.3-1.6-.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path></svg></a><a class="ds-ib ds-fg" href="https://www.figma.com/design/LckX75vhA9kQJAQuR4bxl7/Acorn-Design-System?node-id=1-13857" target="_blank" rel="noopener" aria-label="Open Acorn in Figma" data-tip="Open in Figma"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M3 0h3v6H3a3 3 0 0 1 0-6zM6 0h3a3 3 0 0 1 0 6H6zM3 6h3v6H3a3 3 0 0 1 0-6zM9 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 12h3v3a3 3 0 1 1-3-3z" fill="currentColor"></path></svg></a><a class="ds-ib" href="/squirrel/" aria-label="Read the Squirrel case study" data-tip="Squirrel case"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
-   </article></div></div>
      <details class="mw"><summary class="mw-s"><span class="mw-t"><b class="mw-o">15 more projects</b><b class="mw-c">Showing all 15 projects</b><small class="mw-d">From security AI tools to posters, packaging and card games.</small><span class="mw-g"><span>Security AI<i>3</i></span><span>Concepts<i>2</i></span><span>Brand and craft<i>10</i></span></span><span class="mw-b"><i aria-hidden="true"></i><span class="mw-o">Show all 15</span><span class="mw-c">Show fewer</span></span></span><span class="mw-p" aria-hidden="true"><span class="mw-w"><span class="mw-r"><img src="img/25-220.webp" alt="" loading="lazy" decoding="async"><img src="x/vd/thumb.webp" alt="" loading="lazy" decoding="async"><img src="img/29-71.webp" alt="" loading="lazy" decoding="async"><img src="img/26-255.webp" alt="" loading="lazy" decoding="async"><img src="img/29-93.webp" alt="" loading="lazy" decoding="async"><img src="x/uv/thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="mw-r"><img src="img/25-10.webp" alt="" loading="lazy" decoding="async"><img src="img/29-115.webp" alt="" loading="lazy" decoding="async"><img src="x/sp/thumb.webp" alt="" loading="lazy" decoding="async"><img src="img/26-10.webp" alt="" loading="lazy" decoding="async"><img src="img/29-104.webp" alt="" loading="lazy" decoding="async"><img src="img/29-82.webp" alt="" loading="lazy" decoding="async"></span></span></span></summary>
      <div class="vl"><div class="vl-g"><p class="vl-gl">Security AI</p><ul><li class="rv" style="--d:0ms"><a class="vr" href="/advanced-hunting/">
     <span class="vr-th"><img src="img/25-220.webp" alt="" loading="lazy" decoding="async"></span>
@@ -3899,15 +3997,71 @@ button,input,select,textarea{font-family:inherit}
     <span class="vr-y"></span>
     <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li></ul></div></div></details>
   </section>
-</main>
-<footer class="foot" id="contact"><div class="wrap">
-  <div class="row12">
-    <div class="cta">
-      <h2>Making something people rely on? <span class="it">Let’s talk.</span></h2>
-      <div class="mail"><span id="mail">projects.vivekvikramsingh@gmail.com</span><button id="copy" type="button">Copy email</button></div>
+  <section class="sec wrap dss" id="systems">
+   <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
+   <div class="dsx"><div class="dsx-g"><article class="ds rv ds-strata">
+    <a class="ds-st" href="https://www.figma.com/design/YPZvkZXdQopfuVvsYI8wBh/Strata-Design-System?node-id=40002008-450914" target="_blank" rel="noopener" aria-label="Open Strata in Figma"><svg class="dsi" viewBox="0 0 120 100" aria-hidden="true"><g class="dsl" style="--i:0"><path d="M12 76L60 96L108 76V82L60 102L12 82Z" fill="#2f2380"></path><path d="M12 76L60 56L108 76L60 96Z" fill="#3b2d9e"></path></g><g class="dsl" style="--i:1"><path d="M12 59L60 79L108 59V65L60 85L12 65Z" fill="#4a36b0"></path><path d="M12 59L60 39L108 59L60 79Z" fill="#5a44c8"></path></g><g class="dsl" style="--i:2"><path d="M12 42L60 62L108 42V48L60 68L12 48Z" fill="#6a52d8"></path><path d="M12 42L60 22L108 42L60 62Z" fill="#7d66e8"></path></g><g class="dsl" style="--i:3"><path d="M12 25L60 45L108 25V31L60 51L12 31Z" fill="#a998ff"></path><path d="M12 25L60 5L108 25L60 45Z" fill="#c3b8ff"></path></g></svg></a>
+    <div class="ds-bd">
+     <p class="ds-k">For CrestOS</p>
+     <h3>Strata</h3>
+     <p class="ds-n"><span><b>100</b> components</span><span><b>232</b> variables</span><span><b>2</b> themes</span></p>
     </div>
-    <nav class="ncol a" aria-label="Footer"></nav>
+    <div class="ds-a"><a class="ds-ib ds-sb" href="https://vivekvikramsingh97-commits.github.io/strata-design-system/" target="_blank" rel="noopener" aria-label="Strata: Live Storybook" data-tip="Live Storybook"><svg viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M2 1.5h9.5V14.5H2a.8.8 0 0 1-.8-.8V2.3A.8.8 0 0 1 2 1.5z" stroke="currentColor" stroke-width="1.3"></path><path d="M9 1.5v3.2l-1-.8-1 .8V1.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path><path d="M8.6 7.3c-.3-.5-1-.7-1.6-.6-.7.1-1.1.5-1.1 1 0 1.3 2.9.7 2.9 2.1 0 .6-.6 1.1-1.5 1.1-.7 0-1.3-.3-1.6-.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path></svg></a><a class="ds-ib ds-fg" href="https://www.figma.com/design/YPZvkZXdQopfuVvsYI8wBh/Strata-Design-System?node-id=40002008-450914" target="_blank" rel="noopener" aria-label="Open Strata in Figma" data-tip="Open in Figma"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M3 0h3v6H3a3 3 0 0 1 0-6zM6 0h3a3 3 0 0 1 0 6H6zM3 6h3v6H3a3 3 0 0 1 0-6zM9 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 12h3v3a3 3 0 1 1-3-3z" fill="currentColor"></path></svg></a><a class="ds-ib" href="/crestos/" aria-label="Read the CrestOS case study" data-tip="CrestOS case"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
+   </article><article class="ds rv ds-acorn">
+    <a class="ds-st" href="https://www.figma.com/design/LckX75vhA9kQJAQuR4bxl7/Acorn-Design-System?node-id=1-13857" target="_blank" rel="noopener" aria-label="Open Acorn in Figma"><svg class="dsi" viewBox="0 0 100 100" aria-hidden="true"><g class="dsa-n"><path d="M22 54H78C78 76 63 90 50 95C37 90 22 76 22 54Z" fill="#6fd77f"></path><path d="M34 62C35 72 40 80 46 84" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"></path></g><g class="dsa-c"><path d="M53 16C53 10 57 6 62 5" stroke="#007d3f" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M12 44C12 27 30 16 50 16C70 16 88 27 88 44C88 48 85 50 81 50H19C15 50 12 48 12 44Z" fill="#007d3f"></path></g></svg></a>
+    <div class="ds-bd">
+     <p class="ds-k">For Squirrel</p>
+     <h3>Acorn</h3>
+     <p class="ds-n"><span><b>70</b> components</span><span><b>711</b> variables</span><span><b>1</b> theme</span></p>
+    </div>
+    <div class="ds-a"><a class="ds-ib ds-sb" href="https://vivekvikramsingh97-commits.github.io/acorn-design-system/" target="_blank" rel="noopener" aria-label="Acorn: Live Storybook" data-tip="Live Storybook"><svg viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M2 1.5h9.5V14.5H2a.8.8 0 0 1-.8-.8V2.3A.8.8 0 0 1 2 1.5z" stroke="currentColor" stroke-width="1.3"></path><path d="M9 1.5v3.2l-1-.8-1 .8V1.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path><path d="M8.6 7.3c-.3-.5-1-.7-1.6-.6-.7.1-1.1.5-1.1 1 0 1.3 2.9.7 2.9 2.1 0 .6-.6 1.1-1.5 1.1-.7 0-1.3-.3-1.6-.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path></svg></a><a class="ds-ib ds-fg" href="https://www.figma.com/design/LckX75vhA9kQJAQuR4bxl7/Acorn-Design-System?node-id=1-13857" target="_blank" rel="noopener" aria-label="Open Acorn in Figma" data-tip="Open in Figma"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M3 0h3v6H3a3 3 0 0 1 0-6zM6 0h3a3 3 0 0 1 0 6H6zM3 6h3v6H3a3 3 0 0 1 0-6zM9 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 12h3v3a3 3 0 1 1-3-3z" fill="currentColor"></path></svg></a><a class="ds-ib" href="/squirrel/" aria-label="Read the Squirrel case study" data-tip="Squirrel case"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
+   </article></div></div>
+  </section>
+  <section class="sec wrap aps" id="apps">
+   <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
+   <div class="apx"><div class="apx-g"><article class="apc rv" style="--tint:#1d3a33;--lt:#e5efe6">
+   <div class="apc-bd">
+    <div class="apc-top"><img class="apc-ic" src="apps/ruins-icon.webp" alt="" loading="lazy" decoding="async"><div><p class="ds-k">Pixel-art arcade game</p><h3>Ruins Run</h3></div></div>
+    <p class="ap-p">A touch-first flying game with 34 original creatures, playable offline.</p>
+    <div class="ap-a"><a class="ap-b" href="https://vivekvikramsingh97-commits.github.io/ruins-run/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"></circle><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3" stroke="currentColor" stroke-width="1.2"></path></svg>Play in browser</a><a class="ap-b" href="https://github.com/vivekvikramsingh97-commits/ruins-run/releases" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 6.4h8.8v5.3c0 .5-.4.9-.9.9h-.7v1.7a.9.9 0 0 1-1.8 0v-1.7H7v1.7a.9.9 0 0 1-1.8 0v-1.7h-.7a.9.9 0 0 1-.9-.9zM2 6.6a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zm10.4 0a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zM3.7 5.7a4.3 4.3 0 0 1 2.2-3.3l-.6-1a.3.3 0 0 1 .5-.3l.6 1.1a4.5 4.5 0 0 1 3.2 0l.6-1.1a.3.3 0 0 1 .5.3l-.6 1a4.3 4.3 0 0 1 2.2 3.3zm2.6-1.6a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm3.4 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"></path></svg>Android APK</a><span class="ap-b ap-soon" title="iPhone version coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3zM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9z"></path></svg>iOS soon</span></div>
+    <div class="apc-x"><button type="button" class="apc-l" onclick="document.getElementById('apd-ruins').showModal()"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 7.2v4M8 4.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Screens and details</button><a class="apc-l" href="https://github.com/vivekvikramsingh97-commits/ruins-run" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"></path></svg>Code on GitHub</a></div>
+   </div>
+   <button type="button" class="apc-ph" aria-label="Ruins Run screens and details" onclick="document.getElementById('apd-ruins').showModal()"><img src="apps/ruins-3.webp" alt="" loading="lazy" decoding="async"></button>
+  </article><article class="apc rv" style="--tint:#22300d;--lt:#eef6dc">
+   <div class="apc-bd">
+    <div class="apc-top"><img class="apc-ic" src="apps/tempo-icon.webp" alt="" loading="lazy" decoding="async"><div><p class="ds-k">Fitness app</p><h3>Tempo</h3></div></div>
+    <p class="ap-p">Builds each workout around how you feel, and counts reps with the camera.</p>
+    <div class="ap-a"><a class="ap-b" href="https://github.com/vivekvikramsingh97-commits/tempo-fitness/releases/download/v1.3.0/Tempo.apk" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 6.4h8.8v5.3c0 .5-.4.9-.9.9h-.7v1.7a.9.9 0 0 1-1.8 0v-1.7H7v1.7a.9.9 0 0 1-1.8 0v-1.7h-.7a.9.9 0 0 1-.9-.9zM2 6.6a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zm10.4 0a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zM3.7 5.7a4.3 4.3 0 0 1 2.2-3.3l-.6-1a.3.3 0 0 1 .5-.3l.6 1.1a4.5 4.5 0 0 1 3.2 0l.6-1.1a.3.3 0 0 1 .5.3l-.6 1a4.3 4.3 0 0 1 2.2 3.3zm2.6-1.6a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm3.4 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"></path></svg>Android APK</a><span class="ap-b ap-soon" title="iPhone version coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3zM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9z"></path></svg>iOS soon</span></div>
+    <div class="apc-x"><button type="button" class="apc-l" onclick="document.getElementById('apd-tempo').showModal()"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"></circle><path d="M8 7.2v4M8 4.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Screens and details</button><a class="apc-l" href="https://github.com/vivekvikramsingh97-commits/tempo-fitness" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"></path></svg>Code on GitHub</a></div>
+   </div>
+   <button type="button" class="apc-ph" aria-label="Tempo screens and details" onclick="document.getElementById('apd-tempo').showModal()"><img src="apps/tempo-2.webp" alt="" loading="lazy" decoding="async"></button>
+  </article></div>
+  <dialog class="apd" id="apd-ruins" aria-labelledby="apd-ruins-h" onclick="if(event.target===this)this.close()">
+   <div class="apd-in">
+    <div class="apd-hd"><img src="apps/ruins-icon.webp" alt="" loading="lazy"><div><p class="ds-k">Pixel-art arcade game</p><h3 id="apd-ruins-h">Ruins Run</h3></div><button type="button" class="apd-x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+    <div class="apd-sh"><figure><img src="apps/ruins-1.webp" alt="Ruins Run: Menu" loading="lazy" decoding="async"><figcaption>Menu</figcaption></figure><figure><img src="apps/ruins-2.webp" alt="Ruins Run: Choose a companion" loading="lazy" decoding="async"><figcaption>Choose a companion</figcaption></figure><figure><img src="apps/ruins-3.webp" alt="Ruins Run: In flight" loading="lazy" decoding="async"><figcaption>In flight</figcaption></figure></div>
+    <ul class="apd-f"><li>Flap through forest ruins as one of 34 creatures, each drawn by scripts I wrote.</li><li>Installs to the home screen and works offline.</li><li>Every change publishes the web version and builds the Android and iPhone apps automatically.</li></ul>
+    <p class="apd-st">Built with HTML canvas · Capacitor · GitHub Actions</p>
+    <div class="ap-a"><a class="ap-b" href="https://vivekvikramsingh97-commits.github.io/ruins-run/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"></circle><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3" stroke="currentColor" stroke-width="1.2"></path></svg>Play in browser</a><a class="ap-b" href="https://github.com/vivekvikramsingh97-commits/ruins-run/releases" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 6.4h8.8v5.3c0 .5-.4.9-.9.9h-.7v1.7a.9.9 0 0 1-1.8 0v-1.7H7v1.7a.9.9 0 0 1-1.8 0v-1.7h-.7a.9.9 0 0 1-.9-.9zM2 6.6a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zm10.4 0a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zM3.7 5.7a4.3 4.3 0 0 1 2.2-3.3l-.6-1a.3.3 0 0 1 .5-.3l.6 1.1a4.5 4.5 0 0 1 3.2 0l.6-1.1a.3.3 0 0 1 .5.3l-.6 1a4.3 4.3 0 0 1 2.2 3.3zm2.6-1.6a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm3.4 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"></path></svg>Android APK <small>Releases page</small></a><span class="ap-b ap-soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3zM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9z"></path></svg>iOS coming soon</span><a class="ap-b" href="https://github.com/vivekvikramsingh97-commits/ruins-run" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"></path></svg>Code</a></div>
+   </div></dialog><dialog class="apd" id="apd-tempo" aria-labelledby="apd-tempo-h" onclick="if(event.target===this)this.close()">
+   <div class="apd-in">
+    <div class="apd-hd"><img src="apps/tempo-icon.webp" alt="" loading="lazy"><div><p class="ds-k">Fitness app</p><h3 id="apd-tempo-h">Tempo</h3></div><button type="button" class="apd-x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+    <div class="apd-sh"><figure><img src="apps/tempo-1.webp" alt="Tempo: Welcome" loading="lazy" decoding="async"><figcaption>Welcome</figcaption></figure><figure><img src="apps/tempo-2.webp" alt="Tempo: Today" loading="lazy" decoding="async"><figcaption>Today</figcaption></figure><figure><img src="apps/tempo-3.webp" alt="Tempo: Library of 884 moves" loading="lazy" decoding="async"><figcaption>Library of 884 moves</figcaption></figure><figure><img src="apps/tempo-4.webp" alt="Tempo: Daily check-in" loading="lazy" decoding="async"><figcaption>Daily check-in</figcaption></figure></div>
+    <ul class="apd-f"><li>Asks how you feel, then shapes that day's workout around it.</li><li>Counts reps with the phone camera. Video never leaves the phone.</li><li>Turns training into beats and tempo levels, and syncs with Health Connect and Apple Health.</li><li>Tested on every push, including a real Android emulator run.</li></ul>
+    <p class="apd-st">Built with JavaScript · Capacitor · on-device pose tracking</p>
+    <div class="ap-a"><a class="ap-b" href="https://github.com/vivekvikramsingh97-commits/tempo-fitness/releases/download/v1.3.0/Tempo.apk" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 6.4h8.8v5.3c0 .5-.4.9-.9.9h-.7v1.7a.9.9 0 0 1-1.8 0v-1.7H7v1.7a.9.9 0 0 1-1.8 0v-1.7h-.7a.9.9 0 0 1-.9-.9zM2 6.6a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zm10.4 0a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zM3.7 5.7a4.3 4.3 0 0 1 2.2-3.3l-.6-1a.3.3 0 0 1 .5-.3l.6 1.1a4.5 4.5 0 0 1 3.2 0l.6-1.1a.3.3 0 0 1 .5.3l-.6 1a4.3 4.3 0 0 1 2.2 3.3zm2.6-1.6a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm3.4 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"></path></svg>Android APK <small>v1.3.0</small></a><span class="ap-b ap-soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3zM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9z"></path></svg>iOS coming soon</span><a class="ap-b" href="https://github.com/vivekvikramsingh97-commits/tempo-fitness" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"></path></svg>Code</a></div>
+   </div></dialog>
+ </div>
+  </section>
+</main>
+<footer class="foot ftn" id="contact"><div class="wrap">
+  <p class="ft-k">Contact</p>
+  <h2 class="ft-h">Making something people rely on? <span class="it">Let’s talk.</span></h2>
+  <div class="ft-row">
+   <div class="ft-mailrow"><span id="mail">projects.vivekvikramsingh@gmail.com</span><button id="copy" type="button">Copy email</button></div>
+   <div class="ft-ics"><a class="ft-i" href="mailto:projects.vivekvikramsingh@gmail.com" aria-label="Email" data-tip="Email"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 6 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a><a class="ft-i" href="https://www.linkedin.com/in/vivek-vikram-singhh-448014167" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4.2 7.4h2.9V16H4.2zM5.6 3a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM8.9 7.4h2.8v1.2c.4-.7 1.3-1.4 2.7-1.4 2.9 0 3.4 1.9 3.4 4.3V16H15v-4c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.1V16H8.9z"/></svg></a><a class="ft-i" href="https://github.com/vivekvikramsingh97-commits" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"/></svg></a><a class="ft-i" href="tel:" data-phone hidden aria-label="Call" data-tip=""><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.2 3h-2a1 1 0 0 0-1 1.1C3.8 10.6 9.4 16.2 15.9 16.8a1 1 0 0 0 1.1-1v-2l-3.2-1.3-1.6 1.6a9.6 9.6 0 0 1-5.3-5.3l1.6-1.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></div>
   </div>
+  <div class="ft-b"><nav class="ncol a" aria-label="Footer"></nav><a class="ft-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
   <a class="giant" href="#top" aria-label="Vivek Vikram Singh, back to home" title="Back to home">Vivek Vikram Singh</a>
   <div class="copy"><span>© 2026 Vivek Vikram Singh</span><span>Product and interaction designer · Enterprise AI</span></div>
 </div></footer>
@@ -4860,6 +5014,53 @@ const LOGOS=[
 const LOGO_SRC={"dk":"logos/dk.webp","maharashtra-police":"logos/maharashtra-police.webp","hum":"logos/hum.webp","nai":"logos/nai.webp","microsoft":"logos/microsoft.webp","sutradhar":"logos/sutradhar.webp","fable":"logos/fable.webp","dna-paris":"logos/dna-paris.webp","hackett":"logos/hackett.webp","squirrel":"logos/squirrel.webp","ongc":"logos/ongc.webp"};
 /* the row reads in the order the logos were supplied */
 const LOGO_ORDER=["B3","B2","B1","R4","R3","R2","R1","L4","L3","L2","L1"];
+const APPS=[
+ {id:"ruins",name:"Ruins Run",kind:"Pixel-art arcade game",icon:"apps/ruins-icon",tint:"#1d3a33",light:"#e5efe6",
+  line:"A touch-first flying game with 34 original creatures, playable offline.",
+  web:"https://vivekvikramsingh97-commits.github.io/ruins-run/",apk:"https://github.com/vivekvikramsingh97-commits/ruins-run/releases",apkNote:"Releases page",
+  repo:"https://github.com/vivekvikramsingh97-commits/ruins-run",
+  shots:[["apps/ruins-1","Menu"],["apps/ruins-2","Choose a companion"],["apps/ruins-3","In flight"]],
+  facts:["Flap through forest ruins as one of 34 creatures, each drawn by scripts I wrote.","Installs to the home screen and works offline.","Every change publishes the web version and builds the Android and iPhone apps automatically."],
+  stack:"HTML canvas · Capacitor · GitHub Actions"},
+ {id:"tempo",name:"Tempo",kind:"Fitness app",icon:"apps/tempo-icon",tint:"#22300d",light:"#eef6dc",
+  line:"Builds each workout around how you feel, and counts reps with the camera.",
+  web:"",apk:"https://github.com/vivekvikramsingh97-commits/tempo-fitness/releases/download/v1.3.0/Tempo.apk",apkNote:"v1.3.0",
+  repo:"https://github.com/vivekvikramsingh97-commits/tempo-fitness",
+  shots:[["apps/tempo-1","Welcome"],["apps/tempo-2","Today"],["apps/tempo-3","Library of 884 moves"],["apps/tempo-4","Daily check-in"]],
+  facts:["Asks how you feel, then shapes that day's workout around it.","Counts reps with the phone camera. Video never leaves the phone.","Turns training into beats and tempo levels, and syncs with Health Connect and Apple Health.","Tested on every push, including a real Android emulator run."],
+  stack:"JavaScript · Capacitor · on-device pose tracking"}];
+const AI={
+ web:'<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3" stroke="currentColor" stroke-width="1.2"/></svg>',
+ droid:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.6 6.4h8.8v5.3c0 .5-.4.9-.9.9h-.7v1.7a.9.9 0 0 1-1.8 0v-1.7H7v1.7a.9.9 0 0 1-1.8 0v-1.7h-.7a.9.9 0 0 1-.9-.9zM2 6.6a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zm10.4 0a.8.8 0 0 1 1.6 0v3.6a.8.8 0 0 1-1.6 0zM3.7 5.7a4.3 4.3 0 0 1 2.2-3.3l-.6-1a.3.3 0 0 1 .5-.3l.6 1.1a4.5 4.5 0 0 1 3.2 0l.6-1.1a.3.3 0 0 1 .5.3l-.6 1a4.3 4.3 0 0 1 2.2 3.3zm2.6-1.6a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm3.4 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/></svg>',
+ apple:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3zM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9z"/></svg>',
+ git:'<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .5a7.5 7.5 0 0 0-2.4 14.6c.4.1.5-.2.5-.4v-1.3c-2.1.5-2.5-1-2.5-1-.3-.9-.8-1.1-.8-1.1-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.2.6.1-.5.3-.8.5-1-1.7-.2-3.4-.8-3.4-3.7 0-.8.3-1.5.8-2-.1-.2-.3-1 .1-2 0 0 .6-.2 2.1.8a7 7 0 0 1 3.8 0c1.4-1 2.1-.8 2.1-.8.4 1 .2 1.8.1 2 .5.5.8 1.2.8 2 0 2.9-1.8 3.5-3.4 3.7.3.2.5.7.5 1.4v2.1c0 .2.1.5.6.4A7.5 7.5 0 0 0 8 .5z"/></svg>',
+ info:'<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4M8 4.6v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'};
+const bldHTML=()=>`<section class="sec wrap dss" id="systems">
+   <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
+   ${dsHTML()}
+  </section>
+  <section class="sec wrap aps" id="apps">
+   <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
+   ${appsHTML()}
+  </section>`;
+const appsHTML=()=>`<div class="apx"><div class="apx-g">${APPS.map(a=>`<article class="apc rv" style="--tint:${a.tint};--lt:${a.light}">
+   <div class="apc-bd">
+    <div class="apc-top"><img class="apc-ic" src="${IMG(a.icon)}" alt="" loading="lazy" decoding="async"><div><p class="ds-k">${a.kind}</p><h3>${a.name}</h3></div></div>
+    <p class="ap-p">${a.line}</p>
+    <div class="ap-a">${a.web?`<a class="ap-b" href="${a.web}" target="_blank" rel="noopener">${AI.web}Play in browser</a>`:""}<a class="ap-b" href="${a.apk}" target="_blank" rel="noopener">${AI.droid}Android APK</a><span class="ap-b ap-soon" title="iPhone version coming soon">${AI.apple}iOS soon</span></div>
+    <div class="apc-x"><button type="button" class="apc-l" onclick="document.getElementById('apd-${a.id}').showModal()">${AI.info}Screens and details</button><a class="apc-l" href="${a.repo}" target="_blank" rel="noopener">${AI.git}Code on GitHub</a></div>
+   </div>
+   <button type="button" class="apc-ph" aria-label="${a.name} screens and details" onclick="document.getElementById('apd-${a.id}').showModal()"><img src="${IMG(a.shots[a.id==="ruins"?2:1][0])}" alt="" loading="lazy" decoding="async"></button>
+  </article>`).join("")}</div>
+  ${APPS.map(a=>`<dialog class="apd" id="apd-${a.id}" aria-labelledby="apd-${a.id}-h" onclick="if(event.target===this)this.close()">
+   <div class="apd-in">
+    <div class="apd-hd"><img src="${IMG(a.icon)}" alt="" loading="lazy"><div><p class="ds-k">${a.kind}</p><h3 id="apd-${a.id}-h">${a.name}</h3></div><button type="button" class="apd-x" aria-label="Close" onclick="this.closest('dialog').close()">×</button></div>
+    <div class="apd-sh">${a.shots.map(([f,c])=>`<figure><img src="${IMG(f)}" alt="${esc(a.name+": "+c)}" loading="lazy" decoding="async"><figcaption>${c}</figcaption></figure>`).join("")}</div>
+    <ul class="apd-f">${a.facts.map(f=>`<li>${f}</li>`).join("")}</ul>
+    <p class="apd-st">Built with ${a.stack}</p>
+    <div class="ap-a">${a.web?`<a class="ap-b" href="${a.web}" target="_blank" rel="noopener">${AI.web}Play in browser</a>`:""}<a class="ap-b" href="${a.apk}" target="_blank" rel="noopener">${AI.droid}Android APK <small>${a.apkNote}</small></a><span class="ap-b ap-soon">${AI.apple}iOS coming soon</span><a class="ap-b" href="${a.repo}" target="_blank" rel="noopener">${AI.git}Code</a></div>
+   </div></dialog>`).join("")}
+ </div>`;
 const DSICON={
  strata:`<svg class="dsi" viewBox="0 0 120 100" aria-hidden="true">${[["#2f2380","#3b2d9e"],["#4a36b0","#5a44c8"],["#6a52d8","#7d66e8"],["#a998ff","#c3b8ff"]].map(([side,top],i)=>{const y=76-i*17;return `<g class="dsl" style="--i:${i}"><path d="M12 ${y}L60 ${y+20}L108 ${y}V${y+6}L60 ${y+26}L12 ${y+6}Z" fill="${side}"/><path d="M12 ${y}L60 ${y-20}L108 ${y}L60 ${y+20}Z" fill="${top}"/></g>`}).join("")}</svg>`,
  acorn:`<svg class="dsi" viewBox="0 0 100 100" aria-hidden="true"><g class="dsa-n"><path d="M22 54H78C78 76 63 90 50 95C37 90 22 76 22 54Z" fill="#6fd77f"/><path d="M34 62C35 72 40 80 46 84" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/></g><g class="dsa-c"><path d="M53 16C53 10 57 6 62 5" stroke="#007d3f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M12 44C12 27 30 16 50 16C70 16 88 27 88 44C88 48 85 50 81 50H19C15 50 12 48 12 44Z" fill="#007d3f"/></g></svg>`};
@@ -4874,7 +5075,7 @@ const DSYS=[
   cover:"ds/acorn-cover",screen:"ds/acorn-screen",scap:"The student dashboard, made with Acorn"}];
 const sbIco='<svg viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M2 1.5h9.5V14.5H2a.8.8 0 0 1-.8-.8V2.3A.8.8 0 0 1 2 1.5z" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5v3.2l-1-.8-1 .8V1.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M8.6 7.3c-.3-.5-1-.7-1.6-.6-.7.1-1.1.5-1.1 1 0 1.3 2.9.7 2.9 2.1 0 .6-.6 1.1-1.5 1.1-.7 0-1.3-.3-1.6-.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>';
 const fig='<svg viewBox="0 0 12 18" aria-hidden="true"><path d="M3 0h3v6H3a3 3 0 0 1 0-6zM6 0h3a3 3 0 0 1 0 6H6zM3 6h3v6H3a3 3 0 0 1 0-6zM9 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 12h3v3a3 3 0 1 1-3-3z" fill="currentColor"/></svg>';
-const dsHTML=()=>`<div class="dsx" id="systems"><p class="vl-gl">Design systems <span class="dsx-s">Two of the four I’ve built, open in Figma and Storybook</span></p><div class="dsx-g">${DSYS.map(d=>`<article class="ds rv ds-${d.id}">
+const dsHTML=()=>`<div class="dsx"><div class="dsx-g">${DSYS.map(d=>`<article class="ds rv ds-${d.id}">
     <a class="ds-st" href="${d.url}" target="_blank" rel="noopener" aria-label="Open ${d.name} in Figma">${DSICON[d.id]}</a>
     <div class="ds-bd">
      <p class="ds-k">For ${d.for}</p>
@@ -5023,10 +5224,10 @@ function home(){
      const top=["squirrel","crestos","remindful","ranbhoomi"], groups=[["Security AI",["advanced-hunting","cipherstar","watchtower-onboarding"]],["Concepts",["chaperone","loom"]],["Brand and craft",craft.map(p=>p.id).filter(id=>!top.includes(id))]];
      const n=groups.reduce((a,[,ids])=>a+ids.length,0);
      return `${vlist([["Highlights",top.map((id,i)=>mrow(byId[id],i))]])}
-     ${dsHTML()}
      <details class="mw"><summary class="mw-s"><span class="mw-t"><b class="mw-o">${n} more projects</b><b class="mw-c">Showing all ${n} projects</b><small class="mw-d">From security AI tools to posters, packaging and card games.</small><span class="mw-g">${groups.map(([g,ids])=>`<span>${g}<i>${ids.length}</i></span>`).join("")}</span><span class="mw-b"><i aria-hidden="true"></i><span class="mw-o">Show all ${n}</span><span class="mw-c">Show fewer</span></span></span><span class="mw-p" aria-hidden="true"><span class="mw-w">${[["advanced-hunting","vidhi","pepsi","chaperone","apocalyptica","uvvis"],["cipherstar","deerupt","spectrum","loom","clubhouse","pop-the-bubble"]].map(row=>`<span class="mw-r">${row.map(id=>`<img src="${IMG(COVER(id)||byId[id].thumb)}" alt="" loading="lazy" decoding="async">`).join("")}</span>`).join("")}</span></span></summary>
      ${vlist(groups.map(([g,ids])=>[g,ids.map((id,i)=>mrow(byId[id],i))]))}</details>`; })()}
   </section>
+  ${bldHTML()}
 `;
 }
 
@@ -5520,6 +5721,19 @@ function loopInit(){
   });
 }
 /* feature recordings: load near the viewport, play only while visible, chapters follow and seek */
+function glassInit(){
+  if(matchMedia("(hover:none),(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".fxc").forEach(c=>{ if(c.__gl) return; c.__gl=1;
+    c.addEventListener("pointermove",e=>{ const r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px"); c.style.setProperty("--gl","1"); });
+    c.addEventListener("pointerleave",()=>c.style.setProperty("--gl","0")); });
+  document.querySelectorAll(".vl ul").forEach(ul=>{ if(ul.__gl) return; ul.__gl=1;
+    const p=document.createElement("span"); p.className="vl-pill"; p.setAttribute("aria-hidden","true"); ul.prepend(p);
+    let first=true;
+    const to=li=>{ const t=li.offsetTop, h=li.offsetHeight; if(first){ p.style.transition="none"; } p.style.transform=`translateY(${t}px)`; p.style.height=h+"px"; p.style.opacity="1"; if(first){ p.offsetHeight; p.style.transition=""; first=false; } };
+    let cur=null; const ro=new ResizeObserver(()=>{ if(cur){ p.style.transform=`translateY(${cur.offsetTop}px)`; p.style.height=cur.offsetHeight+"px"; } });
+    ul.querySelectorAll(":scope>li").forEach(li=>{ ro.observe(li); li.addEventListener("pointerenter",()=>{ cur=li; to(li); }); });
+    ul.addEventListener("pointerleave",()=>{ p.style.opacity="0"; first=true; cur=null; }); });
+}
 function fxTiltInit(){
   if(matchMedia("(hover:none),(prefers-reduced-motion: reduce)").matches) return;
   document.querySelectorAll(".fxc .im").forEach(im=>{ if(im.__tilt) return; im.__tilt=1;
@@ -5864,7 +6078,7 @@ function wire(){
   document.querySelectorAll(".zoom").forEach(z=>z.onclick=()=>openLb(z.dataset.src,z.dataset.cap));
   document.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const tb=b.parentElement.querySelector(".more-rows"); const open=tb.hidden; tb.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer rows":`Show ${tb.rows.length} more rows`; if(lenis) lenis.resize();});
   
-  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); xplrInit(); nfInit(); navState();
+  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); glassInit(); xplrInit(); nfInit(); navState();
   document.querySelectorAll("[data-ext]").forEach(a=>{ const u=PROFILES[a.dataset.ext]; if(u){ a.href=u; a.target="_blank"; a.rel="noopener"; a.classList.remove("ph"); } else { a.classList.add("ph"); a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.title="Link coming soon"; } });
 }
 
@@ -5937,6 +6151,8 @@ document.addEventListener("click",e=>{
   if(h==="contact"){ goTo(document.getElementById("contact")); return; }
   go(h);
 });
+const PHONE=""; /* e.g. "+91 98765 43210" */
+(()=>{ const t=document.querySelector("[data-phone]"); if(t&&PHONE){ t.href="tel:"+PHONE.replace(/[^+\d]/g,""); t.dataset.tip=PHONE; t.setAttribute("aria-label","Call "+PHONE); t.hidden=false; } })();
 document.getElementById("copy").onclick=()=>{const b=document.getElementById("copy"),m=document.getElementById("mail");
   const ok=()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy email",1600)};
   const sel=()=>{const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected · press Ctrl+C"};
