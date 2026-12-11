@@ -3816,7 +3816,7 @@ button,input,select,textarea{font-family:inherit}
  .hero .pin>.wrap{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;grid-template-rows:auto 1fr;align-content:start}
  .hero .pin>.wrap::before,.hero .pin>.wrap::after{display:none!important}
  .hero .pin>.wrap>.hl{grid-column:1/9;grid-row:1;align-self:start;margin:0}
- .hero .hl h1{font-size:clamp(56px,6.6vw,118px)!important;line-height:.92!important;letter-spacing:-.05em!important}
+ .hero .hl h1{font-size:clamp(48px,min(6vw,11svh),106px)!important;line-height:.92!important;letter-spacing:-.05em!important}
  .hero .pin>.wrap>.hb{grid-column:9/13;grid-row:1;align-self:start;margin:0!important;padding:.5em 0 0!important;display:block!important;position:static}
  .hero .hb-l{display:grid!important;gap:14px;font-size:15px;line-height:1.4}
  .hero .hcta{position:static!important;margin:6px 0 0!important;justify-content:flex-start!important;flex-wrap:wrap!important}
@@ -3842,6 +3842,30 @@ button,input,select,textarea{font-family:inherit}
  .hero .hcta{margin-top:16px!important}
  .hero .lgs{bottom:max(10px,env(safe-area-inset-bottom,0px))!important}
 }
+
+/* short desktop windows: keep the heat map tall enough to read */
+@media (min-width:900px){ .hero{height:auto!important;min-height:max(100svh,860px)!important} .hero .pin,.hero .pin>.wrap{min-height:max(100svh,860px)!important} }
+
+@media (min-width:900px) and (max-width:1199px){ .hero .pin>.wrap>.hl{grid-column:1/8!important} .hero .pin>.wrap>.hb{grid-column:8/13!important} .hero .hcta{flex-wrap:nowrap!important} }
+
+/* desktop headline: always two lines, sized to its column */
+@media (min-width:900px){
+ .hero .pin>.wrap{container-type:inline-size}
+ .hero .hl h1{font-size:clamp(44px,min(5.9cqi,11svh),104px)!important}
+ .hero .hl h1 .mask{display:block;white-space:nowrap}
+}
+@media (min-width:900px) and (max-width:1199px){ .hero .hl h1{font-size:clamp(40px,min(5cqi,11svh),104px)!important} }
+
+/* desktop hero: the details block runs from the headline cap height to its baseline */
+@media (min-width:900px){
+ .hero .pin>.wrap{--hfs:clamp(44px,min(5.9cqi,11svh),104px)}
+ .hero .hl h1{font-size:var(--hfs)!important}
+ .hero .pin>.wrap>.hb{align-self:start!important;padding:0!important;margin:calc(var(--hfs)*.104 - 4px) 0 0!important}
+ .hero .hb-l{display:flex!important;flex-direction:column;justify-content:space-between;gap:0!important;height:calc(var(--hfs)*1.682 + 4px)}
+ .hero .hb-l .h-cr{margin:0}
+ .hero .hcta{margin:0!important}
+}
+@media (min-width:900px) and (max-width:1199px){ .hero .pin>.wrap{--hfs:clamp(40px,min(5cqi,11svh),104px)} }
 </style>
 
 <div class="cols" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
@@ -5543,7 +5567,7 @@ const smooth=(a,b,x)=>{const t=clamp01((x-a)/(b-a));return t*t*(3-2*t)};
 const mix=(a,b,t)=>a+(b-a)*t;
 /* ===== Creation of Adam, drawn in letters across the whole hero ===== */
 /* the chosen composition: the hands float in a soft oval that fades into the page */
-const ADAM_LY=()=>window.ADAM_LAYOUT||{frame:true,noBorder:true,feather:0,bleed:true,bgA:0,fy0:6,fy0w:64,noCaption:true};
+const ADAM_LY=()=>window.ADAM_LAYOUT||{frame:true,noBorder:true,feather:0,bleed:true,bgA:0,fy0:6,fy0w:40,noCaption:true};
 function adamInit(){
   if(brainStop){ brainStop(); brainStop=null; }
   const hero=document.querySelector(".hero"), box=hero&&hero.querySelector(".brain"); if(!box) return;
@@ -5587,7 +5611,7 @@ function adamInit(){
     const avail=Math.max(120,best[1]-best[0]-(wide?72:16)); gapY=best[0]+(best[1]-best[0])*(wide?(LY.gy||.57):.5);
     const s0=W/IW; S=Math.max(s0*1.03,Math.min(avail/((FB-FT)*IH),s0*(wide?1.5:2.6)));
     if(LY.scale&&wide) S=s0*LY.scale;
-    FR=null; if(LY.frame){ const fxp=LY.bleed?0:pad; const f0=wide?(LY.fy0w||LY.fy0||28):(LY.fy0||28), f1=LY.fy0||28; FR={x:Math.round(fxp),y:Math.round(best[0]+f0),w:Math.round(W-2*fxp),h:Math.round(best[1]-best[0]-f0-f1)}; S=Math.max(s0*1.03,(W-2*pad)/IW*1.04); gapY=FR.y+FR.h/2; } fx=wide&&LY.fx?W*LY.fx:W/2+(wide?0:W*.02); fy=gapY+(FY-(FT+FB)/2)*IH*S;
+    FR=null; if(LY.frame){ const fxp=LY.bleed?0:pad; const f0=wide?(LY.fy0w||LY.fy0||28):(LY.fy0||28), f1=LY.fy0||28; FR={x:Math.round(fxp),y:Math.round(best[0]+f0),w:Math.round(W-2*fxp),h:Math.round(best[1]-best[0]-f0-f1)}; S=Math.min(Math.max(s0*1.03,(W-2*pad)/IW*1.04),Math.max(s0*.55,FR.h/((FB-FT)*IH)*1.12)); gapY=FR.y+FR.h/2; } fx=wide&&LY.fx?W*LY.fx:W/2+(wide?0:W*.02); fy=gapY+(FY-(FT+FB)/2)*IH*S;
     const ox=fx-FX*IW*S, oy=fy-FY*IH*S;
     /* sample the painting into the grid, with the plaster mirrored to fill any space above or below */
     scv.width=gw; scv.height=gh; sctx.fillStyle=PL; sctx.fillRect(0,0,gw,gh);
