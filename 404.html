@@ -5761,7 +5761,7 @@ function adamInit(){
       { const r=d[i*4],g=d[i*4+1],b=d[i*4+2], mx=Math.max(r,g,b)||1, sat=(mx-Math.min(r,g,b))/mx, fig=smooth(.1,.2,sat), dark=clamp01((Lp-Ls[i])/(Lp-.1));
         K[i]=fig*(.36+.64*clamp01(dark+.12))+(1-fig)*clamp01((Lp-.07-Ls[i])/(Lp-.22))*.8; } CR[i]=d[i*4]; CG[i]=d[i*4+1]; CB[i]=d[i*4+2];
       let dm=1e9; for(const q of mrects){ const dx=Math.max(q.l-14-cx,0,cx-q.r-14), dy=Math.max(q.t-10-cy,0,cy-q.b-10); dm=Math.min(dm,Math.hypot(dx,dy)); }
-      M[i]=Math.max(LY0.minM||0,.1+.9*smooth(0,52,dm)); if(FR){ if(cx<FR.x+cs*.5||cx>FR.x+FR.w-cs*.5||cy<FR.y+cs*.5||cy>FR.y+FR.h-cs*.5) M[i]=0; else if(LY0.feather){ const F=LY0.feather;
+      M[i]=Math.max(LY0.minM||0,.1+.9*smooth(0,52,dm)); if(FR){ if(cx<FR.x+cs*.4||cx>FR.x+FR.w-cs*.4||cy<FR.y+cs*.5||cy>FR.y+FR.h-cs*.5) M[i]=0; else if(LY0.feather){ const F=LY0.feather;
         if(LY0.ellipse){ const ex=(cx-FR.x-FR.w/2)/(FR.w/2), ey=(cy-FR.y-FR.h/2)/(FR.h/2); M[i]*=1-smooth(.5,1,Math.hypot(ex,ey)); }
         else { const dx=Math.min(cx-FR.x,FR.x+FR.w-cx), dy=Math.min(cy-FR.y,FR.y+FR.h-cy); M[i]*=(LY0.bandOnly?1:smooth(0,F,dx))*smooth(0,F*.75,dy); } } }
       REV[i]=.25+Math.hypot(gx-fgx,(gy-fgy)*1.6)/md*2.2+hash(gx,gy)*.35; PH[i]=hash(gy+7,gx+3)*9; JIT[i]=hash(gx*3+1,gy*5+2); }
