@@ -791,6 +791,7 @@ a.hlogo:focus-visible{outline:1px solid currentColor;outline-offset:7px}
 @media (max-width:560px){.ftn .ft-h{font-size:var(--f32)}.ftn .ft-mailrow{font-size:15px}}
 /* glass: soft colour drifting behind AI products, frosted feature cards with a cursor light, and a glass pill that glides between list rows */
 #work{position:relative;isolation:isolate}
+@media (max-width:899px){#work{overflow-x:clip}}
 #work::before{content:"";position:absolute;inset:-4% -6%;z-index:-1;pointer-events:none;background:radial-gradient(28% 34% at 18% 32%,color-mix(in srgb,var(--acc) 34%,transparent),transparent 70%),radial-gradient(30% 36% at 82% 62%,rgba(140,120,255,.22),transparent 70%),radial-gradient(22% 26% at 52% 88%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%);filter:blur(40px);animation:glDrift 26s ease-in-out infinite alternate}
 [data-theme="dark"] #work::before{opacity:.7}
 @keyframes glDrift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(3%,-2%,0) scale(1.05)}100%{transform:translate3d(-3%,2%,0) scale(.97)}}
