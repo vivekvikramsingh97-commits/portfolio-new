@@ -3866,6 +3866,134 @@ button,input,select,textarea{font-family:inherit}
  .hero .hcta{margin:0!important}
 }
 @media (min-width:900px) and (max-width:1199px){ .hero .pin>.wrap{--hfs:clamp(40px,min(5cqi,11svh),104px)} }
+
+/* hero links: quiet text links instead of big buttons */
+.hero .hcta{gap:22px!important;align-items:center}
+.hero .hcta .hbtn,.hero .hcta .hbtn.pri{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0 0 3px!important;height:auto!important;min-height:0!important;font-size:15px!important;font-weight:500;color:var(--ink)!important;
+ background-image:linear-gradient(currentColor,currentColor)!important;background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:0 100%!important;transition:background-size .35s var(--ease),color .2s;display:inline-flex;gap:6px;align-items:center}
+.hero .hcta .hbtn:not(.pri){color:var(--ink2)!important}
+.hero .hcta .hbtn:hover{background-size:0 1px!important;background-position:100% 100%!important;color:var(--acc-t)!important}
+.hero .hcta .hbtn svg{width:12px;height:12px}
+@media (min-width:900px){
+ .hero .hb-l{height:calc(var(--hfs)*1.682 + 6px)}
+ .hero .h-av{font-size:14px}
+}
+
+/* hero details: a small, quiet fact list */
+.hero .h-dl{margin:0;display:grid;gap:4px;font-size:14px;line-height:1.35}
+.hero .h-dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.hero .h-dl dt{color:var(--ink3);font-weight:400}
+.hero .h-dl dd{margin:0;color:var(--ink);font-weight:500}
+[data-theme="dark"] .hero .h-dl dd{color:#f2f2f2}
+.hero .h-av{font-size:13px!important}
+.hero .hcta .hbtn,.hero .hcta .hbtn.pri{font-size:14px!important}
+
+/* hero details: one column, three short lines */
+.hero .h-ln{margin:0;display:grid;gap:3px;font-size:14px;line-height:1.4;color:var(--ink3)}
+.hero .h-ln b{color:var(--ink);font-weight:500}
+[data-theme="dark"] .hero .h-ln b{color:#f2f2f2}
+
+/* desktop hero: credentials as one line under the headline, status and links on the right */
+@media (min-width:900px){
+ .hero .pin>.wrap{grid-template-rows:auto auto 1fr!important}
+ .hero .pin>.wrap>.hb,.hero .pin>.wrap>.hb>.hb-l{display:contents!important}
+ .hero .h-ln{grid-column:1/10;grid-row:2;display:flex!important;flex-wrap:wrap;gap:0;margin-top:calc(var(--hfs)*.3)!important;font-size:15px}
+ .hero .h-ln span+span::before{content:"·";margin:0 .7em;color:var(--ink3)}
+ .hero .h-av{grid-column:10/13;grid-row:1;align-self:start;justify-self:end;margin-top:calc(var(--hfs)*.104 - 3px)!important}
+ .hero .hcta{grid-column:10/13;grid-row:2;align-self:end;justify-self:end;margin:0!important}
+}
+@media (min-width:900px) and (max-width:1199px){ .hero .h-ln{grid-column:1/13;font-size:14px} .hero .h-av,.hero .hcta{grid-column:8/13} .hero .hcta{grid-row:1;align-self:end;margin-bottom:calc(var(--hfs)*.12)!important} }
+
+/* desktop: the headline on one line */
+@media (min-width:900px){
+ .hero .pin>.wrap{--hfs:clamp(40px,min(4.65cqi,10svh),92px)!important}
+ .hero .pin>.wrap>.hl{grid-column:1/10!important}
+ .hero .hl h1{white-space:nowrap}
+ .hero .hl h1 .mask{display:inline-block!important}
+}
+@media (min-width:900px) and (max-width:1199px){ .hero .pin>.wrap{--hfs:clamp(34px,min(4.2cqi,10svh),92px)!important} .hero .pin>.wrap>.hl{grid-column:1/9!important} .hero .h-ln{grid-column:1/9!important;row-gap:3px} .hero .h-ln span:nth-child(3){flex-basis:100%} .hero .h-ln span:nth-child(3)::before{content:none} .hero .hcta{grid-row:2!important;align-self:end!important;margin:0!important} }
+
+/* ===== Geist everywhere ===== */
+:root{--font-body:"Geist","Geist Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body,button,input,textarea,select{font-family:var(--font-body)}
+/* ===== desktop hero composition: one full-width line, then one row of facts ===== */
+@media (min-width:900px){
+ .hero .pin>.wrap{grid-template-rows:auto auto 1fr!important}
+ .hero .pin>.wrap>.hl{grid-column:1/13!important;grid-row:1!important}
+ .hero .hl h1{font-size:var(--hfit,var(--hfs))!important;letter-spacing:-.02em!important;line-height:1!important;white-space:nowrap}
+ .hero .hl h1 .mask:first-child{font-weight:650}
+ .hero .hl h1 .mask.d2,.hero .hl h1 .mask.d2 .it{font-weight:400}
+ .hero .h-av{grid-column:1/13!important;grid-row:2!important;align-self:center!important;justify-self:start!important;margin:calc(var(--hfit,64px)*.42) 0 0!important;font-size:14px!important}
+ .hero .h-ln{grid-column:1/13!important;grid-row:2!important;align-self:center!important;justify-self:start;flex-wrap:nowrap;white-space:nowrap;margin:calc(var(--hfit,64px)*.42) 0 0 max(18.5%,236px)!important;font-size:15px!important}
+ .hero .hcta{grid-column:1/13!important;grid-row:2!important;align-self:center!important;justify-self:end!important;margin:calc(var(--hfit,64px)*.42) 0 0!important}
+}
+@media (min-width:900px) and (max-width:1359px){
+ .hero .h-ln{row-gap:3px;flex-wrap:wrap!important;white-space:normal!important;max-width:calc(100% - max(18.5%,236px) - 260px)}
+ .hero .h-ln span:nth-child(3){flex-basis:100%}
+ .hero .h-ln span:nth-child(3)::before{content:none}
+}
+
+@media (min-width:900px) and (max-width:1199px){
+ .hero .pin>.wrap{grid-template-rows:auto auto auto 1fr!important}
+ .hero .h-ln{grid-row:3!important;margin:14px 0 0!important;max-width:none!important;flex-wrap:nowrap!important;white-space:nowrap!important}
+ .hero .h-ln span:nth-child(3){flex-basis:auto!important}
+ .hero .h-ln span:nth-child(3)::before{content:"·"!important}
+}
+
+/* ===== laptops 900 to 1359: headline, credentials on one line, then status and links together ===== */
+@media (min-width:900px) and (max-width:1359px){
+ .hero .pin>.wrap{grid-template-rows:auto auto auto 1fr!important}
+ .hero .h-ln{grid-column:1/13!important;grid-row:2!important;margin:calc(var(--hfit,64px)*.36) 0 0!important;max-width:none!important;flex-wrap:nowrap!important;white-space:nowrap!important;justify-self:start!important}
+ .hero .h-ln span:nth-child(3){flex-basis:auto!important}
+ .hero .h-ln span:nth-child(3)::before{content:"·"!important}
+ .hero .h-av{grid-column:1/13!important;grid-row:3!important;justify-self:start!important;align-self:center!important;margin:22px 0 0!important}
+ .hero .hcta{grid-column:1/13!important;grid-row:3!important;justify-self:start!important;align-self:center!important;margin:22px 0 0 calc(var(--avw,240px) + 44px)!important}
+}
+@media (min-width:900px) and (max-width:1099px){ .hero .h-ln{font-size:14px!important} }
+/* ===== tablets 600 to 899: one-line headline, heat map, then credentials and a row of status and links ===== */
+@media (max-width:899px){
+ .hero,.hero .pin{min-height:0!important;height:auto!important}
+ .hero .pin>.wrap{container-type:inline-size;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto clamp(280px,64vw,560px) auto!important;height:auto!important;min-height:0!important;padding-top:104px!important;padding-bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 92px)!important}
+ .hero .pin>.wrap::before,.hero .pin>.wrap::after{display:none!important}
+ .hero .pin>.wrap>.hl{grid-row:1!important;margin:0!important}
+ .hero .hl h1{font-size:var(--hfit,48px)!important;line-height:1!important;letter-spacing:-.02em!important;white-space:nowrap}
+ .hero .hl h1 .mask{display:inline-block!important}
+ .hero .hl h1 .mask:first-child{font-weight:650}
+ .hero .hl h1 .mask.d2,.hero .hl h1 .mask.d2 .it{font-weight:400}
+ .hero .pin>.wrap>.hb{grid-row:3!important;margin:0!important;padding:0!important;display:block!important;position:static!important}
+ .hero .hb-l{display:grid!important;grid-template-columns:auto 1fr;grid-template-areas:"ln ln" "av cta";row-gap:22px;column-gap:24px;align-items:center}
+ .hero .h-ln{grid-area:ln;display:grid!important;gap:6px;font-size:16px!important;margin:0!important}
+ .hero .h-ln span::before{content:none!important}
+ .hero .h-av{grid-area:av;margin:0!important;font-size:15px!important}
+ .hero .hcta{grid-area:cta;justify-self:end;margin:0!important;position:static!important}
+ .hero .hcta .hbtn,.hero .hcta .hbtn.pri{font-size:15px!important}
+ .hero .lgs{bottom:max(14px,env(safe-area-inset-bottom,0px))!important}
+}
+
+/* phones: same composition as tablets, sized down */
+@media (max-width:599px){
+ .hero .pin>.wrap{padding-top:96px!important;grid-template-rows:auto clamp(260px,72vw,340px) auto!important}
+ .hero .hb-l{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;row-gap:16px;column-gap:16px}
+ .hero .h-ln{flex-basis:100%;order:-1;font-size:15px!important;gap:5px}
+ .hero .pin>.wrap{padding-bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + 72px)!important}
+ .hero .h-av{font-size:13px!important}
+ .hero .hcta{gap:16px!important}
+ .hero .hcta .hbtn,.hero .hcta .hbtn.pri{font-size:13px!important}
+}
+
+/* phones: bigger two-line headline, calmer spacing */
+@media (max-width:599px){
+ .hero .hl h1{font-size:clamp(36px,11.2vw,54px)!important;line-height:1.02!important;white-space:normal!important}
+ .hero .hl h1 .mask{display:block!important}
+ .hero .pin>.wrap>.hl{margin:0 0 18px!important}
+ .hero .pin>.wrap{grid-template-rows:auto clamp(250px,68vw,320px) auto!important}
+ .hero .pin>.wrap>.hb{margin-top:26px!important}
+ .hero .h-ln{gap:6px!important}
+ .hero .hb-l{row-gap:20px!important}
+ .hero .h-av{flex-basis:100%;margin-top:4px!important}
+ .hero .hcta{margin-top:-6px!important;gap:22px!important}
+ .hero .hcta .hbtn,.hero .hcta .hbtn.pri{font-size:14px!important}
+}
 </style>
 
 <div class="cols" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
@@ -3887,8 +4015,8 @@ button,input,select,textarea{font-family:inherit}
    <div class="hud" aria-hidden="true"><p></p><p></p></div>
    <nav class="lgs" aria-label="Clients and recognition"><div class="lgt"><span class="hlogo" data-a="0.944" data-ink="0.255" style="--d:0" title="ONGC"><i style="--m:url(logos/ongc.webp)" aria-hidden="true"></i><span class="vh">ONGC</span></span><a class="hlogo" href="/squirrel/" data-scrollto="squirrel" data-a="3.243" data-ink="0.376" data-cap="Squirrel" style="--d:1" title="Squirrel"><i style="--m:url(logos/squirrel.webp)" aria-hidden="true"></i><span class="vh">Squirrel</span></a><a class="hlogo" href="/zbrain/" data-scrollto="zbrain" data-a="5.625" data-ink="0.144" data-cap="ZBrain" style="--d:2" title="The Hackett Group · ZBrain"><i style="--m:url(logos/hackett.webp)" aria-hidden="true"></i><span class="vh">The Hackett Group</span></a><a class="hlogo" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener" data-a="1.122" data-ink="0.359" data-cap="Winner page" style="--d:3" title="DNA Paris Design Awards 2024 · Winner page"><i style="--m:url(logos/dna-paris.webp)" aria-hidden="true"></i><span class="vh">DNA Paris Design Awards 2024</span></a><span class="hlogo" data-a="2.741" data-ink="0.416" style="--d:4" title="Fable"><i style="--m:url(logos/fable.webp)" aria-hidden="true"></i><span class="vh">Fable</span></span><a class="hlogo" href="/ranbhoomi/" data-scrollto="ranbhoomi" data-a="2.609" data-ink="0.142" data-cap="Ranbhoomi Kurukshetra" style="--d:5" title="Sutradhar · Ranbhoomi Kurukshetra"><i style="--m:url(logos/sutradhar.webp)" aria-hidden="true"></i><span class="vh">Sutradhar</span></a><a class="hlogo" href="/ce-agent/" data-scrollto="ce-agent" data-a="3.692" data-ink="0.374" data-cap="CE Agent · Deal Strategy" style="--d:6" title="Microsoft · CE Agent · Deal Strategy"><i style="--m:url(logos/microsoft.webp)" aria-hidden="true"></i><span class="vh">Microsoft</span></a><span class="hlogo" data-a="0.569" data-ink="0.753" style="--d:7" title="The Nai and Company"><i style="--m:url(logos/nai.webp)" aria-hidden="true"></i><span class="vh">The Nai and Company</span></span><span class="hlogo" data-a="0.947" data-ink="0.645" style="--d:8" title="Hum"><i style="--m:url(logos/hum.webp)" aria-hidden="true"></i><span class="vh">Hum</span></span><span class="hlogo" data-a="1.328" data-ink="0.29" style="--d:9" title="Maharashtra Police"><i style="--m:url(logos/maharashtra-police.webp)" aria-hidden="true"></i><span class="vh">Maharashtra Police</span></span><span class="hlogo" data-a="1.197" data-ink="0.437" style="--d:10" title="DK"><i style="--m:url(logos/dk.webp)" aria-hidden="true"></i><span class="vh">DK</span></span></div><div class="lgt lgt2" aria-hidden="true"><span class="hlogo" data-a="0.944" data-ink="0.255" style="--d:0" title="ONGC"><i style="--m:url(logos/ongc.webp)" aria-hidden="true"></i><span class="vh">ONGC</span></span><a class="hlogo" href="/squirrel/" data-scrollto="squirrel" data-a="3.243" data-ink="0.376" data-cap="Squirrel" style="--d:1" title="Squirrel" tabindex="-1"><i style="--m:url(logos/squirrel.webp)" aria-hidden="true"></i><span class="vh">Squirrel</span></a><a class="hlogo" href="/zbrain/" data-scrollto="zbrain" data-a="5.625" data-ink="0.144" data-cap="ZBrain" style="--d:2" title="The Hackett Group · ZBrain" tabindex="-1"><i style="--m:url(logos/hackett.webp)" aria-hidden="true"></i><span class="vh">The Hackett Group</span></a><a class="hlogo" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener" data-a="1.122" data-ink="0.359" data-cap="Winner page" style="--d:3" title="DNA Paris Design Awards 2024 · Winner page" tabindex="-1"><i style="--m:url(logos/dna-paris.webp)" aria-hidden="true"></i><span class="vh">DNA Paris Design Awards 2024</span></a><span class="hlogo" data-a="2.741" data-ink="0.416" style="--d:4" title="Fable"><i style="--m:url(logos/fable.webp)" aria-hidden="true"></i><span class="vh">Fable</span></span><a class="hlogo" href="/ranbhoomi/" data-scrollto="ranbhoomi" data-a="2.609" data-ink="0.142" data-cap="Ranbhoomi Kurukshetra" style="--d:5" title="Sutradhar · Ranbhoomi Kurukshetra" tabindex="-1"><i style="--m:url(logos/sutradhar.webp)" aria-hidden="true"></i><span class="vh">Sutradhar</span></a><a class="hlogo" href="/ce-agent/" data-scrollto="ce-agent" data-a="3.692" data-ink="0.374" data-cap="CE Agent · Deal Strategy" style="--d:6" title="Microsoft · CE Agent · Deal Strategy" tabindex="-1"><i style="--m:url(logos/microsoft.webp)" aria-hidden="true"></i><span class="vh">Microsoft</span></a><span class="hlogo" data-a="0.569" data-ink="0.753" style="--d:7" title="The Nai and Company"><i style="--m:url(logos/nai.webp)" aria-hidden="true"></i><span class="vh">The Nai and Company</span></span><span class="hlogo" data-a="0.947" data-ink="0.645" style="--d:8" title="Hum"><i style="--m:url(logos/hum.webp)" aria-hidden="true"></i><span class="vh">Hum</span></span><span class="hlogo" data-a="1.328" data-ink="0.29" style="--d:9" title="Maharashtra Police"><i style="--m:url(logos/maharashtra-police.webp)" aria-hidden="true"></i><span class="vh">Maharashtra Police</span></span><span class="hlogo" data-a="1.197" data-ink="0.437" style="--d:10" title="DK"><i style="--m:url(logos/dk.webp)" aria-hidden="true"></i><span class="vh">DK</span></span></div></nav>
    <div class="wrap">
-    <div class="hl"><h1><span class="mask"><span>Designed around people,</span></span> <span class="mask d2"><span><span class="it">not processes.</span></span></span></h1></div>
-    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr">Currently at <b>The Hackett Group</b>, ex-<b>Microsoft</b><br><b>DNA Paris Design Awards</b> winner, 2024</p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume="">Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a></div></div></div>
+    <div class="hl"><h1><span class="mask"><span>I find the human</span></span> <span class="mask d2"><span><span class="it">in the machine.</span></span></span></h1></div>
+    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr h-ln"><span>Product designer at <b>The Hackett Group</b></span><span>Previously at <b>Microsoft</b></span><span><b>DNA Paris Design Awards</b> winner, 2024</span></p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume="">Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a></div></div></div>
    </div>
    <div class="hint" aria-hidden="true"><span class="hm">Hover to warm it up, hold or click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
   </div></section>
@@ -5262,8 +5390,8 @@ function home(){
    <div class="hud" aria-hidden="true"><p></p><p></p></div>
    ${logoHTML()}
    <div class="wrap">
-    <div class="hl"><h1><span class="mask"><span>Designed around people,</span></span> <span class="mask d2"><span><span class="it">not processes.</span></span></span></h1></div>
-    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr">Currently at <b>The Hackett Group</b>, ex-<b>Microsoft</b><br><b>DNA Paris Design Awards</b> winner, 2024</p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div></div></div>
+    <div class="hl"><h1><span class="mask"><span>I find the human</span></span> <span class="mask d2"><span><span class="it">in the machine.</span></span></span></h1></div>
+    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr h-ln"><span>Product designer at <b>The Hackett Group</b></span><span>Previously at <b>Microsoft</b></span><span><b>DNA Paris Design Awards</b> winner, 2024</span></p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div></div></div>
    </div>
    <div class="hint" aria-hidden="true"><span class="hm">Hover to warm it up, hold or click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
   </div></section>
@@ -5585,7 +5713,7 @@ function adamInit(){
       let r=0,gg=0,bb=0,n=0; for(let y=2;y<60;y+=2) for(let x=0;x<IW;x+=3){ const o=(y*IW+x)*4; r+=d[o]; gg+=d[o+1]; bb+=d[o+2]; n++; } PL=`rgb(${r/n|0},${gg/n|0},${bb/n|0})`; }catch(e){} ready=true; size(); }; img.src="img/adam.webp";
   const hash=(a,b)=>{ let x=(a*374761393+b*668265263)|0; x=(x^(x>>>13))*1274126177|0; return ((x^(x>>>16))>>>0)/4294967296; };
   const bg=document.createElement("canvas"), scv=document.createElement("canvas"), sctx=scv.getContext("2d",{willReadFrequently:true});
-  let FR=null,W=0,H=0,dpr=1,cs=12,gw=0,gh=0,K,CR,CG,CB,M,REV,PH,JIT,DX,DY,VX,VY,fx=0,fy=0,S=1,gapY=0,logoTop=0,pad=40;
+  let FR=null,GX0=0,W=0,H=0,dpr=1,cs=12,gw=0,gh=0,K,CR,CG,CB,M,REV,PH,JIT,DX,DY,VX,VY,fx=0,fy=0,S=1,gapY=0,logoTop=0,pad=40;
   function placeLogos(){
     if(!logoEls.length) return;
     const wide=W>=900, unit=wide?50:38, maxH=wide?42:32, gap=wide?84:52;
@@ -5599,10 +5727,10 @@ function adamInit(){
     const br=box.getBoundingClientRect(); dpr=Math.min(devicePixelRatio||1,2); W=br.width; H=br.height; if(!(W>0&&H>0)) return;
     cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); placeLogos();
     const wide=W>=900; pad=wide?Math.max(40,Math.min(70,W*.05)):18;
-    cs=wide?Math.max(12,Math.min(16,W/100)):10.5; gw=Math.ceil(W/cs); gh=Math.ceil(H/cs);
+    cs=wide?Math.max(12,Math.min(16,W/100)):10.5; gw=Math.ceil(W/cs); if(!wide){ gw=Math.round(W/10.5); cs=W/gw; } gh=Math.ceil(H/cs); GX0=(W-gw*cs)/2;
     /* where the words are: the hands go in the largest clear band between them */
     let shift=0; try{ shift=new DOMMatrix(getComputedStyle(copy).transform).m42||0; }catch(e){}
-    const rects=[]; if(copy) copy.querySelectorAll(".h-ey,.hl .mask>span,.hb-l,.hcta").forEach(el=>{ const q=el.getBoundingClientRect(); if(q.width&&q.height) rects.push({l:q.left-br.left,r:q.right-br.left,t:q.top-br.top-shift,b:q.bottom-br.top-shift}); });
+    const rects=[]; if(copy) copy.querySelectorAll(".h-ey,.hl .mask>span,.hb-l,.hcta,.h-ln,.h-av").forEach(el=>{ const q=el.getBoundingClientRect(); if(q.width&&q.height) rects.push({l:q.left-br.left,r:q.right-br.left,t:q.top-br.top-shift,b:q.bottom-br.top-shift}); });
     logoTop=H-(wide?150:130); if(lgs){ const q=lgs.getBoundingClientRect(); if(q.height) logoTop=q.top-br.top+24; }
     const LY0=ADAM_LY(); const mrects=rects.map(q=>(LY0.ignoreText&&wide&&LY0.col)?(LY0.col==='right'?{l:q.l,r:W,t:q.t,b:q.b}:{l:0,r:q.r,t:q.t,b:q.b}):q); mrects.push({l:0,r:W,t:-40,b:wide?60:44}); if(lgs){ const q=lgs.getBoundingClientRect(); if(q.height) mrects.push({l:0,r:W,t:q.top-br.top+26,b:q.bottom-br.top-4}); }
     const LY=ADAM_LY();
@@ -5688,7 +5816,7 @@ function adamInit(){
     const inB=!FR||(ptr.sy>FR.y-cs&&ptr.sy<FR.y+FR.h+cs); bandA+=((inB?1:0)-bandA)*Math.min(1,dt*10); const PA=ptr.a*bandA;
     if(glass){ glass.style.opacity=(PA*(1-smooth(0,.3,p))).toFixed(3); const D=RLh*1.05; glass.style.width=glass.style.height=D.toFixed(0)+"px"; glass.style.transform=`translate(${(ptr.sx-D/2).toFixed(1)}px,${(ptr.sy-D/2).toFixed(1)}px)`; }
     for(let gy=0;gy<gh;gy++) for(let gx=0;gx<gw;gx++){ const i=gy*gw+gx;
-      let x=(gx+.5)*cs, y=(gy+.5)*cs; const m0=M[i]; if(m0<.3) continue;
+      let x=(gx+.5)*cs+GX0, y=(gy+.5)*cs; const m0=M[i]; if(m0<.3) continue; if(FR&&(y<FR.y+cs*.5||y>FR.y+FR.h-cs*.5)) continue;
       if(FR){ const de=Math.min(y-FR.y,FR.y+FR.h-y); if(de<E&&JIT[i]>de/E*1.15) continue; }
       const rv=reduce?1:clamp01((T-REV[i])/.45); if(rv<=0) continue; if(rv<1&&JIT[i]>rv) continue;
       /* target heat from ripples and the pointer */
@@ -6028,6 +6156,16 @@ function tocSetup(){
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest(".lmd-t button"); if(!b) return; const s=b.closest(".lmd"); s.dataset.m=b.dataset.m; s.querySelectorAll(".lmd-t button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false")); });
 window.XPA={"rm/ai-concept.webp":"/_blob/670ca85784a40b6e114ec61381d44042","rm/ai-screens.webp":"/_blob/9156b91883cdcbe990f743dfe6f9d756","rm/ai-sketch.webp":"/_blob/5274d7f1f08d3244a8289ce99df1ed98","rm/bb-apps.webp":"/_blob/3419dd74696ca5d4ea9a3711cf5f55e3","rm/bb-cover.webp":"/_blob/13b6494de4cbbbe833e14371799cc3bc","rm/bb-personality.webp":"/_blob/3de2b54eb9aabcd188fd8e2a58fdf2fe","rm/bb-voice.webp":"/_blob/5e11851148e06051bd2ccb1b2a4aa2ef","rm/c-buttons.webp":"/_blob/236d59df9c50aa5fb09e08c2b57fb052","rm/c-modal.webp":"/_blob/435858e4e7885f77263732a76ade8dd1","rm/c-nav1.webp":"/_blob/a6cb6d3f4901c1c9d6d753624706287f","rm/c-nav2.webp":"/_blob/a48e2a2e7b3b41d746dd1dba99742268","rm/c-notif.webp":"/_blob/5e4832c5cb39db514519d1faf58037e1","rm/c-remcard.webp":"/_blob/510efb829709e2fd536302e5706afaba","rm/c-tabs.webp":"/_blob/cb9782cb5fb9f0a73cb9d3df5846bb11","rm/c-type.webp":"/_blob/e51368bf41fa1ce4226ed759f1f9e7de","rm/camp-box.webp":"/_blob/352f3ed1d4959977b773491e109dfb5e","rm/camp-coming.webp":"/_blob/8d2f6d079cda366d3dc27b6aa6a63768","rm/camp-gift.webp":"/_blob/2fbe33c87c83829b20ab6b202f52a65f","rm/camp-mom.webp":"/_blob/3a21766b70505ca2821167dd3f4a69a5","rm/camp-morning.webp":"/_blob/59a1f8e0b897deebd1f68d357d0928ac","rm/camp-resolution.webp":"/_blob/3e72abb7d698da77385b08dc03fcafeb","rm/cover.webp":"/_blob/1de42958ba97eff58276dc585283dcaf","rm/early-screens.webp":"/_blob/dc4d2d502476b9388b5294844b4837b7","rm/figjam.webp":"/_blob/a7de3f8d5e5f2430da0403d836ec4233","rm/flow-fam-d.webp":"/_blob/528fb988dc06eff8dfb5a0741ee901bc","rm/flow-fam-l.webp":"/_blob/873b38e6cdb03f4e3a9462184d48052b","rm/flow-rem-d.webp":"/_blob/373a289f4b288fd2394e3daf9876ab6c","rm/flow-rem-l.webp":"/_blob/526ac66c2fb015ad69cbdeabd8106591","rm/flow-start-d.webp":"/_blob/92f520198295812670c7272585c5df33","rm/flow-start-l.webp":"/_blob/5622955090325e4596c46bde6d2113fc","rm/hero.webp":"/_blob/c4b6135484013eed48c0a676272e662c","rm/illus.webp":"/_blob/613db367f40e4769ce88567e1746be67","rm/kinly.webp":"/_blob/9ced2a7d6328fe97480ccbc91aac437a","rm/lightdark.webp":"/_blob/0a7d793826d788db04072110f0d26afe","rm/logo-early.webp":"/_blob/cc267a2cde73e6487fd23525d5f7d6e3","rm/logo-mind.webp":"/_blob/dad90d378774108d9be2caac1bcb195e","rm/logo-mono.webp":"/_blob/1b5fab8fb663b589b1eab33157cc9afd","rm/logo-primary.webp":"/_blob/8e0ead920c440beab07956b1c9ff3f02","rm/mailer.webp":"/_blob/d812fadd6649d5d35cc8374e26606b6c","rm/mock.webp":"/_blob/bac5df7edc337e6330d2297a10746c8b","rm/mood1.webp":"/_blob/4ac3154c873f1bcbe07e55bc6fc20193","rm/mood2.webp":"/_blob/643d47b75038453a6cdba4c7d2988476","rm/palette.webp":"/_blob/16b329dcadae90811c2ed931aebdcc0e","rm/palette-early.webp":"/_blob/e47bc155fe8df79459273a89d619ac67","rm/photo-pills.webp":"/_blob/6e56aab3da3e819b57509fedfe59f55b","rm/tokens-light.webp":"/_blob/5578887fdd02ea7efbb79b046e0b5d3c","rm/type.webp":"/_blob/175b22e47459414f22df534446b36088","rm/type-early.webp":"/_blob/934b8805d6cdffba5714de509f040078","rm/ux-guide.webp":"/_blob/f75ae3162afec3099ce640554bf47f65","rm/web.webp":"/_blob/93d870dfd464fe2a708633a3267c58bc","xp/0-after-dashboard.webp":"/_blob/fa8e18f1a556ff984f5cd19a50b5b70a","xp/0-before-industry.webp":"/_blob/36b0e0ba7c601bf2d5a162a8ef0a0d0c","xp/0-team-crit.webp":"/_blob/e448266b40f0a39bfafb81d8fbdec7d6","xp/0-team-session.webp":"/_blob/a5f10b5ee91a6e5131e8c193197bf72a","xp/1-final-CERE-2849-4318.webp":"/_blob/5625d2da4813ec016d4a8607058f4bd6","xp/1-var-AHuc-25-229404.webp":"/_blob/6e438782e62dbf92195982f6a59cf9d2","xp/1-var-AHuc-25-230954.webp":"/_blob/d7b90f2d1a5f4973f3e8bbf534cb35ed","xp/1-var-AHuc-25-231275.webp":"/_blob/f4894d01d4b0df57e1e6a5db7a2cc1ce","xp/1-var-AHuc-25-231367.webp":"/_blob/8383ca9709dcbac6f9503b1611d7e991","xp/1-var-AHuc-831-11286.webp":"/_blob/9cc51b33ff01efd8c51b2ac74fd44c30","xp/1-var-CERE-263-4392.webp":"/_blob/1e74efa44eb33ef13ea491ccb16fc9c5","xp/1-var-LJ0d-1-23320.webp":"/_blob/e561c4cb00f2d3bef253e2d9af48d129","xp/1-var-LJ0d-1-5260.webp":"/_blob/79050bd878b543e272e49ec3870fe0d3","xp/1-var-h6Pf-160-15434.webp":"/_blob/b3989bd0ef16e927ec2dd24c0c0920f7","xp/2-final-CERE-205-4599.webp":"/_blob/6a6c6320cd7f2c6c739a58c9503b5fc6","xp/2-final-CERE-251-1355.webp":"/_blob/c9af0a80cd1ad3cf11b383db6787ffcc","xp/2-final-CERE-251-4897.webp":"/_blob/0e531a4455f37093f49e7114b4b96c0c","xp/2-final-CERE-284-13132.webp":"/_blob/98f67b542c329e9189d67988fccc65cd","xp/2-var-AHuc-20-1625.webp":"/_blob/0e1e498c984c88d86af32ee89ea3a5d6","xp/2-var-AHuc-25-263614.webp":"/_blob/25444ea1c1301c35663bca92f80ec5e9","xp/2-var-CERE-205-2539.webp":"/_blob/8471e480911530985d0f55c8542e6547","xp/2-var-CERE-263-4485.webp":"/_blob/24d2bd2900a646eb478c16314428bef3","xp/2-var-CERE-263-4689.webp":"/_blob/8f167d3441b51614601755094a4adfcd","xp/2-var-CERE-263-5093.webp":"/_blob/0addd588dfdf745300b07f38a971e5c7","xp/2-var-CERE-263-5777.webp":"/_blob/15362a6b1122bf4ba2a11c1682411871","xp/2-var-CERE-284-12813.webp":"/_blob/de425a2cf3079cf3ee9e80aee7eed4f9","xp/2-var-LJ0d-1-17074.webp":"/_blob/abf91912a76ee81780153f2d04dd7da8","xp/3-before-AHuc-25-16568.webp":"/_blob/be2319dea65375934956981e29950170","xp/3-final-bRB1-22067-25163.webp":"/_blob/f13dd54f7d61d39422a5ee2e2b22c951","xp/3-var-AHuc-25-223404.webp":"/_blob/57c2ac79bb8b22fcdf9499a8a22500d1","xp/3-var-AHuc-751-38432.webp":"/_blob/c270f190b9d2f249342c58d3c2d0d614","xp/3-var-AHuc-797-41627.webp":"/_blob/6e0f3eda62c6281369e462c5f701b2dd","xp/3-var-LJ0d-1-14698.webp":"/_blob/55dcbb8d3798cb067d78d76b743be6e4","xp/3-var-bRB1-4791-4431.webp":"/_blob/a92b172ec3dfbc7da750d48a2d1d9be5","xp/3-var-h6Pf-12-2491.webp":"/_blob/e9c16db5fae5f18409f854802e5f0896","xp/3-var-h6Pf-160-15018.webp":"/_blob/0300cc6c5acadf95133a253cd685454e","xp/3-var-jDlt-19-46.webp":"/_blob/af37341315142c80d61dadabd0827342","xp/3-var-jDlt-1958-4385.webp":"/_blob/52154e691f447917d6e51c3eb270fdf5","xp/3-var-xtcu-6133-8726.webp":"/_blob/775d18df5da7b6c142532334bf9ff791","xp/4-before-AHuc-25-6696.webp":"/_blob/37c8349edc206d8f79120701ce9518da","xp/4-final-CERE-1664-19637.webp":"/_blob/a725d6a92eb4e12a5a289ac26c3e57eb","xp/4-final-CERE-2142-9863.webp":"/_blob/e6518def41a94250bcbdbfd2d30d1ad6","xp/4-final-CERE-2572-22478.webp":"/_blob/a4c7c32b63d78e69b3a2c7a183350650","xp/4-var-AHuc-25-38639.webp":"/_blob/5980795540bd276d5d21e695054d136d","xp/4-var-CERE-2161-11449.webp":"/_blob/860f28aae07dfb75519674ffa2307c94","xp/4-var-CERE-2215-14007.webp":"/_blob/c8be8363ae7d7698afe9766c413f63c2","xp/4-var-LJ0d-1-1579.webp":"/_blob/236b39c61bb29d3c1745a3a694e69552","xp/4-var-LJ0d-1-17955.webp":"/_blob/537ccc1ab3bad0141c1c328e447363d6","xp/4-var-LJ0d-1-8600.webp":"/_blob/8f603de3649f5d0f75d668d2153998fa","xp/4-var-h6Pf-66-4539.webp":"/_blob/0fc545cc48e671792aaafae082a2d250","xp/4-var-xtcu-4-4296.webp":"/_blob/361c40c3ccd064301e990961312c789f","xp/4-var-xtcu-8499-11543.webp":"/_blob/16623d1065099643188daf76892e2205","xp/5-before-jDlt-19-712.webp":"/_blob/b95e63c37ae3cc0ef298798649d4d87d","xp/5-final-CERE-2215-14808.webp":"/_blob/6e8d1612995e90b29eb9f947874e2ba9","xp/5-final-CERE-2849-14071.webp":"/_blob/8aeda9252ee3efb168ccd23efc072375","xp/5-final-CERE-2849-4676.webp":"/_blob/15dba6b6e326bd44847e79cc0e5274aa","xp/5-final-CERE-982-3709.webp":"/_blob/69be3dca334c1cc5f8731fbb9231a361","xp/5-var-CERE-2215-14982.webp":"/_blob/5325b7483b01e07c06b114e56c2aa689","xp/5-var-CERE-2699-3948.webp":"/_blob/02a851619770183224b363a5fe548370","xp/5-var-CERE-753-1214.webp":"/_blob/db006e883b7266fd0e6e07deabfbdba4","xp/5-var-CERE-763-1525.webp":"/_blob/a26644ae37fb22933da37fb9924de930","xp/5-var-CERE-773-6071.webp":"/_blob/fbf552be818f28d91f6741ba43cae5ce","xp/5-var-CERE-854-3593.webp":"/_blob/c128f868f649dab8c1bafb8530d563ea","xp/5-var-CERE-982-3433.webp":"/_blob/9b47a658a688ebebed1934026b05f374","xp/5-var-bRB1-19001-19789.webp":"/_blob/5c2af9027ec9f28d44f71d5259762870","xp/5-var-xtcu-201-16823.webp":"/_blob/f90a66566bacfd85ad07f9537f40cb31","xp/5-var-xtcu-8525-9481.webp":"/_blob/21bae6e2579e790d7d4afd739ed5173e","xp/6-final-CERE-115-150.webp":"/_blob/cc7c20df06cb2d782e65898a43192d29","xp/6-final-CERE-115-665.webp":"/_blob/84ec2361f75c819a8075a4933db362dd","xp/6-final-CERE-115-868.webp":"/_blob/91ab1e969a6fc5d424db805ddae6ff06","xp/6-final-CERE-15-1142.webp":"/_blob/72a36076d391291cd5f3984c9feba770","xp/6-final-CERE-261-4094.webp":"/_blob/f276e8191f832294b88248962af3528b","xp/6-var-CERE-263-6318.webp":"/_blob/38d679ef906b9bafb793afa7a58c7714","xp/6-var-CERE-263-6519.webp":"/_blob/c650e56358d4e185833125724b0809d0","xp/6-var-CERE-263-6654.webp":"/_blob/6f4addf673047146cd5757db77ea3c47","xp/7-before-jDlt-208-713.webp":"/_blob/3b8a8dd732304f12f9667319862cd6aa","xp/7-final-CERE-2872-22760.webp":"/_blob/0fa0e004c8d35cb1623573a15dfdc7eb","xp/7-var-CERE-2861-21710.webp":"/_blob/35b4dd71057a0e7ba5dc146d8d8364d5","xp/7-var-CERE-2863-22094.webp":"/_blob/61749c374764bb78727a9240952df1e7","xp/7-var-CERE-521-7392.webp":"/_blob/1c0118cf6b0b9060c7baccab39199aea","xp/7-var-CERE-521-7675.webp":"/_blob/3ce7df596c3563809b5073b4d67e0d3f","xp/7-var-xtcu-34-18805.webp":"/_blob/9bcc1740145cf4cba5e21ff9fdeb8c56","xp/mock_xplr-hero.webp":"/_blob/7ba2738619586431cdc600370d8c74e5"};
 /* AI XPLR v3: image walkthroughs, the variation board and pinned legends */
+function heroFit(){
+  const go=()=>{ const h=document.querySelector(".hero .hl h1"), w=document.querySelector(".hero .pin>.wrap"); if(!h||!w) return;
+    
+    const av=document.querySelector(".hero .h-av"); if(av) w.style.setProperty("--avw",av.getBoundingClientRect().width.toFixed(1)+"px");
+    const cs=getComputedStyle(w), avail=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    w.style.setProperty("--hfit","100px"); const tw=h.scrollWidth||1; const f=Math.max(20,Math.min(200,100*avail/tw*.995));
+    w.style.setProperty("--hfit",f.toFixed(2)+"px"); window.dispatchEvent(new Event("hero-fit")); };
+  go(); try{ document.fonts&&document.fonts.ready.then(go); }catch(e){}
+  if(!heroFit.on){ heroFit.on=1; let t; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(go,60); }); }
+}
 function xplrInit(){ if(!document.querySelector(".p-xplr,.p-zbrain [data-pile],.p-ce-agent [data-pile],.p-mdm-copilot [data-pile]")) return;
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function stageInit(){
@@ -6171,7 +6309,7 @@ function wire(){
   document.querySelectorAll(".zoom").forEach(z=>z.onclick=()=>openLb(z.dataset.src,z.dataset.cap));
   document.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const tb=b.parentElement.querySelector(".more-rows"); const open=tb.hidden; tb.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer rows":`Show ${tb.rows.length} more rows`; if(lenis) lenis.resize();});
   
-  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); glassInit(); xplrInit(); nfInit(); navState();
+  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); glassInit(); heroFit(); xplrInit(); nfInit(); navState();
   document.querySelectorAll("[data-ext]").forEach(a=>{ const u=PROFILES[a.dataset.ext]; if(u){ a.href=u; a.target="_blank"; a.rel="noopener"; a.classList.remove("ph"); } else { a.classList.add("ph"); a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.title="Link coming soon"; } });
 }
 
