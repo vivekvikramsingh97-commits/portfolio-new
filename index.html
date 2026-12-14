@@ -3993,6 +3993,117 @@ body,button,input,textarea,select{font-family:var(--font-body)}
  .hero .hcta{margin-top:-6px!important;gap:22px!important}
  .hero .hcta .hbtn,.hero .hcta .hbtn.pri{font-size:14px!important}
 }
+
+/* ===== home page: square, sharp corners on cards, images and buttons ===== */
+#app:has(>section.hero) *:not(.hglass,.apc-ph,.apc-ph *,.flg svg,.h-av i,#systems *,#apps *),#app:has(>section.hero) *:not(.hglass,.apc-ph,.apc-ph *,.flg svg,.h-av i,#systems *,#apps *)::before,#app:has(>section.hero) *:not(.hglass,.apc-ph,.apc-ph *,.flg svg,.h-av i,#systems *,#apps *)::after{border-radius:0!important}
+
+/* principles: collapsed by default, last before contact */
+#principles .prd>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:0 0 4px;font-size:16px;font-weight:500;color:var(--ink);border-bottom:1px solid currentColor}
+#principles .prd>summary::-webkit-details-marker{display:none}
+#principles .prd>summary i{position:relative;width:12px;height:12px}
+#principles .prd>summary i::before,#principles .prd>summary i::after{content:"";position:absolute;left:0;top:5.5px;width:12px;height:1.5px;background:currentColor;transition:transform .3s var(--ease)}
+#principles .prd>summary i::after{transform:rotate(90deg)}
+#principles .prd[open]>summary i::after{transform:rotate(0)}
+#principles .prd>summary:hover{color:var(--acc-t)}
+#principles .prd .prd-c{display:none}
+#principles .prd[open] .prd-o{display:none}
+#principles .prd[open] .prd-c{display:inline}
+#principles .prd[open]>summary{margin-bottom:40px}
+#principles .prd[open] .rv{opacity:1!important;transform:none!important}
+
+/* highlights: Microsoft rows carry a small Microsoft mark that lights up on hover */
+#other .vl-gl:empty{display:none}
+.vr-n small .ms{display:inline-flex;align-items:center;gap:5px;margin-right:8px;color:var(--ink2);font-weight:500;transition:color .25s}
+.vr-n small .ms svg{width:10px;height:10px}
+.vr-n small .ms rect{fill:var(--ink3);transition:fill .3s}
+.vr-ms .vr:hover .ms,.vr-ms .vr:focus-visible .ms{color:var(--ink)}
+.vr-ms .vr:hover .ms rect:nth-child(1),.vr-ms .vr:focus-visible .ms rect:nth-child(1){fill:#f25022}
+.vr-ms .vr:hover .ms rect:nth-child(2),.vr-ms .vr:focus-visible .ms rect:nth-child(2){fill:#7fba00}
+.vr-ms .vr:hover .ms rect:nth-child(3),.vr-ms .vr:focus-visible .ms rect:nth-child(3){fill:#00a4ef}
+.vr-ms .vr:hover .ms rect:nth-child(4),.vr-ms .vr:focus-visible .ms rect:nth-child(4){fill:#ffb900}
+
+@media (max-width:899px){ .vr-ms .vr-n small{display:flex!important;font-size:0!important;gap:0;margin-top:2px} .vr-ms .vr-n small>*:not(.ms){display:none!important} .vr-ms .vr-n small .ms{font-size:13px;color:var(--ink)} .vr-ms .ms rect:nth-child(1){fill:#f25022} .vr-ms .ms rect:nth-child(2){fill:#7fba00} .vr-ms .ms rect:nth-child(3){fill:#00a4ef} .vr-ms .ms rect:nth-child(4){fill:#ffb900} }
+
+/* ===== quick tour: optional first screen, three portrait cards with the middle one large ===== */
+.tour{position:fixed;inset:0;z-index:200;background:#ecebe8;color:#111;overflow:hidden;font-family:var(--font-body);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.tour.drag{cursor:grabbing}
+.tour{transition:background-color .7s ease}
+.tour>*{transition:opacity .55s ease}
+.tour.out{pointer-events:none}
+.tour.out>*{opacity:0!important}
+/* after the tour: the site comes in piece by piece, words first, pictures after */
+html.sx-pre .top,html.sx-pre .hero .hl,html.sx-pre .hero .h-ln,html.sx-pre .hero .h-av,html.sx-pre .hero .hcta,html.sx-pre #app>:not(.hero){opacity:0;transform:translateY(18px)}
+html.sx-pre .hero .brain,html.sx-pre .hero .lgs{opacity:0!important}
+html.sx-go .top,html.sx-go .hero .hl,html.sx-go .hero .h-ln,html.sx-go .hero .h-av,html.sx-go .hero .hcta,html.sx-go #app>:not(.hero),html.sx-go .hero .brain,html.sx-go .hero .lgs{transition:opacity .9s cubic-bezier(.22,.7,.2,1) var(--sd,0s),transform 1s cubic-bezier(.22,.7,.2,1) var(--sd,0s)}
+html.sx-go .hero .hl{--sd:.05s}html.sx-go .top{--sd:.2s}html.sx-go .hero .h-ln{--sd:.3s}html.sx-go .hero .h-av,html.sx-go .hero .hcta{--sd:.42s}
+html.sx-go .hero .brain{--sd:.6s;transition-duration:1.4s}html.sx-go .hero .lgs{--sd:.9s}html.sx-go #app>:not(.hero){--sd:.15s}
+[data-theme="dark"] .tour{background:#101010;color:#f2f2f2}
+html.tour-on,html.tour-on body{overflow:hidden!important}
+html.tour-on .kc{display:none!important}
+.pxs{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:400;pointer-events:none}
+.tq-t{position:absolute;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0;font-size:var(--fs);font-weight:450;letter-spacing:-.03em;line-height:1.05}
+.tq-t small{font-size:16px;letter-spacing:-.01em;font-weight:400;opacity:.75}
+.tour.tq-mob .tq-t{display:block;line-height:1.08}
+.tour.tq-mob .tq-t small{display:block;margin-top:.25em;font-size:calc(var(--fs)*.56);opacity:1;font-weight:400;letter-spacing:-.015em}
+.tour.tq-mob .tq-b{font-size:var(--fsb);line-height:1.12}
+.tour.tq-mob .tq-mk{display:none}
+.tour .tour-go{z-index:200}.tour .tq-t,.tour .tq-b,.tour .tq-mk{z-index:150}
+.tour.tq-mob .tq-t{white-space:nowrap}
+.tour.tq-sm .tc-d,.tour.tq-sm .tc-mt span+span{display:none}
+.tour.tq-sm .tc-nm{margin-top:14px}.tour.tq-sm .tc-bt{margin-top:16px}.tour.tq-sm .tc-go{width:40px;height:40px}
+.tq-b{position:absolute;margin:0;font-size:var(--fs);font-weight:450;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+.tc{--t:#5b5fe0;position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);display:block;color:#fff;text-decoration:none;background:#141414;overflow:hidden;transform-origin:50% 50%;box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 34px -14px rgba(0,0,0,.28),0 50px 80px -40px rgba(0,0,0,.35)}
+[data-theme="dark"] .tc{box-shadow:0 2px 4px rgba(0,0,0,.3),0 30px 60px -20px rgba(0,0,0,.7)}
+.tc-m{position:absolute;inset:0;overflow:hidden;transition:bottom .6s cubic-bezier(.2,.8,.2,1)}
+.tc-m img,.tc-m video{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;pointer-events:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tc.info .tc-m{bottom:var(--ih,46%)}
+.tc.info .tc-m img,.tc.info .tc-m video{transform:scale(1.06)}
+.tc-i{position:absolute;left:0;right:0;bottom:0;background:#141414;padding:calc(var(--cw)*.075);display:flex;flex-direction:column;transform:translateY(101%);transition:transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tc-i::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--t)}
+.tc.info .tc-i{transform:none}
+.tc-i>*{opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.tc.info .tc-i>*{opacity:1;transform:none}
+.tc.info .tc-i>:nth-child(2){transition-delay:.06s}.tc.info .tc-i>:nth-child(3){transition-delay:.1s}.tc.info .tc-i>:nth-child(4){transition-delay:.14s}
+.tc-tp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;white-space:nowrap;font-size:13px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
+.tc-tp span:first-child{color:var(--t)}.tc-tp span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tc-nm{margin-top:18px}
+.tc-nm b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:calc(var(--cw)*.1);font-weight:500;letter-spacing:-.04em;line-height:1.02}
+.tc-nm small{display:block;font-size:14px;margin-top:8px;opacity:.68}
+.tc-d{margin:12px 0 24px;font-size:14px;line-height:1.4;opacity:.9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc-bt{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tc-mt{display:flex;gap:16px;font-size:13px;opacity:.85;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tc-go{width:44px;height:44px;flex:none;border-radius:50%;background:var(--t);display:grid;place-items:center}
+.tc-go svg{width:15px;height:15px}
+.tq-mk{position:absolute;display:grid;justify-items:center;gap:9px;transform:translateX(-50%)}
+.tour-tk{display:flex;align-items:flex-end;height:22px}
+.tour-tk button{width:15px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;color:inherit}
+.tour-tk button i{display:block;width:1.5px;height:9px;background:currentColor;opacity:.3;transition:height .35s cubic-bezier(.2,.8,.2,1),opacity .3s,background .3s}
+.tour-tk button:hover i{opacity:.7}
+.tour-tk button.on i{height:22px;opacity:1;background:var(--tk,currentColor)}
+.tour-ct{display:flex;gap:12px;align-items:baseline;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tour-ct b{font-weight:500}.tour-ct span{opacity:.55}
+.tour-go{position:absolute;width:var(--gw,96px);height:var(--gw,96px);border-radius:50%;background:#111;color:#fff;border:0;display:grid;place-content:center;justify-items:center;gap:7px;font:500 15px/1 var(--font-body);cursor:pointer;transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .25s}
+.tour-go svg{width:20px;height:20px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.tour-go:focus{outline:none}.tour-go:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.tour-go:hover{transform:translate(-50%,-50%) scale(1.14);background:var(--acc)}
+.tour-go:hover svg{transform:translateX(3px)}
+.tour-go:active{transform:translate(-50%,-50%) scale(1.04)}
+[data-theme="dark"] .tour-go{background:#f2f2f2;color:#111}
+[data-theme="dark"] .tour-go:hover{color:#fff}
+@media (max-width:699px){
+
+ .tour-go{font-size:14px;gap:5px}
+ .tour-go svg{width:17px;height:17px}
+ .tc-nm b{font-size:24px}
+ .tc-d{font-size:13px;margin:10px 0 18px}
+}
+.hcta button.hbtn{font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ms-q{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.top .ncol.a a.nq{display:none!important}
+@media (min-width:1360px){
+ .top .ncol.a a.nq{display:inline-flex!important}
+ .hero .hcta .hbtn.tour-open{display:none!important}
+}
 </style>
 
 <div class="cols" aria-hidden="true"><div class="wrap"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
@@ -4005,7 +4116,7 @@ body,button,input,textarea,select{font-family:var(--font-body)}
   <nav class="ms-nav" aria-label="Menu"></nav>
   <div class="ms-ft">
    <a href="mailto:projects.vivekvikramsingh@gmail.com">projects.vivekvikramsingh@gmail.com</a>
-   <div class="ms-l"><a href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume ↗</a><a href="https://www.linkedin.com/in/vivek-vikram-singhh-448014167" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+   <div class="ms-l"><button class="ms-q" type="button" data-tour>Quick tour</button><a href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume ↗</a><a href="https://www.linkedin.com/in/vivek-vikram-singhh-448014167" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   </div>
 </div>
 <main id="app" data-pre>
@@ -4015,7 +4126,7 @@ body,button,input,textarea,select{font-family:var(--font-body)}
    <nav class="lgs" aria-label="Clients and recognition"><div class="lgt"><span class="hlogo" data-a="0.944" data-ink="0.255" style="--d:0" title="ONGC"><i style="--m:url(logos/ongc.webp)" aria-hidden="true"></i><span class="vh">ONGC</span></span><a class="hlogo" href="/squirrel/" data-scrollto="squirrel" data-a="3.243" data-ink="0.376" data-cap="Squirrel" style="--d:1" title="Squirrel"><i style="--m:url(logos/squirrel.webp)" aria-hidden="true"></i><span class="vh">Squirrel</span></a><a class="hlogo" href="/zbrain/" data-scrollto="zbrain" data-a="5.625" data-ink="0.144" data-cap="ZBrain" style="--d:2" title="The Hackett Group · ZBrain"><i style="--m:url(logos/hackett.webp)" aria-hidden="true"></i><span class="vh">The Hackett Group</span></a><a class="hlogo" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener" data-a="1.122" data-ink="0.359" data-cap="Winner page" style="--d:3" title="DNA Paris Design Awards 2024 · Winner page"><i style="--m:url(logos/dna-paris.webp)" aria-hidden="true"></i><span class="vh">DNA Paris Design Awards 2024</span></a><span class="hlogo" data-a="2.741" data-ink="0.416" style="--d:4" title="Fable"><i style="--m:url(logos/fable.webp)" aria-hidden="true"></i><span class="vh">Fable</span></span><a class="hlogo" href="/ranbhoomi/" data-scrollto="ranbhoomi" data-a="2.609" data-ink="0.142" data-cap="Ranbhoomi Kurukshetra" style="--d:5" title="Sutradhar · Ranbhoomi Kurukshetra"><i style="--m:url(logos/sutradhar.webp)" aria-hidden="true"></i><span class="vh">Sutradhar</span></a><a class="hlogo" href="/ce-agent/" data-scrollto="ce-agent" data-a="3.692" data-ink="0.374" data-cap="CE Agent · Deal Strategy" style="--d:6" title="Microsoft · CE Agent · Deal Strategy"><i style="--m:url(logos/microsoft.webp)" aria-hidden="true"></i><span class="vh">Microsoft</span></a><span class="hlogo" data-a="0.569" data-ink="0.753" style="--d:7" title="The Nai and Company"><i style="--m:url(logos/nai.webp)" aria-hidden="true"></i><span class="vh">The Nai and Company</span></span><span class="hlogo" data-a="0.947" data-ink="0.645" style="--d:8" title="Hum"><i style="--m:url(logos/hum.webp)" aria-hidden="true"></i><span class="vh">Hum</span></span><span class="hlogo" data-a="1.328" data-ink="0.29" style="--d:9" title="Maharashtra Police"><i style="--m:url(logos/maharashtra-police.webp)" aria-hidden="true"></i><span class="vh">Maharashtra Police</span></span><span class="hlogo" data-a="1.197" data-ink="0.437" style="--d:10" title="DK"><i style="--m:url(logos/dk.webp)" aria-hidden="true"></i><span class="vh">DK</span></span></div><div class="lgt lgt2" aria-hidden="true"><span class="hlogo" data-a="0.944" data-ink="0.255" style="--d:0" title="ONGC"><i style="--m:url(logos/ongc.webp)" aria-hidden="true"></i><span class="vh">ONGC</span></span><a class="hlogo" href="/squirrel/" data-scrollto="squirrel" data-a="3.243" data-ink="0.376" data-cap="Squirrel" style="--d:1" title="Squirrel" tabindex="-1"><i style="--m:url(logos/squirrel.webp)" aria-hidden="true"></i><span class="vh">Squirrel</span></a><a class="hlogo" href="/zbrain/" data-scrollto="zbrain" data-a="5.625" data-ink="0.144" data-cap="ZBrain" style="--d:2" title="The Hackett Group · ZBrain" tabindex="-1"><i style="--m:url(logos/hackett.webp)" aria-hidden="true"></i><span class="vh">The Hackett Group</span></a><a class="hlogo" href="https://dna.paris/social/zoom.php?eid=71-92123-24" target="_blank" rel="noopener" data-a="1.122" data-ink="0.359" data-cap="Winner page" style="--d:3" title="DNA Paris Design Awards 2024 · Winner page" tabindex="-1"><i style="--m:url(logos/dna-paris.webp)" aria-hidden="true"></i><span class="vh">DNA Paris Design Awards 2024</span></a><span class="hlogo" data-a="2.741" data-ink="0.416" style="--d:4" title="Fable"><i style="--m:url(logos/fable.webp)" aria-hidden="true"></i><span class="vh">Fable</span></span><a class="hlogo" href="/ranbhoomi/" data-scrollto="ranbhoomi" data-a="2.609" data-ink="0.142" data-cap="Ranbhoomi Kurukshetra" style="--d:5" title="Sutradhar · Ranbhoomi Kurukshetra" tabindex="-1"><i style="--m:url(logos/sutradhar.webp)" aria-hidden="true"></i><span class="vh">Sutradhar</span></a><a class="hlogo" href="/ce-agent/" data-scrollto="ce-agent" data-a="3.692" data-ink="0.374" data-cap="CE Agent · Deal Strategy" style="--d:6" title="Microsoft · CE Agent · Deal Strategy" tabindex="-1"><i style="--m:url(logos/microsoft.webp)" aria-hidden="true"></i><span class="vh">Microsoft</span></a><span class="hlogo" data-a="0.569" data-ink="0.753" style="--d:7" title="The Nai and Company"><i style="--m:url(logos/nai.webp)" aria-hidden="true"></i><span class="vh">The Nai and Company</span></span><span class="hlogo" data-a="0.947" data-ink="0.645" style="--d:8" title="Hum"><i style="--m:url(logos/hum.webp)" aria-hidden="true"></i><span class="vh">Hum</span></span><span class="hlogo" data-a="1.328" data-ink="0.29" style="--d:9" title="Maharashtra Police"><i style="--m:url(logos/maharashtra-police.webp)" aria-hidden="true"></i><span class="vh">Maharashtra Police</span></span><span class="hlogo" data-a="1.197" data-ink="0.437" style="--d:10" title="DK"><i style="--m:url(logos/dk.webp)" aria-hidden="true"></i><span class="vh">DK</span></span></div></nav>
    <div class="wrap">
     <div class="hl"><h1><span class="mask"><span>I find the human</span></span> <span class="mask d2"><span><span class="it">in the machine.</span></span></span></h1></div>
-    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr h-ln"><span>Product designer at <b>The Hackett Group</b></span><span>Previously at <b>Microsoft</b></span><span><b>DNA Paris Design Awards</b> winner, 2024</span></p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume="">Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a></div></div></div>
+    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr h-ln"><span>Product designer at <b>The Hackett Group</b></span><span>Previously at <b>Microsoft</b></span><span><b>DNA Paris Design Awards</b> winner, 2024</span></p><div class="hcta"><button class="hbtn tour-open" type="button" data-tour>Quick tour <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M5 4.2 7.8 6 5 7.8z" fill="currentColor"></path></svg></button><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume="">Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a></div></div></div>
    </div>
    <div class="hint" aria-hidden="true"><span class="hm">Hover to warm it up, hold or click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
   </div></section>
@@ -4051,75 +4162,23 @@ body,button,input,textarea,select{font-family:var(--font-body)}
       <a class="fxc-go" href="/xplr/">Read the case study <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a>
      </div>
     </div></article></div>
-   <div class="vl"><div class="vl-g"><p class="vl-gl">At Microsoft</p><ul><li class="rv" style="--d:0ms"><a class="vr" href="/ce-agent/">
+   
+  </section>
+
+
+<section class="sec wrap" id="other">
+   <div class="svc-head"><h2 class="lbl">Highlights</h2><p class="stmt l">From Microsoft copilots to an eldercare brand and an award-winning board game.</p></div>
+   <div class="vl"><div class="vl-g"><p class="vl-gl"></p><ul><li class="rv vr-ms" style="--d:0ms"><a class="vr" href="/ce-agent/">
     <span class="vr-th"><img src="mock/ce-agent-cover.webp" alt="" loading="lazy" decoding="async"></span>
-    <span class="vr-n"><b>CE Agent · Deal Strategy</b><small><span class="flg" role="img" aria-label="India and USA" title="India and USA"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="6.7" fill="#FF9933"></rect><rect y="6.7" width="20" height="6.6" fill="#fff"></rect><rect y="13.3" width="20" height="6.7" fill="#138808"></rect><circle cx="10" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"></circle><circle cx="10" cy="10" r=".6" fill="#000080"></circle></svg><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#fff"></rect><rect y="0.00" width="20" height="1.54" fill="#B22234"></rect><rect y="3.08" width="20" height="1.54" fill="#B22234"></rect><rect y="6.15" width="20" height="1.54" fill="#B22234"></rect><rect y="9.23" width="20" height="1.54" fill="#B22234"></rect><rect y="12.31" width="20" height="1.54" fill="#B22234"></rect><rect y="15.38" width="20" height="1.54" fill="#B22234"></rect><rect y="18.46" width="20" height="1.54" fill="#B22234"></rect><rect width="10" height="10.77" fill="#3C3B6E"></rect><g fill="#fff"><circle cx="2.5" cy="2.6" r=".7"></circle><circle cx="5.5" cy="2.6" r=".7"></circle><circle cx="8.3" cy="2.6" r=".7"></circle><circle cx="4" cy="5.3" r=".7"></circle><circle cx="7" cy="5.3" r=".7"></circle><circle cx="2.5" cy="8" r=".7"></circle><circle cx="5.5" cy="8" r=".7"></circle><circle cx="8.3" cy="8" r=".7"></circle></g></svg></span>Delivered · demoed</small></span>
+    <span class="vr-n"><b>CE Agent · Deal Strategy</b><small><span class="ms"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="0" width="4.6" height="4.6"/><rect x="5.4" y="0" width="4.6" height="4.6"/><rect x="0" y="5.4" width="4.6" height="4.6"/><rect x="5.4" y="5.4" width="4.6" height="4.6"/></svg>Microsoft</span><span class="flg" role="img" aria-label="India and USA" title="India and USA"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="6.7" fill="#FF9933"></rect><rect y="6.7" width="20" height="6.6" fill="#fff"></rect><rect y="13.3" width="20" height="6.7" fill="#138808"></rect><circle cx="10" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"></circle><circle cx="10" cy="10" r=".6" fill="#000080"></circle></svg><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#fff"></rect><rect y="0.00" width="20" height="1.54" fill="#B22234"></rect><rect y="3.08" width="20" height="1.54" fill="#B22234"></rect><rect y="6.15" width="20" height="1.54" fill="#B22234"></rect><rect y="9.23" width="20" height="1.54" fill="#B22234"></rect><rect y="12.31" width="20" height="1.54" fill="#B22234"></rect><rect y="15.38" width="20" height="1.54" fill="#B22234"></rect><rect y="18.46" width="20" height="1.54" fill="#B22234"></rect><rect width="10" height="10.77" fill="#3C3B6E"></rect><g fill="#fff"><circle cx="2.5" cy="2.6" r=".7"></circle><circle cx="5.5" cy="2.6" r=".7"></circle><circle cx="8.3" cy="2.6" r=".7"></circle><circle cx="4" cy="5.3" r=".7"></circle><circle cx="7" cy="5.3" r=".7"></circle><circle cx="2.5" cy="8" r=".7"></circle><circle cx="5.5" cy="8" r=".7"></circle><circle cx="8.3" cy="8" r=".7"></circle></g></svg></span>Delivered · demoed</small></span>
     <span class="vr-s"><span class="vr-d">An AI agent that drafts the renewal plan</span><span class="vr-r">A deal plan that starts in chat and lands on the deal record, with nothing applied without the seller. Microsoft shipped the same direction as Sales Agent.</span><span class="tgs"><span class="tg">AI agent</span><span class="tg">Sales</span><span class="tg">Human in the loop</span></span></span>
     <span class="vr-y">2025</span>
-    <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li><li class="rv" style="--d:70ms"><a class="vr" href="/mdm-copilot/">
+    <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li><li class="rv vr-ms" style="--d:70ms"><a class="vr" href="/mdm-copilot/">
     <span class="vr-th"><img src="mock/mdm-copilot-cover.webp" alt="" loading="lazy" decoding="async"></span>
-    <span class="vr-n"><b>MDM Copilot</b><small><span class="flg" role="img" aria-label="India and USA" title="India and USA"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="6.7" fill="#FF9933"></rect><rect y="6.7" width="20" height="6.6" fill="#fff"></rect><rect y="13.3" width="20" height="6.7" fill="#138808"></rect><circle cx="10" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"></circle><circle cx="10" cy="10" r=".6" fill="#000080"></circle></svg><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#fff"></rect><rect y="0.00" width="20" height="1.54" fill="#B22234"></rect><rect y="3.08" width="20" height="1.54" fill="#B22234"></rect><rect y="6.15" width="20" height="1.54" fill="#B22234"></rect><rect y="9.23" width="20" height="1.54" fill="#B22234"></rect><rect y="12.31" width="20" height="1.54" fill="#B22234"></rect><rect y="15.38" width="20" height="1.54" fill="#B22234"></rect><rect y="18.46" width="20" height="1.54" fill="#B22234"></rect><rect width="10" height="10.77" fill="#3C3B6E"></rect><g fill="#fff"><circle cx="2.5" cy="2.6" r=".7"></circle><circle cx="5.5" cy="2.6" r=".7"></circle><circle cx="8.3" cy="2.6" r=".7"></circle><circle cx="4" cy="5.3" r=".7"></circle><circle cx="7" cy="5.3" r=".7"></circle><circle cx="2.5" cy="8" r=".7"></circle><circle cx="5.5" cy="8" r=".7"></circle><circle cx="8.3" cy="8" r=".7"></circle></g></svg></span>Delivered · Phase 1</small></span>
+    <span class="vr-n"><b>MDM Copilot</b><small><span class="ms"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="0" width="4.6" height="4.6"/><rect x="5.4" y="0" width="4.6" height="4.6"/><rect x="0" y="5.4" width="4.6" height="4.6"/><rect x="5.4" y="5.4" width="4.6" height="4.6"/></svg>Microsoft</span><span class="flg" role="img" aria-label="India and USA" title="India and USA"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="6.7" fill="#FF9933"></rect><rect y="6.7" width="20" height="6.6" fill="#fff"></rect><rect y="13.3" width="20" height="6.7" fill="#138808"></rect><circle cx="10" cy="10" r="2.3" fill="none" stroke="#000080" stroke-width=".7"></circle><circle cx="10" cy="10" r=".6" fill="#000080"></circle></svg><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#fff"></rect><rect y="0.00" width="20" height="1.54" fill="#B22234"></rect><rect y="3.08" width="20" height="1.54" fill="#B22234"></rect><rect y="6.15" width="20" height="1.54" fill="#B22234"></rect><rect y="9.23" width="20" height="1.54" fill="#B22234"></rect><rect y="12.31" width="20" height="1.54" fill="#B22234"></rect><rect y="15.38" width="20" height="1.54" fill="#B22234"></rect><rect y="18.46" width="20" height="1.54" fill="#B22234"></rect><rect width="10" height="10.77" fill="#3C3B6E"></rect><g fill="#fff"><circle cx="2.5" cy="2.6" r=".7"></circle><circle cx="5.5" cy="2.6" r=".7"></circle><circle cx="8.3" cy="2.6" r=".7"></circle><circle cx="4" cy="5.3" r=".7"></circle><circle cx="7" cy="5.3" r=".7"></circle><circle cx="2.5" cy="8" r=".7"></circle><circle cx="5.5" cy="8" r=".7"></circle><circle cx="8.3" cy="8" r=".7"></circle></g></svg></span>Delivered · Phase 1</small></span>
     <span class="vr-s"><span class="vr-d">A copilot that knows when to interrupt</span><span class="vr-r">Phase 1 handed off in two months, with 4 Copilot modes and 7 alert scenarios.</span><span class="tgs"><span class="tg">Copilot</span><span class="tg">Proactive AI</span><span class="tg">Sales</span></span></span>
     <span class="vr-y">2024–2025</span>
-    <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li></ul></div></div>
-  </section>
-
-  <section class="sec wrap" id="principles">
-   <div class="svc-head"><h2 class="lbl">Principles</h2><p class="stmt l">Six rules I design by, and the process behind them.</p></div>
-   <div class="prin"><div class="rv"><i>01</i><h4>The agent proposes, a person decides</h4><p>Nothing is built or applied without approval.</p><span>ZBrain · CE Agent</span></div><div class="rv"><i>02</i><h4>Show the working</h4><p>Reasoning, sources and cost beside every output.</p><span>ZBrain · AI XPLR</span></div><div class="rv"><i>03</i><h4>Speak up at the right moment</h4><p>Bring up routine work at natural breaks, and interrupt only when something is at risk.</p><span>MDM Copilot · CipherStar</span></div><div class="rv"><i>04</i><h4>Governance in the builder’s hands</h4><p>See the policy, and request what you need.</p><span>ZBrain Gen 3</span></div><div class="rv"><i>05</i><h4>Everything can be stopped</h4><p>Trust scores, privilege levels and a kill switch.</p><span>ZBrain Gen 2</span></div><div class="rv"><i>06</i><h4>Designed for the whole team</h4><p>Every decision and trade-off agreed before build.</p><span>Every project</span></div></div>
-
-   <div class="pr-how pr-proc" id="approach">
-    <div class="pr-hd">
-     <p class="pr-k">How I work</p>
-     <h3 class="pr-sub">AI changed how fast I work, not what the work is.</h3>
-     <p class="pr-lede">Six steps, each built on the one before. AI makes every layer faster. The decisions stay with me.</p>
-    </div>
-    <div class="pst rv" role="img" aria-label="Six steps stacked from problem to product: Frame, Understand, Map, Explore, Validate, Ship, then back to the start">
-     <div class="pst-ax" aria-hidden="true"><span>Problem</span><i></i><span>Product</span></div>
-     <div class="pst-mini" aria-hidden="true"><span class="pm-k">Problem</span><div class="pm s1"><b><i>01</i>Frame</b></div><div class="pm s2"><b><i>02</i>Understand</b></div><div class="pm s3"><b><i>03</i>Map</b></div><div class="pm s4"><b><i>04</i>Explore</b></div><div class="pm s5"><b><i>05</i>Validate</b></div><div class="pm s6"><b><i>06</i>Ship</b></div><span class="pm-k">Product</span></div>
-     <ol class="pst-rows"><li class="pst-r s1">
-      <div class="pst-pl"><b><i>01</i>Frame</b></div>
-      <span class="pst-ld" aria-hidden="true"></span>
-      <div class="pst-tx"><h5><i class="pst-no">01</i>Frame</h5><p>Who it’s for, and how we’ll measure success</p></div>
-      <div class="pst-ai"><small>AI helps</small><p>Desk research in hours</p></div>
-     </li><li class="pst-r s2">
-      <div class="pst-pl"><b><i>02</i>Understand</b></div>
-      <span class="pst-ld" aria-hidden="true"></span>
-      <div class="pst-tx"><h5><i class="pst-no">02</i>Understand</h5><p>What people mean but don’t say</p></div>
-      <div class="pst-ai"><small>AI helps</small><p>An interview bot, fast synthesis</p></div>
-     </li><li class="pst-r s3">
-      <div class="pst-pl"><b><i>03</i>Map</b></div>
-      <span class="pst-ld" aria-hidden="true"></span>
-      <div class="pst-tx"><h5><i class="pst-no">03</i>Map</h5><p>Every scenario, including failure</p></div>
-      <div class="pst-ai"><small>AI helps</small><p>First drafts of flows and IA</p></div>
-     </li><li class="pst-r s4">
-      <div class="pst-pl"><b><i>04</i>Explore</b></div>
-      <span class="pst-ld" aria-hidden="true"></span>
-      <div class="pst-tx"><h5><i class="pst-no">04</i>Explore</h5><p>Which direction to back</p></div>
-      <div class="pst-ai"><small>AI helps</small><p>Clickable options in an afternoon</p></div>
-     </li><li class="pst-r s5">
-      <div class="pst-pl"><b><i>05</i>Validate</b></div>
-      <span class="pst-ld" aria-hidden="true"></span>
-      <div class="pst-tx"><h5><i class="pst-no">05</i>Validate</h5><p>Which trade-off is worth it</p></div>
-      <div class="pst-ai"><small>AI helps</small><p>Working options for A/B tests</p></div>
-     </li><li class="pst-r s6">
-      <div class="pst-pl"><b><i>06</i>Ship</b></div>
-      <span class="pst-ld" aria-hidden="true"></span>
-      <div class="pst-tx"><h5><i class="pst-no">06</i>Ship</h5><p>What to fix and solve next</p></div>
-      <div class="pst-ai"><small>AI helps</small><p>Code prototypes, faster bug finding</p></div>
-     </li></ol>
-     <p class="pst-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Then back to the start, as the business and its people change</p>
-    </div>
-   </div>
-
-   <div class="pr-cta rv">
-    <p>Agents can make a hundred screens in an hour. Deciding which one works is still my job.</p>
-    <div class="pr-act"><a class="hbtn pr-btn" href="mailto:vivekvikramsingh@gmail.com?subject=Your%20design%20process">Read more and discuss <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a><small>More writing coming soon</small></div>
-   </div>
-  </section>
-  <section class="sec wrap" id="other">
-   <div class="svc-head"><h2 class="lbl">Range</h2><p class="stmt l">Beyond enterprise AI, from an eldercare brand to an award-winning board game.</p></div>
-   <div class="vl"><div class="vl-g"><p class="vl-gl">Highlights</p><ul><li class="rv" style="--d:0ms"><a class="vr" href="/squirrel/">
+    <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li><li class="rv" style="--d:0ms"><a class="vr" href="/squirrel/">
     <span class="vr-th"><img src="mock/squirrel-cover.webp" alt="" loading="lazy" decoding="async"></span>
     <span class="vr-n"><b>Squirrel</b><small><span class="flg" role="img" aria-label="Dubai, UAE" title="Dubai, UAE"><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="6.7" fill="#00843D"></rect><rect y="6.7" width="20" height="6.6" fill="#fff"></rect><rect y="13.3" width="20" height="6.7" fill="#000"></rect><rect width="6" height="20" fill="#EF3340"></rect></svg></span>Delivered</small></span>
     <span class="vr-s"><span class="vr-d">Teaching kids money habits through play</span><span class="vr-r">A new student app and design system for a platform now used by 80,000+ children in about 100 schools.</span><span class="tgs"><span class="tg">EdTech</span><span class="tg">Gamification</span><span class="tg">Research</span></span></span>
@@ -4218,7 +4277,7 @@ body,button,input,textarea,select{font-family:var(--font-body)}
     <span class="vr-y"></span>
     <i class="vr-a"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></i></a></li></ul></div></div></details>
   </section>
-  <section class="sec wrap dss" id="systems">
+<section class="sec wrap dss" id="systems">
    <div class="svc-head"><h2 class="lbl">Design systems</h2><p class="stmt l">Where the detail lives, so design and code stay in step.</p><p class="svc-sub m-only">Two of the four I’ve built, open in Figma and the live Storybook.</p><p class="svc-sub m-hide">A good system keeps every colour, type size and spacing rule in one place. It bridges design and build, so what ships looks the way it was meant to. Two of the four I’ve built, open in Figma and the live Storybook.</p></div>
    <div class="dsx"><div class="dsx-g"><article class="ds rv ds-strata">
     <a class="ds-st" href="https://www.figma.com/design/YPZvkZXdQopfuVvsYI8wBh/Strata-Design-System?node-id=40002008-450914" target="_blank" rel="noopener" aria-label="Open Strata in Figma"><svg class="dsi" viewBox="0 0 120 100" aria-hidden="true"><g class="dsl" style="--i:0"><path d="M12 76L60 96L108 76V82L60 102L12 82Z" fill="#2f2380"></path><path d="M12 76L60 56L108 76L60 96Z" fill="#3b2d9e"></path></g><g class="dsl" style="--i:1"><path d="M12 59L60 79L108 59V65L60 85L12 65Z" fill="#4a36b0"></path><path d="M12 59L60 39L108 59L60 79Z" fill="#5a44c8"></path></g><g class="dsl" style="--i:2"><path d="M12 42L60 62L108 42V48L60 68L12 48Z" fill="#6a52d8"></path><path d="M12 42L60 22L108 42L60 62Z" fill="#7d66e8"></path></g><g class="dsl" style="--i:3"><path d="M12 25L60 45L108 25V31L60 51L12 31Z" fill="#a998ff"></path><path d="M12 25L60 5L108 25L60 45Z" fill="#c3b8ff"></path></g></svg></a>
@@ -4238,7 +4297,7 @@ body,button,input,textarea,select{font-family:var(--font-body)}
     <div class="ds-a"><a class="ds-ib ds-sb" href="https://vivekvikramsingh97-commits.github.io/acorn-design-system/" target="_blank" rel="noopener" aria-label="Acorn: Live Storybook" data-tip="Live Storybook"><svg viewBox="0 0 14 16" fill="none" aria-hidden="true"><path d="M2 1.5h9.5V14.5H2a.8.8 0 0 1-.8-.8V2.3A.8.8 0 0 1 2 1.5z" stroke="currentColor" stroke-width="1.3"></path><path d="M9 1.5v3.2l-1-.8-1 .8V1.5" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"></path><path d="M8.6 7.3c-.3-.5-1-.7-1.6-.6-.7.1-1.1.5-1.1 1 0 1.3 2.9.7 2.9 2.1 0 .6-.6 1.1-1.5 1.1-.7 0-1.3-.3-1.6-.8" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path></svg></a><a class="ds-ib ds-fg" href="https://www.figma.com/design/LckX75vhA9kQJAQuR4bxl7/Acorn-Design-System?node-id=1-13857" target="_blank" rel="noopener" aria-label="Open Acorn in Figma" data-tip="Open in Figma"><svg viewBox="0 0 12 18" aria-hidden="true"><path d="M3 0h3v6H3a3 3 0 0 1 0-6zM6 0h3a3 3 0 0 1 0 6H6zM3 6h3v6H3a3 3 0 0 1 0-6zM9 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM3 12h3v3a3 3 0 1 1-3-3z" fill="currentColor"></path></svg></a><a class="ds-ib" href="/squirrel/" aria-label="Read the Squirrel case study" data-tip="Squirrel case"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a></div>
    </article></div></div>
   </section>
-  <section class="sec wrap aps" id="apps">
+<section class="sec wrap aps" id="apps">
    <div class="svc-head"><h2 class="lbl">Built by me</h2><p class="stmt l">Roles are merging. Good ideas now ship.</p><p class="svc-sub m-only">So I build too. Play these in your browser or install them on your phone.</p><p class="svc-sub m-hide">The tools can now walk you from a sketch to the app store. What still matters is a clear idea and a sharp eye for the people using it. So I build too. Play these in your browser or install them on your phone, with more on the way.</p></div>
    <div class="apx"><div class="apx-g"><article class="apc rv" style="--tint:#1d3a33;--lt:#e5efe6">
    <div class="apc-bd">
@@ -4274,6 +4333,64 @@ body,button,input,textarea,select{font-family:var(--font-body)}
    </div></dialog>
  </div>
   </section>
+<section class="sec wrap" id="principles">
+   <div class="svc-head"><h2 class="lbl">Principles</h2><p class="stmt l">Six rules I design by, and the process behind them.</p></div><details class="prd" id="prd"><summary class="prd-s"><span class="prd-o">See the principles and how I work</span><span class="prd-c">Hide them</span><i aria-hidden="true"></i></summary>
+   <div class="prin"><div class="rv"><i>01</i><h4>The agent proposes, a person decides</h4><p>Nothing is built or applied without approval.</p><span>ZBrain · CE Agent</span></div><div class="rv"><i>02</i><h4>Show the working</h4><p>Reasoning, sources and cost beside every output.</p><span>ZBrain · AI XPLR</span></div><div class="rv"><i>03</i><h4>Speak up at the right moment</h4><p>Bring up routine work at natural breaks, and interrupt only when something is at risk.</p><span>MDM Copilot · CipherStar</span></div><div class="rv"><i>04</i><h4>Governance in the builder’s hands</h4><p>See the policy, and request what you need.</p><span>ZBrain Gen 3</span></div><div class="rv"><i>05</i><h4>Everything can be stopped</h4><p>Trust scores, privilege levels and a kill switch.</p><span>ZBrain Gen 2</span></div><div class="rv"><i>06</i><h4>Designed for the whole team</h4><p>Every decision and trade-off agreed before build.</p><span>Every project</span></div></div>
+
+   <div class="pr-how pr-proc" id="approach">
+    <div class="pr-hd">
+     <p class="pr-k">How I work</p>
+     <h3 class="pr-sub">AI changed how fast I work, not what the work is.</h3>
+     <p class="pr-lede">Six steps, each built on the one before. AI makes every layer faster. The decisions stay with me.</p>
+    </div>
+    <div class="pst rv" role="img" aria-label="Six steps stacked from problem to product: Frame, Understand, Map, Explore, Validate, Ship, then back to the start">
+     <div class="pst-ax" aria-hidden="true"><span>Problem</span><i></i><span>Product</span></div>
+     <div class="pst-mini" aria-hidden="true"><span class="pm-k">Problem</span><div class="pm s1"><b><i>01</i>Frame</b></div><div class="pm s2"><b><i>02</i>Understand</b></div><div class="pm s3"><b><i>03</i>Map</b></div><div class="pm s4"><b><i>04</i>Explore</b></div><div class="pm s5"><b><i>05</i>Validate</b></div><div class="pm s6"><b><i>06</i>Ship</b></div><span class="pm-k">Product</span></div>
+     <ol class="pst-rows"><li class="pst-r s1">
+      <div class="pst-pl"><b><i>01</i>Frame</b></div>
+      <span class="pst-ld" aria-hidden="true"></span>
+      <div class="pst-tx"><h5><i class="pst-no">01</i>Frame</h5><p>Who it’s for, and how we’ll measure success</p></div>
+      <div class="pst-ai"><small>AI helps</small><p>Desk research in hours</p></div>
+     </li><li class="pst-r s2">
+      <div class="pst-pl"><b><i>02</i>Understand</b></div>
+      <span class="pst-ld" aria-hidden="true"></span>
+      <div class="pst-tx"><h5><i class="pst-no">02</i>Understand</h5><p>What people mean but don’t say</p></div>
+      <div class="pst-ai"><small>AI helps</small><p>An interview bot, fast synthesis</p></div>
+     </li><li class="pst-r s3">
+      <div class="pst-pl"><b><i>03</i>Map</b></div>
+      <span class="pst-ld" aria-hidden="true"></span>
+      <div class="pst-tx"><h5><i class="pst-no">03</i>Map</h5><p>Every scenario, including failure</p></div>
+      <div class="pst-ai"><small>AI helps</small><p>First drafts of flows and IA</p></div>
+     </li><li class="pst-r s4">
+      <div class="pst-pl"><b><i>04</i>Explore</b></div>
+      <span class="pst-ld" aria-hidden="true"></span>
+      <div class="pst-tx"><h5><i class="pst-no">04</i>Explore</h5><p>Which direction to back</p></div>
+      <div class="pst-ai"><small>AI helps</small><p>Clickable options in an afternoon</p></div>
+     </li><li class="pst-r s5">
+      <div class="pst-pl"><b><i>05</i>Validate</b></div>
+      <span class="pst-ld" aria-hidden="true"></span>
+      <div class="pst-tx"><h5><i class="pst-no">05</i>Validate</h5><p>Which trade-off is worth it</p></div>
+      <div class="pst-ai"><small>AI helps</small><p>Working options for A/B tests</p></div>
+     </li><li class="pst-r s6">
+      <div class="pst-pl"><b><i>06</i>Ship</b></div>
+      <span class="pst-ld" aria-hidden="true"></span>
+      <div class="pst-tx"><h5><i class="pst-no">06</i>Ship</h5><p>What to fix and solve next</p></div>
+      <div class="pst-ai"><small>AI helps</small><p>Code prototypes, faster bug finding</p></div>
+     </li></ol>
+     <p class="pst-back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5v3h-3" fill="none" stroke="currentColor" stroke-width="1.3"></path></svg>Then back to the start, as the business and its people change</p>
+    </div>
+   </div>
+
+   <div class="pr-cta rv">
+    <p>Agents can make a hundred screens in an hour. Deciding which one works is still my job.</p>
+    <div class="pr-act"><a class="hbtn pr-btn" href="mailto:vivekvikramsingh@gmail.com?subject=Your%20design%20process">Read more and discuss <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"></path></svg></a><small>More writing coming soon</small></div>
+   </div>
+  </details></section>
+
+  
+  
+  
+  
 </main>
 <footer class="foot ftn" id="contact"><div class="wrap">
   <p class="ft-k">Contact</p>
@@ -5214,6 +5331,7 @@ function navFill(){
   document.querySelectorAll(".ncol.a").forEach(n=>n.innerHTML=main.map(([h,t,sh])=>`<a href="${h}">${sh?`<span class="lf">${roll(t)}</span><span class="ls">${roll(sh)}</span>`:roll(t)}</a>`).join(""));
   const ms=document.querySelector(".ms-nav"); if(ms) ms.innerHTML=main.map(([h,t],i)=>`<a href="${h}"><i>${String(i+1).padStart(2,"0")}</i>${t}</a>`).join("");
   const tn=document.querySelector(".top .ncol.a");
+  if(tn) tn.insertAdjacentHTML("beforeend",`<a class="nq" href="#top" data-tour>${roll("Quick tour")}</a>`);
   if(tn) tn.insertAdjacentHTML("beforeend",'<button class="tg" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Switch to dark mode"><span class="tg-t" aria-hidden="true"><span class="tg-k"></span><svg class="tg-i tg-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><svg class="tg-i tg-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span></button>');
 }
 
@@ -5390,7 +5508,7 @@ function home(){
    ${logoHTML()}
    <div class="wrap">
     <div class="hl"><h1><span class="mask"><span>I find the human</span></span> <span class="mask d2"><span><span class="it">in the machine.</span></span></span></h1></div>
-    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr h-ln"><span>Product designer at <b>The Hackett Group</b></span><span>Previously at <b>Microsoft</b></span><span><b>DNA Paris Design Awards</b> winner, 2024</span></p><div class="hcta"><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div></div></div>
+    <div class="hb"><div class="hb-l"><span class="h-av"><i></i>Open to product design roles</span><p class="h-cr h-ln"><span>Product designer at <b>The Hackett Group</b></span><span>Previously at <b>Microsoft</b></span><span><b>DNA Paris Design Awards</b> winner, 2024</span></p><div class="hcta"><button class="hbtn tour-open" type="button" data-tour>Quick tour <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M5 4.2 7.8 6 5 7.8z" fill="currentColor"></path></svg></button><a class="hbtn pri" href="#work">See case studies <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v9M2 6.5 6 10.5 10 6.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="hbtn" href="resume.pdf?v=20261120" download="Vivek_Vikram_Singh_AI_Product_Designer_Resume.pdf" data-resume>Resume <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div></div></div>
    </div>
    <div class="hint" aria-hidden="true"><span class="hm">Hover to warm it up, hold or click to ripple</span><span class="ht" style="display:none"></span><span class="ht">Tap to ripple</span></div>
   </div></section>
@@ -5408,11 +5526,22 @@ function home(){
   <section class="sec wrap" id="work">
    <div class="svc-head"><h2 class="lbl">AI products</h2><p class="stmt l">Two platforms I own at Hackett, and two copilots I designed for Microsoft.</p></div>
    <div class="fx">${ai.map((p,i)=>feature(p,String(i+1).padStart(2,"0"),i%2===1)).join("")}</div>
-   ${index()}
   </section>
 
+  <section class="sec wrap" id="other">
+   <div class="svc-head"><h2 class="lbl">Highlights</h2><p class="stmt l">From Microsoft copilots to an eldercare brand and an award-winning board game.</p></div>
+   ${(()=>{ const mrow=(p,i)=>vrow(p,[...new Set([STATUS[p.id]||metaOf(p),/\d{4}/.test(p.year||"")?"":p.year].filter(Boolean))].join(" · "),false,i);
+     const top=["squirrel","crestos","remindful","ranbhoomi"], groups=[["Security AI",["advanced-hunting","cipherstar","watchtower-onboarding"]],["Concepts",["chaperone","loom"]],["Brand and craft",craft.map(p=>p.id).filter(id=>!top.includes(id))]];
+     const n=groups.reduce((a,[,ids])=>a+ids.length,0);
+     const msr=(id,i)=>{ const p=byId[id]; return vrow(p,[STATUS[p.id],/\d{4}/.test(p.year||"")?"":p.year].filter(Boolean).join(" · "),false,i).replace('<li class="rv"','<li class="rv vr-ms"').replace("<small>",'<small><span class="ms"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="0" y="0" width="4.6" height="4.6"/><rect x="5.4" y="0" width="4.6" height="4.6"/><rect x="0" y="5.4" width="4.6" height="4.6"/><rect x="5.4" y="5.4" width="4.6" height="4.6"/></svg>Microsoft</span>'); };
+     return `${vlist([["",[...IXG[0][1].map((id,i)=>msr(id,i)),...top.map((id,i)=>mrow(byId[id],i+2))]]])}
+     <details class="mw"><summary class="mw-s"><span class="mw-t"><b class="mw-o">${n} more projects</b><b class="mw-c">Showing all ${n} projects</b><small class="mw-d">From security AI tools to posters, packaging and card games.</small><span class="mw-g">${groups.map(([g,ids])=>`<span>${g}<i>${ids.length}</i></span>`).join("")}</span><span class="mw-b"><i aria-hidden="true"></i><span class="mw-o">Show all ${n}</span><span class="mw-c">Show fewer</span></span></span><span class="mw-p" aria-hidden="true"><span class="mw-w">${[["advanced-hunting","vidhi","pepsi","chaperone","apocalyptica","uvvis"],["cipherstar","deerupt","spectrum","loom","clubhouse","pop-the-bubble"]].map(row=>`<span class="mw-r">${row.map(id=>`<img src="${IMG(COVER(id)||byId[id].thumb)}" alt="" loading="lazy" decoding="async">`).join("")}</span>`).join("")}</span></span></summary>
+     ${vlist(groups.map(([g,ids])=>[g,ids.map((id,i)=>mrow(byId[id],i))]))}</details>`; })()}
+  </section>
+  ${bldHTML()}
   <section class="sec wrap" id="principles">
    <div class="svc-head"><h2 class="lbl">Principles</h2><p class="stmt l">Six rules I design by, and the process behind them.</p></div>
+   <details class="prd" id="prd"><summary class="prd-s"><span class="prd-o">See the principles and how I work</span><span class="prd-c">Hide them</span><i aria-hidden="true"></i></summary>
    <div class="prin">${PRINCIPLES.map(([h,t,w],i)=>`<div class="rv"><i>${String(i+1).padStart(2,"0")}</i><h4>${h}</h4><p>${t}</p><span>${w}</span></div>`).join("")}</div>
 
    <div class="pr-how pr-proc" id="approach">
@@ -5438,17 +5567,8 @@ function home(){
     <p>Agents can make a hundred screens in an hour. Deciding which one works is still my job.</p>
     <div class="pr-act"><a class="hbtn pr-btn" href="mailto:vivekvikramsingh@gmail.com?subject=Your%20design%20process">Read more and discuss ${arrow}</a><small>More writing coming soon</small></div>
    </div>
+   </details>
   </section>
-  <section class="sec wrap" id="other">
-   <div class="svc-head"><h2 class="lbl">Range</h2><p class="stmt l">Beyond enterprise AI, from an eldercare brand to an award-winning board game.</p></div>
-   ${(()=>{ const mrow=(p,i)=>vrow(p,[...new Set([STATUS[p.id]||metaOf(p),/\d{4}/.test(p.year||"")?"":p.year].filter(Boolean))].join(" · "),false,i);
-     const top=["squirrel","crestos","remindful","ranbhoomi"], groups=[["Security AI",["advanced-hunting","cipherstar","watchtower-onboarding"]],["Concepts",["chaperone","loom"]],["Brand and craft",craft.map(p=>p.id).filter(id=>!top.includes(id))]];
-     const n=groups.reduce((a,[,ids])=>a+ids.length,0);
-     return `${vlist([["Highlights",top.map((id,i)=>mrow(byId[id],i))]])}
-     <details class="mw"><summary class="mw-s"><span class="mw-t"><b class="mw-o">${n} more projects</b><b class="mw-c">Showing all ${n} projects</b><small class="mw-d">From security AI tools to posters, packaging and card games.</small><span class="mw-g">${groups.map(([g,ids])=>`<span>${g}<i>${ids.length}</i></span>`).join("")}</span><span class="mw-b"><i aria-hidden="true"></i><span class="mw-o">Show all ${n}</span><span class="mw-c">Show fewer</span></span></span><span class="mw-p" aria-hidden="true"><span class="mw-w">${[["advanced-hunting","vidhi","pepsi","chaperone","apocalyptica","uvvis"],["cipherstar","deerupt","spectrum","loom","clubhouse","pop-the-bubble"]].map(row=>`<span class="mw-r">${row.map(id=>`<img src="${IMG(COVER(id)||byId[id].thumb)}" alt="" loading="lazy" decoding="async">`).join("")}</span>`).join("")}</span></span></summary>
-     ${vlist(groups.map(([g,ids])=>[g,ids.map((id,i)=>mrow(byId[id],i))]))}</details>`; })()}
-  </section>
-  ${bldHTML()}
 `;
 }
 
@@ -6308,7 +6428,7 @@ function wire(){
   document.querySelectorAll(".zoom").forEach(z=>z.onclick=()=>openLb(z.dataset.src,z.dataset.cap));
   document.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const tb=b.parentElement.querySelector(".more-rows"); const open=tb.hidden; tb.hidden=!open; b.setAttribute("aria-expanded",open); b.textContent=open?"Show fewer rows":`Show ${tb.rows.length} more rows`; if(lenis) lenis.resize();});
   
-  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); glassInit(); heroFit(); xplrInit(); nfInit(); navState();
+  reveal(); parallax(); tocSetup(); sizeImgs(); resumeCheck(); heroBoot(); loopInit(); demoInit(); slInit(); dfrInit(); fxTiltInit(); glassInit(); heroFit(); tourInit(); xplrInit(); nfInit(); navState();
   document.querySelectorAll("[data-ext]").forEach(a=>{ const u=PROFILES[a.dataset.ext]; if(u){ a.href=u; a.target="_blank"; a.rel="noopener"; a.classList.remove("ph"); } else { a.classList.add("ph"); a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.title="Link coming soon"; } });
 }
 
@@ -6381,6 +6501,161 @@ document.addEventListener("click",e=>{
   if(h==="contact"){ goTo(document.getElementById("contact")); return; }
   go(h);
 });
+/* open principles when someone jumps to them */
+addEventListener("click",e=>{ const a=e.target.closest&&e.target.closest('a[href$="#principles"],a[href$="#approach"]'); if(a){ setTimeout(()=>{ const d=document.getElementById("prd"); if(d) d.open=true; },0); } },true);
+/* quick tour: optional first screen, a turning arc of portrait project cards */
+/* projects in the quick tour, each with its own 9:16 poster in tour/ */
+const TOUR=[["zbrain","AI agent platform","#3f63ff"],["xplr","AI discovery","#3a5cff"],["ce-agent","Microsoft copilot","#6d63f0"],["crestos","SEO suite","#1f7a5a"],["squirrel","Kids fintech","#ff8c2e"],["remindful","Eldercare","#e9916a"],["ranbhoomi","Board game","#e2b04f"]];
+const TOUR_THUMB={zbrain:"tour/zbrain",xplr:"tour/xplr","ce-agent":"tour/ce-agent",crestos:"tour/crestos",squirrel:"tour/squirrel",remindful:"tour/remindful",ranbhoomi:"tour/ranbhoomi"};
+const TOUR_VIDEO={}; /* add videos later, e.g. TOUR_VIDEO.zbrain="tour/zbrain.mp4" (9:16 works best) */
+/* pick the most vivid colour in an image, so each card's accent comes from its own picture or video */
+function tourAccent(src,cb){
+  const im=new Image(); im.decoding="async";
+  im.onload=()=>{ try{ const c=document.createElement("canvas"); c.width=c.height=28; const g=c.getContext("2d",{willReadFrequently:true}); g.drawImage(im,0,0,28,28);
+    const d=g.getImageData(0,0,28,28).data; const best=[];
+    for(let i=0;i<d.length;i+=4){ const r=d[i]/255,gg=d[i+1]/255,b=d[i+2]/255, mx=Math.max(r,gg,b), mn=Math.min(r,gg,b), sat=mx?(mx-mn)/mx:0;
+      if(mx<.28||mx>.98&&sat<.2) continue; best.push([sat*sat*(.4+mx),d[i],d[i+1],d[i+2]]); }
+    best.sort((a,b)=>b[0]-a[0]); const top=best.slice(0,8); if(!top.length||top[0][0]<.12) return;
+    let r=0,gg=0,b=0; top.forEach(t=>{ r+=t[1]; gg+=t[2]; b+=t[3]; }); r/=top.length; gg/=top.length; b/=top.length;
+    const mx=Math.max(r,gg,b), k=mx<150?150/mx:1; cb(`rgb(${Math.min(255,r*k)|0},${Math.min(255,gg*k)|0},${Math.min(255,b*k)|0})`); }catch(e){} };
+  im.src=src;
+}
+function pixelSwap(ox,oy,mid,done){
+  if(reduce){ mid&&mid(); done&&done(); return; }
+  const c=document.createElement("canvas"), dpr=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight;
+  c.className="pxs"; c.width=W*dpr; c.height=H*dpr; document.body.appendChild(c);
+  const g=c.getContext("2d"); g.scale(dpr,dpr);
+  /* same square size as the hero artwork */
+  const S=W>=900?Math.max(12,Math.min(16,W/100)):10.5, gp=Math.max(2,S*.17), cols=Math.ceil(W/S), rows=Math.ceil(H/S);
+  const dark=document.documentElement.dataset.theme==="dark";
+  const PAL=dark?["#242a52","#4a5ad8","#8c68d6","#da688c","#ec7c5c","#f0b860"]:["#3a4274","#7080e8","#a484e2","#ec88a0","#f29670","#f5c470"];
+  const maxD=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy));
+  const fld=(x,y)=>(Math.sin(x*.09+y*.05)+Math.sin(x*.031-y*.11)+Math.cos((x+y)*.045))/6+.5;
+  const T=[]; for(let y=0;y<rows;y++) for(let x=0;x<cols;x++){ const cx=x*S+S/2, cy=y*S+S/2, d=Math.hypot(cx-ox,cy-oy)/maxD, r=Math.random();
+    const v=Math.max(0,Math.min(.999,fld(x,y)*.7+r*.3)); T.push([x*S,y*S,d*.6+r*.08,PAL[Math.floor(v*PAL.length)]]); }
+  const IN=900, HOLD=260, OUT=1000, t0=performance.now(); let half=false;
+  const eo=t=>t<=0?0:t>=1?1:1-Math.pow(1-t,3), ei=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+  const frame=now=>{ const t=now-t0; g.clearRect(0,0,W,H);
+    for(const [x,y,dl,col] of T){ let k,a=1;
+      if(t<IN+HOLD) k=eo((t/IN-dl)/.32);
+      else { const u=ei(((t-IN-HOLD)/OUT-dl)/.34); k=1-u*.6; a=1-u; }
+      if(k<=0||a<=0) continue;
+      const s=(S-gp)*k; g.globalAlpha=a; g.fillStyle=col; g.fillRect(x+(S-s)/2,y+(S-s)/2,s,s); }
+    if(!half&&t>=IN+HOLD*.4){ half=true; mid&&mid(); }
+    if(t<IN+HOLD+OUT+120) requestAnimationFrame(frame); else { c.remove(); done&&done(); } };
+  requestAnimationFrame(frame);
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-tour]"); if(!b) return; e.preventDefault(); tourInit(true); });
+function tourInit(force){
+  if(document.querySelector(".tour")) return;
+  if(!force){ if(tourInit.done) return; tourInit.done=1;
+  const h=routeKey(); if(byId[h]||h==="about"||h==="not-ai") return;
+  try{ if(sessionStorage.getItem("tourSeen")) return; }catch(e){} }
+  const items=TOUR.filter(([id])=>byId[id]), N=items.length; if(N<3) return;
+  const touch=matchMedia("(hover:none)").matches, pad=n=>String(n).padStart(2,"0");
+  const arrow='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const card=([id,k,t],i)=>{ const p=byId[id], c=IMG(TOUR_THUMB[id]||COVER(id)||p.thumb), v=TOUR_VIDEO[id], yr=/\d{4}/.test(p.year||"")?p.year:"", st=(STATUS[id]||"").split(" · ")[0];
+    return `<a class="tc" href="#${id}" data-i="${i}" data-id="${id}" style="--t:${t}" aria-label="${esc(p.name)}, open the case study">
+     <span class="tc-m">${v?`<video src="${v}" poster="${c}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${c}" alt="" decoding="async" draggable="false">`}</span>
+     <span class="tc-i" aria-hidden="true">
+      <span class="tc-tp"><span>${pad(i+1)} / ${pad(N)}</span><span>${esc(k)}</span></span>
+      <span class="tc-nm"><b>${esc(p.name)}</b><small>${esc(ORG[id]||"")}</small></span>
+      <span class="tc-d">${esc(p.short||CRAFT_SHORT[id]||"")}</span>
+      <span class="tc-bt"><span class="tc-mt">${yr?`<span>${esc(yr)}</span>`:""}${st?`<span>${esc(st)}</span>`:""}</span><span class="tc-go">${arrow}</span></span>
+     </span></a>`; };
+  const el=document.createElement("div"); el.className="tour"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Quick tour of my work");
+  el.innerHTML=`<h2 class="tq-t">Hello, Vivek here, <small>an AI product designer</small></h2>
+   ${items.map(card).join("")}
+   <div class="tq-mk"><div class="tour-tk" role="tablist" aria-label="Projects">${items.map(([id],i)=>`<button type="button" role="tab" aria-label="${esc(byId[id].name)}" data-k="${i}"><i></i></button>`).join("")}</div>
+    <div class="tour-ct"><b class="tour-n">01</b><span>${touch?"Swipe to browse":"Scroll or drag to browse"}</span></div></div>
+   <p class="tq-b">keeping the talk short.</p>
+   <button class="tour-go" type="button" aria-label="Enter the site">Enter<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>`;
+  document.body.appendChild(el); document.documentElement.classList.add("tour-on"); try{ lenis&&lenis.stop(); }catch(e){}
+  const ac=new AbortController(), sig={signal:ac.signal};
+  const cards=[...el.querySelectorAll(".tc")], ticks=[...el.querySelectorAll(".tour-tk button")], num=el.querySelector(".tour-n");
+  const top=el.querySelector(".tq-t"), bot=el.querySelector(".tq-b"), mk=el.querySelector(".tq-mk"), goBtn=el.querySelector(".tour-go");
+  cards.forEach(c=>{ const im=c.querySelector("img,video"); const src=im&&(im.poster||im.src); if(src) tourAccent(src,col=>{ c.style.setProperty("--t",col); lastC=-1; }); });
+  const SC=.8; /* side cards are 80% of the middle one */
+  let pos=1, target=1, cw=320, ch=570, gap=28, cx=0, cy=0, hovered=-1, idleAt=performance.now()+2200, raf=0, alive=true, leaving=false, drag=null, lastMoved=0, lastC=-1, mob=false;
+  const layout=()=>{ const W=innerWidth, H=innerHeight; mob=W<700||(W<1100&&H>W*1.1);
+    el.classList.toggle("tq-mob",mob);
+    if(mob){ /* phones and upright tablets: one column, everything lined up on the middle card's left edge */
+      const tab=W>=700, fsT=Math.max(24,Math.min(tab?52:30,W*.072)), fsB=fsT*1.06, gw=tab?96:70;
+      el.style.setProperty("--fs",fsT+"px"); el.style.setProperty("--fsb",fsB+"px"); el.style.setProperty("--gw",gw+"px");
+      cw=Math.round(W*(tab?.5:.585)); gap=Math.round(Math.max(14,cw*.06));
+      const gA=Math.round(fsT*.75), gB=Math.round(fsT*1.0), gC=Math.round(fsT*1.1), mY=Math.max(28,H*.05);
+      top.style.right="auto"; top.style.width="auto"; top.style.maxWidth=Math.round(W*.79)+"px"; bot.style.right="auto"; bot.style.width=cw+"px"; bot.style.whiteSpace="normal";
+      const tH=top.offsetHeight, bH=bot.offsetHeight;
+      const room=H-2*mY-tH-gA-gB-bH-gC-gw; ch=Math.round(Math.min(cw*16/9,room)); cw=Math.round(ch*9/16);
+      bot.style.width=Math.max(cw,220)+"px"; el.classList.toggle("tq-sm",cw<250);
+      el.style.setProperty("--cw",cw+"px"); el.style.setProperty("--ch",ch+"px");
+      const ih=cards[0].querySelector(".tc-i").offsetHeight; if(ih) el.style.setProperty("--ih",Math.min(ih,ch*.62)+"px");
+      const tot=top.offsetHeight+gA+ch+gB+bot.offsetHeight+gC+gw, y0=Math.max(mY,(H-tot)/2), L=Math.round(W/2-cw/2);
+      cx=W/2; top.style.left=L+"px"; top.style.top=Math.round(y0)+"px";
+      cy=Math.round(y0+top.offsetHeight+gA+ch/2);
+      bot.style.left=L+"px"; bot.style.top=Math.round(cy+ch/2+gB)+"px";
+      goBtn.style.left=(L+gw/2)+"px"; goBtn.style.top=Math.round(cy+ch/2+gB+bot.offsetHeight+gC+gw/2)+"px";
+      lastC=-1; return; }
+    top.style.width=""; top.style.maxWidth=""; bot.style.width=""; el.classList.remove("tq-sm");
+    const fs=Math.max(26,Math.min(40,H*.044));
+    el.style.setProperty("--fs",fs+"px"); el.style.removeProperty("--fsb");
+    ch=Math.round(Math.min(H*.64,W*.25*16/9)); cw=Math.round(ch*9/16); gap=Math.round(Math.max(18,cw*.08));
+    el.style.setProperty("--cw",cw+"px"); el.style.setProperty("--ch",ch+"px");
+    const ih=cards[0].querySelector(".tc-i").offsetHeight; if(ih) el.style.setProperty("--ih",Math.min(ih,ch*.62)+"px");
+    const side=cw*SC, blockL=W/2-cw/2-gap-side;
+    const tH=top.offsetHeight, below=Math.max(58,fs*1.7), gapT=Math.max(20,ch*.06);
+    cx=W/2; cy=Math.round(H/2+(tH+gapT)/2-below/2);
+    top.style.left=Math.round(blockL)+"px"; top.style.right="auto";
+    top.style.top=Math.round(cy-ch/2-gapT-tH)+"px";
+    mk.style.left=cx+"px"; mk.style.top=Math.round(cy+ch/2+gapT*.8)+"px";
+    bot.style.right="24px"; bot.style.whiteSpace="normal"; bot.style.left=Math.round(W/2+cw/2+gap)+"px"; bot.style.top=Math.round(cy+ch/2+gapT*.8)+"px";
+    const gw=Math.round(Math.max(84,Math.min(108,W*.068))); el.style.setProperty("--gw",gw+"px");
+    const r=W/2+cw/2+gap+side; goBtn.style.left=Math.round(Math.min(W-gw/2-24,r+(W-r)/2))+"px"; goBtn.style.top=cy+"px";
+    lastC=-1; };
+  const wrap=d=>{ d=((d%N)+N)%N; return d>N/2?d-N:d; };
+  const centre=()=>((Math.round(pos)%N)+N)%N;
+  const draw=()=>{ const side=cw*SC, D1=cw/2+gap+side/2, D2=side+gap;
+    cards.forEach((c,i)=>{ const d=wrap(i-pos), ad=Math.abs(d), vis=ad<1.9; c.style.visibility=vis?"visible":"hidden"; if(!vis) return;
+      const k=Math.min(ad,1), x=Math.sign(d)*(ad<=1?D1*ad:D1+D2*(ad-1)), sc=1-(1-SC)*k, ctr=ad<.004;
+      c.style.transform=`translate(${(cx-cw/2+x).toFixed(1)}px,${(cy-ch/2).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+      c.style.zIndex=String(100-Math.round(ad*10)); c.style.opacity=ad<=1?"1":Math.max(0,1-(ad-1)/.7).toFixed(2);
+      c.classList.toggle("info",ctr&&(hovered===i||touch)); });
+    const k=centre(); if(k!==lastC){ lastC=k; ticks.forEach((t,i)=>{ t.classList.toggle("on",i===k); t.setAttribute("aria-selected",i===k); }); num.textContent=pad(k+1);
+      el.style.setProperty("--tk",getComputedStyle(cards[k]).getPropertyValue("--t")); } };
+  const tick=now=>{ if(!alive) return;
+    if(!drag){ pos+=(target-pos)*.13; if(Math.abs(target-pos)<.002) pos=target; }
+    draw(); raf=requestAnimationFrame(tick); };
+  layout(); draw(); raf=requestAnimationFrame(tick);
+  addEventListener("resize",layout,sig);
+  const hold=ms=>{ idleAt=performance.now()+ms; };
+  const goTo=k=>{ target=Math.round(pos)+wrap(k-pos); hold(5000); };
+  ticks.forEach((t,i)=>t.addEventListener("click",e=>{ e.stopPropagation(); goTo(i); },sig));
+  let wt; el.addEventListener("wheel",e=>{ e.preventDefault(); const dl=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY; target+=Math.max(-.6,Math.min(.6,dl*.005)); hold(4500); clearTimeout(wt); wt=setTimeout(()=>{ target=Math.round(target); },140); },{passive:false,signal:ac.signal});
+  const unit=()=>cw/2+gap+cw*SC/2;
+  el.addEventListener("pointerdown",e=>{ if(e.button||e.target.closest(".tour-go,.tour-tk")) return; drag={x:e.clientX,p:target,lx:e.clientX,lt:performance.now(),v:0,m:0}; el.classList.add("drag"); hold(4500); },sig);
+  addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x, now=performance.now(); drag.m=Math.max(drag.m,Math.abs(dx)); drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt); drag.lx=e.clientX; drag.lt=now; target=pos=drag.p-dx/unit(); },sig);
+  addEventListener("pointerup",()=>{ if(!drag) return; const d=drag; drag=null; lastMoved=d.m; el.classList.remove("drag"); target=Math.round(target-Math.max(-1.5,Math.min(1.5,d.v*180/unit()))); hold(4500); },sig);
+  const leave=(ox,oy,to)=>{ if(leaving) return; leaving=true; try{ sessionStorage.setItem("tourSeen","1"); }catch(e){}
+    idleAt=Infinity; drag=null; target=Math.round(pos); hovered=-1;
+    /* 1. the tour fades away and the screen turns to the site's own background while the squares ripple in */
+    const root=document.documentElement; el.style.backgroundColor=getComputedStyle(document.body).backgroundColor; el.classList.add("out");
+    pixelSwap(ox,oy,()=>{ /* 2. covered: swap the tour for the site, held invisible */
+      const sy=scrollY; alive=false; cancelAnimationFrame(raf); ac.abort();
+      root.classList.add("sx-pre"); el.remove(); root.classList.remove("tour-on"); try{ lenis&&lenis.start(); }catch(e){}
+      if(to) go(to); else if(!force) scrollTo(0,0); else scrollTo(0,sy);
+    },()=>{ /* 3. squares gone: the site comes in, words first, then pictures */
+      root.classList.add("sx-go"); requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("sx-pre")));
+      setTimeout(()=>root.classList.remove("sx-go"),2600);
+    }); };
+  cards.forEach((c,i)=>{
+    c.addEventListener("pointerenter",()=>{ hovered=i; },sig); c.addEventListener("pointerleave",()=>{ if(hovered===i) hovered=-1; hold(2500); },sig);
+    c.addEventListener("click",e=>{ e.preventDefault(); e.stopPropagation(); if(lastMoved>6){ lastMoved=0; return; }
+      const d=wrap(i-pos); if(Math.abs(d)>.5){ goTo(i); return; }
+      const r=c.getBoundingClientRect(); leave(r.left+r.width/2,r.top+r.height/2,c.dataset.id); },sig); });
+  goBtn.addEventListener("click",()=>{ const r=goBtn.getBoundingClientRect(); leave(r.left+r.width/2,r.top+r.height/2); },sig);
+  addEventListener("keydown",e=>{ if(e.key==="Escape") leave(innerWidth/2,innerHeight/2);
+    else if(e.key==="ArrowRight"){ target=Math.round(target)+1; hold(5000); } else if(e.key==="ArrowLeft"){ target=Math.round(target)-1; hold(5000); } },sig);
+}
 const PHONE=""; /* e.g. "+91 98765 43210" */
 (()=>{ const t=document.querySelector("[data-phone]"); if(t&&PHONE){ t.href="tel:"+PHONE.replace(/[^+\d]/g,""); t.dataset.tip=PHONE; t.setAttribute("aria-label","Call "+PHONE); t.hidden=false; } })();
 document.getElementById("copy").onclick=()=>{const b=document.getElementById("copy"),m=document.getElementById("mail");
